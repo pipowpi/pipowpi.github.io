@@ -17,7 +17,7 @@ export const SITE = {
   seeking: 'Systems, infrastructure and applied AI roles',
   // Visit counts with GoatCounter (no cookies, no personal data). Off while empty. To turn it on, sign
   // up at goatcounter.com and put your site code here (the "pipowpi" in pipowpi.goatcounter.com).
-  goatcounter: '',
+  goatcounter: 'pipowpi',
 };
 
 // Each section has one color, used everywhere it appears: its home page tile, its nav underline,
