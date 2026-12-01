@@ -10,6 +10,6 @@ export const UPCOMING = upcoming;
 
 // A link elsewhere on the site that points at a post not in this build (a draft on the live site)
 // is dropped instead of leading to a 404.
-const LIVE = new Set(posts.map((p) => `writing/${p.slug}/`));
+const LIVE = new Set(POSTS.map((p) => `writing/${p.slug}/`));
 /** @param {string} to */
 export const isLive = (to) => !/^writing\/[^/]+\/$/.test(to) || LIVE.has(to);
