@@ -23,6 +23,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # The resume is LaTeX source (resume/resume.tex). Compile it on every run, so the site always
+      # serves a PDF that matches the source, even if the committed PDF is out of date.
+      - name: Compile resume
+        uses: xu-cheng/latex-action@v3
+        with:
+          working_directory: resume
+          root_file: resume.tex
+
+      - name: Use the compiled resume
+        run: mkdir -p assets/files && cp resume/resume.pdf assets/files/Gopi-Krishna-Kanugula-Resume.pdf
+
       - uses: actions/setup-node@v4
         with:
           node-version: 22
