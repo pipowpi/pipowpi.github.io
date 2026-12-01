@@ -1,4 +1,5 @@
 // Projects, grouped by where they come from. status: 'live' (in progress) or 'planned'.
+/** @type {import('./types.js').Project} */
 export const HEAD = {
   id: 'head-reconstruction',
   icon: 'face',
@@ -42,6 +43,7 @@ export const HEAD = {
   ],
 };
 
+/** @type {import('./types.js').Project[]} */
 export const COURSE = [
   {
     id: 'riscv',
@@ -81,6 +83,7 @@ export const COURSE = [
   },
 ];
 
+/** @type {import('./types.js').Project[]} */
 export const PERSONAL = [
   {
     id: 'open-ci',

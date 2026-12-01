@@ -16,7 +16,7 @@ export function useHref() {
 export function tone(t) {
   if (!t || t === 'accent') return undefined;
   const c = `var(--${t})`;
-  return { '--accent': c, '--wash': `color-mix(in srgb, ${c} 16%, var(--sheet))` };
+  return { '--accent': c, '--wash': `color-mix(in srgb, ${c} var(--tint-mix), var(--sheet))` };
 }
 
 // tailwind-merge must know the custom type scale (text-caption ... text-display) is a font size,
@@ -60,6 +60,8 @@ const ICON_PATHS = {
   search: <><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4 4" /></>,
   mail: <><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></>,
 };
+
+export const ICON_NAMES = Object.keys(ICON_PATHS);
 
 export function Icon({ name, className = 'size-5', strokeWidth = 1.8 }) {
   return (

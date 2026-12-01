@@ -65,7 +65,8 @@ function resetOut() {
   fs.mkdirSync(OUT, { recursive: true });
   fs.writeFileSync(path.join(OUT, MARKER), 'Made by scripts/build.mjs. This folder is deleted and rebuilt on every build.\n');
   for (const dir of ['assets/fonts', 'assets/img', 'assets/files'].filter((d) => fs.existsSync(path.join(ROOT, d)))) {
-    fs.cpSync(path.join(ROOT, dir), path.join(OUT, dir), { recursive: true });
+    // Fonts ship as WOFF2 only (the site's CSS references nothing else); license texts come along.
+    fs.cpSync(path.join(ROOT, dir), path.join(OUT, dir), { recursive: true, filter: (src) => !src.endsWith('.woff') });
   }
   fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
 }
@@ -226,7 +227,8 @@ async function loadServer() {
 
 // ------------------------------------------------------------------ html
 function page({ head, body, root, data, cssHref, jsHref }) {
-  // The boot script runs before first paint: it applies the saved theme and motion choice, and adds
+  // The boot script runs before first paint: it applies the saved theme (or the system setting when
+  // nothing is saved) and motion choice, and adds
   // the "js" class that lets phone panels start folded (without JavaScript they stay open).
   return `<!doctype html>
 <html lang="en" data-theme="dark">
@@ -236,7 +238,7 @@ function page({ head, body, root, data, cssHref, jsHref }) {
 ${head}
 <link rel="icon" href="${root}assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="${root}${cssHref}">
-<script>(function(){var d=document.documentElement,t='dark',s=null;d.classList.add('js');try{s=localStorage.getItem('gkk-theme');if(s==='light'||s==='dark'){t=s;}if(localStorage.getItem('gkk-motion')==='off'){d.setAttribute('data-motion','off');}}catch(e){}d.setAttribute('data-theme',t);if(s==='light'||s==='dark'){var c=t==='dark'?'#121316':'#F4F4F2';document.querySelectorAll('meta[name=theme-color]').forEach(function(m){m.setAttribute('content',c);});}})();</script>
+<script>(function(){var d=document.documentElement,t='dark',s=null;d.classList.add('js');try{if(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches){t='light';}s=localStorage.getItem('gkk-theme');if(s==='light'||s==='dark'){t=s;}if(localStorage.getItem('gkk-motion')==='off'){d.setAttribute('data-motion','off');}}catch(e){}d.setAttribute('data-theme',t);var c=t==='dark'?'#121316':'#F4F4F2';document.querySelectorAll('meta[name=theme-color]').forEach(function(m){m.setAttribute('content',c);});})();</script>
 </head>
 <body>
 <div id="root">${body}</div>
@@ -285,6 +287,13 @@ async function build() {
     writeOut(r.file, page({ head, body: html, root: r.root, data: { page: r.page, root: r.root, slug: r.slug || null }, cssHref, jsHref }));
   }
   for (const [file, text] of Object.entries(server.extras(routes, posts))) writeOut(file, text);
+  // Share cards: the default image under every page's name, plus the list scripts/og.py draws from.
+  const cards = server.ogCards(routes);
+  for (const c of cards) {
+    fs.mkdirSync(path.join(OUT, 'assets/og'), { recursive: true });
+    fs.copyFileSync(path.join(ROOT, 'assets/img/og.png'), path.join(OUT, `assets/og/${c.key}.png`));
+  }
+  writeOut('assets/og/cards.json', JSON.stringify(cards, null, 2));
   fs.rmSync(path.join(ROOT, '.build'), { recursive: true, force: true });
   console.log(`Built ${routes.length} pages (${posts.length} posts) into ${path.relative(ROOT, OUT) || '.'}/ in ${Date.now() - t0} ms.`);
 }

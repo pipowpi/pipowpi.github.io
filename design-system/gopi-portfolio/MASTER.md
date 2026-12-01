@@ -43,7 +43,7 @@ So the system keeps the ruled spec-sheet layout and tightens it: more consistent
 
 All component code uses tokens (`bg-sheet`, `text-lead`), never raw hex.
 
-**Palette: "Graphite".** Cool charcoal with amber as the one action color, plus four stage colors. It replaced the warm near-black "Phosphor" palette, which used only amber and green and read as flat. **Dark is the default theme**; light is opt-in from the header toggle and remembered in `localStorage` (`gkk-theme`).
+**Palette: "Graphite".** Cool charcoal with amber as the one action color, plus four stage colors. It replaced the warm near-black "Phosphor" palette, which used only amber and green and read as flat. A first visit follows the system's light or dark setting; the header toggle overrides it and is remembered in `localStorage` (`gkk-theme`). Dark is used when the system expresses no preference.
 
 ### Roles
 
@@ -143,7 +143,7 @@ A transformer block (embedding, attention, add & norm, feed-forward, × N, next-
 | Body, UI, **all numbers, stats and small text** | **Fira Sans**, 400/500/600 | Built for small sizes on screens; open shapes; clear 1/l/I and 0/O. |
 | Code and the terminal only | Anonymous Pro, 400 | A monospace with a typewriter feel. It is never used for data or labels. |
 
-All fonts are self-hosted as woff files (no Google Fonts request).
+All fonts are self-hosted as WOFF2 files (no Google Fonts request). Fira Sans and Bitter have metric-matched fallback faces (`Fira Sans Fallback` on Arial, `Bitter Fallback` on Georgia, with `size-adjust`, `ascent-override` and `descent-override`), so the swap to the web fonts causes no visible layout shift.
 
 ### Type scale tokens
 
@@ -183,7 +183,7 @@ Font sizes come from tokens in `styles.css` (`@theme`), used as `text-caption` t
 
 **Type scale (px):** 13, 14, 15, 16, 18, 20, 23, 28, 34, 40.
 
-The woff files are subset to Latin, Latin-1, general punctuation and arrows (pyftsubset).
+The font files are subset to Latin, Latin-1, general punctuation and arrows (pyftsubset), then compressed to WOFF2.
 
 ---
 
@@ -378,7 +378,7 @@ A 14px label with a dot. The dot's shape and motion also carry the state, so col
 - [ ] Only tokens in components; no raw hex outside `styles.css` and the canvas color read-out.
 - [ ] Numbers use `t-stat`, `t-metric`, `t-meta`, `t-label` or `tabular-nums`.
 - [ ] No text under 13px. Body copy is 15px or more.
-- [ ] Contrast table above still holds after any palette edit (`scratchpad/contrast.py` or similar).
+- [ ] Contrast holds after any palette edit: `tests/a11y_test.py` checks every piece of text against its real background in both themes. Tinted backgrounds use `--tint-mix` (16% dark, 9% light) so colored text on a tint keeps 4.5:1.
 - [ ] Focus ring is visible on every link, button, chip and summary.
 - [ ] Tap targets are at least 40px high (44px for buttons).
 - [ ] Both themes are checked; the theme toggle persists across reloads.
@@ -388,3 +388,4 @@ A 14px label with a dot. The dot's shape and motion also carry the state, so col
 - [ ] Long detail folds on phones with `Collapsible`, and reads fully at 768px and up.
 - [ ] `/styleguide/` still renders every token and component.
 - [ ] `tests/webapp_test.py` passes at 390, 768, 1024 and 1440px in both themes.
+- [ ] `npm run check` passes (data, resume drift, no raw colors or pixel font sizes), and the speed budgets in `tests/perf_test.py` hold.

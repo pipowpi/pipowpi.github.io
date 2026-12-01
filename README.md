@@ -22,7 +22,10 @@ There is also a `/styleguide/` page (not linked, not indexed) that shows every c
 - **Motion.** Animations play while they are on screen and pause when you scroll past them. The footer has a pause button that stops all of them at once, including the career run part way through, and `prefers-reduced-motion` is respected.
 - **Phones.** Long detail (era work lists, case study phases) is folded behind a "Show ..." button below 768px. Without JavaScript it stays open.
 - **Assets.** CSS and JS file names carry a content hash, so browsers can cache them for a long time.
-- **SEO.** Each page gets a canonical URL, Open Graph and Twitter tags, and JSON-LD (Person on Home, BlogPosting on posts). The build also writes `sitemap.xml`, `robots.txt` and an RSS feed at `writing/feed.xml`. Drafts are never in any of them. The share image is `assets/img/og.png`; to change it, edit `scripts/og-card.html` and take a 1200x630 screenshot of it.
+- **Fonts.** Self-hosted WOFF2 files, and the two that are preloaded (Fira Sans, Bitter) have fallback faces: Arial and Georgia resized with `size-adjust` and `ascent-override` to the real fonts' measurements, so text barely moves when the fonts arrive.
+- **Theme.** A first visit follows the system's light or dark setting (and keeps following it while it changes). Once the visitor uses the toggle, their choice is remembered.
+- **Visitor counts.** Optional and off by default. Put a GoatCounter site code in `SITE.goatcounter` (`src/data/site.js`) to turn it on. GoatCounter uses no cookies and stores nothing personal. `src/analytics.js` (loaded only when it is on) counts clicks on home tiles, hero buttons and resume links, resume downloads, email and profile links, jump box opens, scroll depth (25 to 100%) and which home sections were seen. The footer says that visits are counted.
+- **SEO.** Each page gets a canonical URL, Open Graph and Twitter tags, and JSON-LD (Person on Home, BlogPosting on posts). The build also writes `sitemap.xml`, `robots.txt` and an RSS feed at `writing/feed.xml`. Drafts are never in any of them. Every page has its own share image (`assets/og/<page>.png`), drawn by `scripts/og.py` from the page's title and section color after the build (CI does this on every run; locally, `npm run og`). Without that step each page uses the default card, `assets/img/og.png` (`python3 scripts/og.py --default` redraws it).
 
 ## Build and preview
 
@@ -47,7 +50,8 @@ The build deletes and rebuilds its output folder each time, so it refuses an `OU
 | Name, email, links, nav, availability, section colors | `src/data/site.js` |
 | Resume (turns on every resume link) | `assets/files/Gopi-Krishna-Kanugula-Resume.pdf` |
 | Home hero, focus areas, career run, terminal lines | `src/data/home.js` |
-| Work timeline and case studies | `src/data/work.js` |
+| Roles, titles, companies and dates (career chart, stages, Home career run; checked against the resume) | `src/data/career.js` |
+| How the career chart draws each role, stages and case studies | `src/data/work.js` |
 | Projects (milestones, diagrams, checklists) | `src/data/projects.js` |
 | About (bio, principles, now, toolbox, education) | `src/data/about.js` |
 | Blog posts | `content/posts/<slug>.md` (one file per post) |
@@ -102,9 +106,20 @@ When something changes (a project milestone, a new role, a published post), upda
 | `docs/web-guidelines-prompt6.md` | Web Interface Guidelines review by page and severity |
 | `docs/testing-prompt7.md` | Responsive and interaction test results |
 
-## Test
+## Checks and tests
 
-The test needs Python with Playwright (`pip install playwright && playwright install chromium`).
+### Data, resume and style checks
+
+```
+npm run check       # scripts/check.mjs
+npm run typecheck   # JSDoc types in src/data (tsconfig.json), with TypeScript via npx
+```
+
+`npm run check` fails when career data is malformed (bad dates, overlapping roles, unknown colors), when a project, chart row or post names an icon or diagram that does not exist or misses a field, when **the resume disagrees with `src/data/career.js`** (a role, company, date range or graduation date that differs, or a role missing from the resume), or when a component uses a raw hex color or pixel font size instead of a token. Change a title or date in `career.js`, and the check tells you to change the resume too.
+
+### Layout and interactions
+
+The browser tests need Python with Playwright and Pillow (`pip install playwright pillow && playwright install chromium`).
 
 ```
 npm run build && npm run build:preview
@@ -123,7 +138,33 @@ It saves screenshots of every page at 390, 768, 1024 and 1440px in light and dar
 - a writing filter that shows anything other than exactly the posts with that topic;
 - a career run that keeps moving after you press pause.
 
-GitHub Actions runs it on both builds for every pull request and every push to `main`. If it fails, the site is not deployed, and the screenshots are saved with the run (Actions tab, "screens").
+### Accessibility
+
+```
+npm run test:a11y -- --base http://localhost:8000/
+```
+
+On every page (and the first post), in light and dark, at 390 and 1440px: the contrast of every piece of visible text against what is behind it (4.5:1, or 3:1 for large text), names for every link, button and field, alt text, one h1 and no skipped heading levels, a page language and title, and no repeated ids. In CI, axe-core runs as well and its findings are saved with the run (`axe.json`); add `--axe-strict` in the workflow to make serious ones fail the build too.
+
+### Speed budgets
+
+```
+npm run test:speed -- --base http://localhost:8000/ --dist dist
+```
+
+Each page on a simulated mid-range phone (4x slower CPU, slow 4G): main content on screen (LCP) within 2 s, layout shift under 0.05 (including while scrolling), under 100 KB of JavaScript and 30 KB of CSS (gzipped), and under 600 KB in total.
+
+### Visual changes
+
+```
+npm run test:visual
+```
+
+Screenshots of this build (served at port 8000) and of the live site, at 390 and 1440px in both themes with animations paused, compared pixel by pixel. Changed pages are saved as before, after and diff images in `.screens/visual/`. On a pull request, a visual change fails the check until you look at the images (Actions tab, "screens") and add the **visual change ok** label to the pull request; adding the label re-runs the check. Create the label once in the repository (Issues > Labels > New label).
+
+### In CI
+
+GitHub Actions runs all of these for every pull request and every push to `main` (the visual comparison on pull requests only). If any fails, the site is not deployed, and the screenshots and reports are saved with the run (Actions tab, "screens").
 
 ## Publish on GitHub Pages
 

@@ -37,7 +37,7 @@ function Header({ active }) {
             <Icon name="search" className="size-4" /><kbd className="hidden font-mono text-caption md:inline">⌘K</kbd>
           </button>
           {RESUME && (
-            <a href={href(RESUME)} download className="hidden min-h-10 items-center gap-1.5 rounded-md border border-rule-strong px-3 text-small font-medium text-ink transition-colors duration-(--duration-fast) hover:border-accent hover:text-accent sm:inline-flex">
+            <a href={href(RESUME)} download data-track="header-resume" className="hidden min-h-10 items-center gap-1.5 rounded-md border border-rule-strong px-3 text-small font-medium text-ink transition-colors duration-(--duration-fast) hover:border-accent hover:text-accent sm:inline-flex">
               <Icon name="download" className="size-4" />Resume
             </a>
           )}
@@ -65,7 +65,7 @@ function BuildStamp() {
 
 function FooterResume() {
   const href = useHref();
-  return <a className="inline-flex min-h-11 items-center gap-1.5 font-medium text-ink hover:text-accent" href={href(RESUME)} download>Resume<Icon name="download" className="size-4" /></a>;
+  return <a className="inline-flex min-h-11 items-center gap-1.5 font-medium text-ink hover:text-accent" href={href(RESUME)} download data-track="footer-resume">Resume<Icon name="download" className="size-4" /></a>;
 }
 
 function Footer() {
@@ -77,7 +77,7 @@ function Footer() {
           <p className="max-w-[24ch] font-display text-h2 font-semibold leading-tight md:text-h1">If you’re hiring, I’d like to hear from you.</p>
           <p className="mt-3 max-w-[60ch] text-body text-lead">I’m looking for full-time work in systems, infrastructure or applied AI from June 2027. Email is the quickest way to reach me.</p>
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <Button primary href={`mailto:${SITE.email}`}><Icon name="mail" className="size-[18px]" />{SITE.email}</Button>
+            <Button primary href={`mailto:${SITE.email}`} data-track="footer-email"><Icon name="mail" className="size-[18px]" />{SITE.email}</Button>
             <a className="inline-flex min-h-11 items-center gap-1.5 font-medium text-ink hover:text-accent" href={SITE.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn<Icon name="external" className="size-4" /><span className="sr-only"> (opens in a new tab)</span></a>
             <a className="inline-flex min-h-11 items-center gap-1.5 font-medium text-ink hover:text-accent" href={SITE.github} target="_blank" rel="noopener noreferrer">GitHub<Icon name="external" className="size-4" /><span className="sr-only"> (opens in a new tab)</span></a>
             {RESUME && <FooterResume />}
@@ -86,6 +86,7 @@ function Footer() {
             <div className="flex flex-col gap-1">
               <p className="text-caption text-lead">{SITE.name}, {SITE.location}</p>
               <BuildStamp />
+              {SITE.goatcounter && <p className="text-caption text-lead">Visits are counted with GoatCounter: no cookies, nothing personal.</p>}
             </div>
             <div className="flex items-center gap-3">
               <a href="#main" className="t-label inline-flex min-h-10 items-center text-lead hover:text-accent">Back to top</a>

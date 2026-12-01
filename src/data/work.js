@@ -1,27 +1,32 @@
+import { ROLES, STUDY, NEXT, ERA_TONE, eraYears, eraRole } from './career.js';
+
 // The career chart on the Work page: every role as a bar on a time axis, newest on top, so the
-// promotions read as a staircase. from/to are 'YYYY-MM'. `step` is how this role followed the one
-// below it: promoted, switch (new company, role and team) or pivot (to the MS). `next` is the open slot.
-// `cues` are the icons drawn inside the bar and `tag` the short words beside them (shown when the bar has
-// room); `focus` is the fuller version, read by screen readers and shown on hover.
+// promotions read as a staircase. Titles, companies and dates come from career.js; this adds how each
+// role is drawn. `step` is how a role followed the one below it: promoted, switch (new company, role
+// and team) or pivot (to the MS). `cues` are the icons inside the bar, `tag` the short words beside
+// them (shown when the bar has room), and `focus` the fuller version for screen readers and hover.
+/** @type {Record<string, import('./types.js').ChartExtra>} */
+const CHART = {
+  nvidia: { href: '#nvidia', step: 'switch', cues: ['gpu', 'server', 'shield'], focus: 'RTX CI, KubeVirt, security review', tag: 'RTX CI' },
+  lead: { href: '#abzooba', step: 'promoted', cues: ['layers', 'branch', 'sparkle'], focus: 'MLOps platform, CI/CD, pluggable LLMs', tag: 'MLOps, CI/CD, LLMs' },
+  senior: { href: '#era-2', step: 'promoted', cues: ['database', 'server', 'gauge'], focus: 'DataOps, Kubernetes, performance', tag: 'DataOps, K8s' },
+  swe: { href: '#era-1', step: 'promoted', cues: ['code', 'server'], focus: 'Backend services and APIs', tag: 'Backend, APIs' },
+  associate: { href: '#era-1', cues: ['code', 'chat'], focus: 'Chatbots and API integrations', tag: 'Chatbots' },
+};
 export const CAREER = [
-  { kind: 'next', title: 'Next: a full-time role', org: 'Open to roles', when: 'From June 2027', from: '2027-06', to: '2027-12', tone: 'accent' },
-  { kind: 'study', title: 'MS in Computer Science', org: 'Stony Brook University', when: 'Fall 2026 - May 2027', from: '2026-08', to: '2027-05', tone: 'accent', href: '#era-5', step: 'pivot', cues: ['eye', 'sparkle'], focus: 'Vision, VLMs' },
-  { title: 'Senior System Software Engineer', org: 'NVIDIA', from: '2025-01', to: '2026-06', tone: 'lime', href: '#nvidia', step: 'switch', cues: ['gpu', 'server', 'shield'], focus: 'RTX CI, KubeVirt, security review', tag: 'RTX CI' },
-  { title: 'Lead Product Engineer', org: 'Abzooba (UST)', from: '2022-08', to: '2024-12', tone: 'coral', href: '#abzooba', step: 'promoted', cues: ['layers', 'branch', 'sparkle'], focus: 'MLOps platform, CI/CD, pluggable LLMs', tag: 'MLOps, CI/CD, LLMs' },
-  { title: 'Senior Software Engineer', org: 'Abzooba', from: '2020-12', to: '2022-07', tone: 'teal', href: '#era-2', step: 'promoted', cues: ['database', 'server', 'gauge'], focus: 'DataOps, Kubernetes, performance', tag: 'DataOps, K8s' },
-  { title: 'Software Engineer', org: 'Abzooba', from: '2019-01', to: '2020-11', tone: 'pink', href: '#era-1', step: 'promoted', cues: ['code', 'server'], focus: 'Backend services and APIs', tag: 'Backend, APIs' },
-  { title: 'Associate Software Engineer', org: 'Abzooba', from: '2017-06', to: '2018-12', tone: 'pink', href: '#era-1', cues: ['code', 'chat'], focus: 'Chatbots and API integrations', tag: 'Chatbots' },
+  { kind: 'next', title: 'Next: a full-time role', org: 'Open to roles', when: NEXT.when, from: NEXT.from, to: '2027-12', tone: 'accent' },
+  { kind: 'study', ...STUDY, tone: ERA_TONE[STUDY.era], href: '#era-5', step: 'pivot', cues: ['eye', 'sparkle'], focus: 'Vision, VLMs' },
+  ...[...ROLES].reverse().map((r) => ({ ...r, tone: ERA_TONE[r.era], ...CHART[r.id] })),
 ];
 
-// Career eras, oldest first. `weight` sets each era's share of the timeline bar (roughly months).
+// Career eras, oldest first. Years and role lines come from career.js.
 export const ERAS = [
   {
     id: 'era-1',
-    years: '2017 - 2020',
+    years: eraYears('era-1'),
     org: 'Abzooba',
     title: 'Learn the craft',
-    role: 'Associate, then Software Engineer',
-    weight: 34,
+    role: eraRole('era-1'),
     metric: null,
     work: [
       'Chatbot services on Node.js and Microsoft Bot Framework',
@@ -32,11 +37,10 @@ export const ERAS = [
   },
   {
     id: 'era-2',
-    years: '2020 - 2022',
+    years: eraYears('era-2'),
     org: 'Abzooba',
     title: 'Make it scale',
-    role: 'Senior Software Engineer',
-    weight: 17,
+    role: eraRole('era-2'),
     metric: { value: '2x', label: 'API throughput' },
     work: [
       'Data versioning service on Pachyderm and MinIO',
@@ -47,35 +51,32 @@ export const ERAS = [
   },
   {
     id: 'era-3',
-    years: '2022 - 2024',
+    years: eraYears('era-3'),
     org: 'Abzooba',
     title: 'Own the platform',
-    role: 'Lead Product Engineer',
-    weight: 24,
+    role: eraRole('era-3'),
     metric: { value: '4', label: 'engineers mentored' },
     work: ['Core architect of Xpresso.ai', 'Pluggable LLMs, CI/CD on any cloud', 'Client delivery across time zones'],
     skills: ['Databricks', 'MLflow', 'DVC', 'WebSockets', 'Azure DevOps', 'AWS CodeBuild'],
   },
   {
     id: 'era-4',
-    years: '2025 - 2026',
+    years: eraYears('era-4'),
     org: 'NVIDIA',
     title: 'Bring RTX GPUs to CI',
     switch: 'New role and team',
-    role: 'Senior System Software Engineer',
-    weight: 15,
+    role: eraRole('era-4'),
     metric: { value: '0 → 1', label: 'RTX CI' },
     work: ['Windows VMs with RTX GPUs on Kubernetes', 'Job query service, an alternative to ARC', 'Windows on ARM, STRIDE review'],
     skills: ['KubeVirt', 'VFIO', 'QEMU/KVM', 'GitHub Actions', 'Prometheus', 'STRIDE'],
   },
   {
     id: 'era-5',
-    years: '2026 - 2027',
+    years: eraYears('era-5'),
     org: 'Stony Brook',
     title: 'Go deeper into vision and AI',
     pivot: 'Pivot to an MS',
-    role: 'Graduating May 2027',
-    weight: 9,
+    role: `Graduating ${STUDY.when.split(' - ')[1]}`,
     metric: { value: '3', label: 'projects in progress' },
     work: ['3D head reconstruction with GNM', 'RISC-V CPU', 'Vision-language model project'],
     skills: ['PyTorch', 'Computer vision', 'VLMs', 'SystemVerilog', 'C++'],

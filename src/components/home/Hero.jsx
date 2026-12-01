@@ -62,7 +62,7 @@ export function Hero() {
         <p className="text-title font-medium text-lead">{HERO.hello}</p>
         <h1 className="mt-3 font-display text-h2 font-semibold leading-[1.1] md:text-display">{HERO.title}</h1>
         <p className="mt-5 max-w-[58ch] text-large leading-relaxed text-lead">{HERO.lede[0]}</p>
-        <a href={href(LATEST.href)} style={tone('lime')}
+        <a href={href(LATEST.href)} data-track="hero-latest" style={tone('lime')}
           className="tint group mt-6 flex max-w-[58ch] items-start gap-3.5 rounded-md border p-4 transition-colors duration-(--duration-fast)">
           <Mark name="gpu" size="sm" />
           <span className="min-w-0">
@@ -72,9 +72,9 @@ export function Hero() {
           </span>
         </a>
         <div className="mt-7 flex flex-wrap items-center gap-3">
-          <Button primary href={href('work/')}>See my work</Button>
-          {RESUME && <Button href={href(RESUME)} download><Icon name="download" className="size-[18px]" />Resume</Button>}
-          <Button href={`mailto:${SITE.email}`}><Icon name="mail" className="size-[18px]" />Email me</Button>
+          <Button primary href={href('work/')} data-track="hero-work">See my work</Button>
+          {RESUME && <Button href={href(RESUME)} download data-track="hero-resume"><Icon name="download" className="size-[18px]" />Resume</Button>}
+          <Button href={`mailto:${SITE.email}`} data-track="hero-email"><Icon name="mail" className="size-[18px]" />Email me</Button>
         </div>
         <p className="mt-6 inline-flex items-center gap-2.5 text-small font-medium text-run">
           <span className="ping relative inline-block size-2 rounded-full bg-run" aria-hidden="true" />

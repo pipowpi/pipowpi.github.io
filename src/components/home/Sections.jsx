@@ -13,7 +13,7 @@ export function Highlights() {
     <ul className="grid grid-cols-1 gap-3 sm:grid-cols-3 md:gap-4" aria-label="Highlights">
       {HIGHLIGHTS.map((h) => (
         <li key={h.label} style={tone(h.tone)}>
-          <a href={href(h.href)} className="tint-soft group flex h-full flex-col rounded-md border border-t-[3px] border-t-accent p-4 transition-colors duration-(--duration-fast) md:p-5">
+          <a href={href(h.href)} data-track={`highlight-${h.label.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`} className="tint-soft group flex h-full flex-col rounded-md border border-t-[3px] border-t-accent p-4 transition-colors duration-(--duration-fast) md:p-5">
             <span className="t-stat whitespace-nowrap text-accent sm:t-metric xl:t-stat">{h.value}</span>
             <span className="mt-2 text-body font-semibold text-ink">{h.label}</span>
             <span className="mt-1 text-small leading-snug text-lead">{h.ctx}</span>
@@ -63,7 +63,7 @@ export function SelectedWork() {
   return (
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
       {CASES.map((c) => (
-        <Sheet key={c.to} as="a" interactive href={href(c.to)} style={tone(c.tone)} className="tint-soft group flex flex-col overflow-hidden border-t-[3px] border-t-accent p-5 md:p-6">
+        <Sheet key={c.to} as="a" interactive href={href(c.to)} data-track={`selected-${c.to.split('#')[1] || c.to}`} style={tone(c.tone)} className="tint-soft group flex flex-col overflow-hidden border-t-[3px] border-t-accent p-5 md:p-6">
           <div className="-mx-5 -mt-5 mb-5 flex h-[200px] items-center justify-center border-b border-rule bg-paper px-5 py-4 md:-mx-6 md:-mt-6 md:h-[220px] md:px-6">
             <Diagram name={c.diagram} tone={c.tone} className={`h-full max-w-full ${c.aspect}`} />
           </div>

@@ -15,10 +15,14 @@ export const SITE = {
   url: 'https://pipowpi.github.io/',
   availability: 'Open to roles from June 2027',
   seeking: 'Systems, infrastructure and applied AI roles',
+  // Visit counts with GoatCounter (no cookies, no personal data). Off while empty. To turn it on, sign
+  // up at goatcounter.com and put your site code here (the "pipowpi" in pipowpi.goatcounter.com).
+  goatcounter: '',
 };
 
 // Each section has one color, used everywhere it appears: its home page tile, its nav underline,
 // and links and cards on its own page. The resume is amber, the site's main accent.
+/** @type {Record<string, import('./types.js').Tone>} */
 export const SECTION_TONE = { work: 'lime', projects: 'pink', writing: 'teal', about: 'coral', resume: 'accent' };
 
 export const NAV = [
@@ -49,6 +53,7 @@ export const PAGE_META = {
 // One color per topic, used the same way everywhere (writing tags, toolbox, focus areas):
 // lime for infrastructure and GPUs, teal for CI/CD, coral for ML platforms, pink for security,
 // amber for vision and AI. Career stages and projects have their own colors in their data files.
+/** Each writing topic's color. @type {Record<string, import('./types.js').Tone>} */
 export const TOPIC_TONE = {
   Infrastructure: 'lime', GPUs: 'lime', Virtualization: 'lime',
   'CI/CD': 'teal', 'CI/CD and observability': 'teal', DevOps: 'teal',
@@ -58,4 +63,5 @@ export const TOPIC_TONE = {
   Languages: 'ink', 'Backend and APIs': 'pink',
   'Infrastructure and DevOps': 'lime', 'CI/CD and monitoring': 'teal',
 };
+/** @param {string} t */
 export const topicTone = (t) => TOPIC_TONE[t] || 'accent';

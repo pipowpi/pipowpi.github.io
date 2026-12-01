@@ -1,6 +1,6 @@
 import { renderToString } from 'react-dom/server';
 import App from './App.jsx';
-import { SITE, PAGE_META } from './data/site.js';
+import { SITE, PAGE_META, SECTION_TONE } from './data/site.js';
 import { PYTORCH_CI, XPRESSO } from './data/work.js';
 import { HEAD, COURSE, PERSONAL } from './data/projects.js';
 import FILES from './generated/files.json';
@@ -23,6 +23,23 @@ export function routes(posts) {
 }
 
 const urlOf = (route) => SITE.url + route.file.replace(/index\.html$/, '');
+
+// Share card for each page (assets/og/<key>.png). The build copies the default card to every key;
+// scripts/og.py then draws the real one from ogCards() below (CI does this on every deploy).
+const HOME_LINE = 'I build the systems that help teams develop, test and ship software.';
+const ogKey = (route) => (route.page === 'post' ? `post-${route.slug}` : route.page);
+const hasCard = (route) => !['styleguide', '404'].includes(route.page);
+export function ogCards(routes) {
+  return routes.filter(hasCard).map((r) => {
+    const section = r.page === 'post' ? 'writing' : r.page;
+    return {
+      key: ogKey(r),
+      kicker: r.page === 'home' ? '' : r.page === 'post' ? '/writing' : `/${r.page}`,
+      tone: SECTION_TONE[section] || 'accent',
+      title: r.page === 'home' ? HOME_LINE : r.page === 'post' ? r.title : PAGE_META[r.page].description,
+    };
+  });
+}
 
 // Structured data: who the site is about (home), and what each post is (posts).
 function jsonLd(route, url) {
@@ -48,15 +65,16 @@ export function render(route) {
     `<meta property="og:description" content="${esc(meta.description)}">`,
     `<meta property="og:type" content="${route.page === 'post' ? 'article' : 'website'}">`,
     `<meta property="og:url" content="${url}">`,
-    `<meta property="og:image" content="${SITE.url}assets/img/og.png">`,
+    `<meta property="og:image" content="${SITE.url}${hasCard(route) ? `assets/og/${ogKey(route)}.png` : 'assets/img/og.png'}">`,
     '<meta property="og:image:width" content="1200">',
     '<meta property="og:image:height" content="630">',
     '<meta name="twitter:card" content="summary_large_image">',
     `<link rel="alternate" type="application/rss+xml" title="${esc(SITE.name)}: writing" href="${route.root}writing/feed.xml">`,
     '<meta name="color-scheme" content="light dark">',
     '<meta name="theme-color" content="#121316">',
-    `<link rel="preload" href="${route.root}assets/fonts/fira-sans-400.woff" as="font" type="font/woff" crossorigin>`,
-    `<link rel="preload" href="${route.root}assets/fonts/bitter-var.woff" as="font" type="font/woff" crossorigin>`,
+    `<link rel="preload" href="${route.root}assets/fonts/fira-sans-400.woff2" as="font" type="font/woff2" crossorigin>`,
+    `<link rel="preload" href="${route.root}assets/fonts/bitter-var.woff2" as="font" type="font/woff2" crossorigin>`,
+    SITE.goatcounter ? `<script data-goatcounter="https://${SITE.goatcounter}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>` : '',
     ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>` : '',
   ].filter(Boolean).join('\n');
   const html = renderToString(<App page={route.page} root={route.root} slug={route.slug || null} />);

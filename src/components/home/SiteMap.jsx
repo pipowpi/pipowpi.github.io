@@ -20,7 +20,7 @@ export function SiteMap() {
         {tiles.map((t, i) => (
           // An odd tile out on the two-column phone grid spans both columns.
           <li key={t.key} style={tone(SECTION_TONE[t.key])} className={cn(tiles.length % 2 && i === tiles.length - 1 && 'col-span-2 lg:col-span-1')}>
-            <a href={t.to} download={t.download || undefined}
+            <a href={t.to} download={t.download || undefined} data-track={`tile-${t.key}`}
               className="tint group flex h-full flex-col rounded-md border p-4 transition-colors duration-(--duration-fast) md:p-5">
               <span className="flex items-center justify-between gap-2">
                 <span className="t-label font-semibold text-accent">{t.label}</span>

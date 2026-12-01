@@ -11,7 +11,13 @@
     "preview": "python3 -m http.server 8000 -d dist",
     "preview:drafts": "python3 -m http.server 8001 -d .preview",
     "test": "python3 tests/webapp_test.py",
-    "resume": "latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=.resume-build resume/resume.tex && mkdir -p assets/files && cp .resume-build/resume.pdf assets/files/Gopi-Krishna-Kanugula-Resume.pdf"
+    "resume": "latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=.resume-build resume/resume.tex && mkdir -p assets/files && cp .resume-build/resume.pdf assets/files/Gopi-Krishna-Kanugula-Resume.pdf",
+    "check": "node scripts/check.mjs",
+    "typecheck": "npx -y -p typescript@5.9.2 tsc -p tsconfig.json",
+    "og": "python3 scripts/og.py",
+    "test:a11y": "python3 tests/a11y_test.py",
+    "test:speed": "python3 tests/perf_test.py",
+    "test:visual": "python3 tests/visual_diff.py --base http://localhost:8000/ --ref https://pipowpi.github.io/"
   },
   "devDependencies": {
     "clsx": "^2.1.1",

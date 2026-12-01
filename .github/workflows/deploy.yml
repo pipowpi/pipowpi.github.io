@@ -1,5 +1,13 @@
 # Builds and tests the site on every pull request and every push to main. Only a push to main
 # (or a manual run on main from the Actions tab) deploys it to GitHub Pages.
+#
+# Gates, in order (any failure stops the deploy):
+#   1. data, resume and style checks (npm run check) and type checks (npm run typecheck)
+#   2. layout and interaction tests on the live build and the drafts preview (tests/webapp_test.py)
+#   3. accessibility: contrast, names, headings (tests/a11y_test.py), plus an axe-core report
+#   4. speed budgets on a throttled phone (tests/perf_test.py)
+#   5. pull requests only: screenshots compared with the live site (tests/visual_diff.py). Changes
+#      fail the check until the pull request gets the "visual change ok" label.
 # One-time setup on GitHub: Settings > Pages > Build and deployment > Source: GitHub Actions.
 name: Build, test and deploy
 
@@ -7,6 +15,8 @@ on:
   push:
     branches: [main]
   pull_request:
+    # labeled/unlabeled: adding the "visual change ok" label re-runs the check.
+    types: [opened, synchronize, reopened, labeled, unlabeled]
   workflow_dispatch:
 
 permissions:
@@ -44,6 +54,13 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # Career data, projects and posts are well formed, the resume matches src/data/career.js, and
+      # components use design tokens instead of one-off colors and sizes. Then JSDoc type checks.
+      - name: Check data, resume and styles
+        run: |
+          npm run check
+          npm run typecheck
+
       # The live site (published posts only), then a preview with drafts so post pages and the
       # writing filters are tested too.
       - name: Build
@@ -56,15 +73,44 @@ jobs:
           python-version: '3.12'
 
       # Layout and interaction checks (tests/webapp_test.py) on both builds. A failure stops the deploy.
-      - name: Test
+      - name: Set up the test browser
         run: |
-          pip install playwright
+          pip install playwright pillow
           python -m playwright install --with-deps chromium
+
+      # A share image for every page (assets/og/<page>.png), drawn from the built pages.
+      - name: Draw share cards
+        run: |
+          python scripts/og.py dist
+          python scripts/og.py .preview
+
+      - name: Serve the builds
+        run: |
           python -m http.server 8000 -d dist >/dev/null 2>&1 &
           python -m http.server 8001 -d .preview >/dev/null 2>&1 &
           sleep 1
+
+      # Layout and interaction checks on both builds.
+      - name: Test layout and interactions
+        run: |
           python tests/webapp_test.py --base http://localhost:8000/ --out .screens/live
           python tests/webapp_test.py --base http://localhost:8001/ --out .screens/preview
+
+      # Our contrast, naming and heading checks fail the run. axe-core runs too and its findings are
+      # reported (.screens/axe.json); add --axe-strict to make serious ones fail the run as well.
+      - name: Test accessibility
+        run: |
+          (cd "$RUNNER_TEMP" && npm pack axe-core@4.10.2 --silent && tar xzf axe-core-4.10.2.tgz)
+          python tests/a11y_test.py --base http://localhost:8000/ --axe "$RUNNER_TEMP/package/axe.min.js" --report .screens/axe.json
+          python tests/a11y_test.py --base http://localhost:8001/
+
+      - name: Test speed budgets
+        run: python tests/perf_test.py --base http://localhost:8000/ --dist dist
+
+      # Pull requests only: compare with the live site. Intended changes are approved with the label.
+      - name: Compare screenshots with the live site
+        if: github.event_name == 'pull_request'
+        run: python tests/visual_diff.py --base http://localhost:8000/ --ref https://pipowpi.github.io/ --out .screens/visual ${{ contains(github.event.pull_request.labels.*.name, 'visual change ok') && '--approve' || '' }}
 
       - uses: actions/upload-artifact@v4
         if: always()
@@ -95,3 +141,4 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+

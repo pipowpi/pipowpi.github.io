@@ -1,3 +1,5 @@
+import { STUDY, role, eraYears, eraRole, monthLabel } from './career.js';
+
 // Home page content. The home page is about who Gopi is and the phase he is in now;
 // diagrams of the work itself live on the Work and Projects pages.
 
@@ -40,13 +42,13 @@ export const NOW = [
 // (new company, role and team); the pivot marks the move from industry to the MS; the MS is the
 // running stage; the full-time role is the deploy job, waiting for review.
 export const CAREER_STEPS = [
-  { kind: 'stage', time: '2017 - 2020', name: 'Learn the craft', tone: 'pink', org: 'Abzooba', role: 'Associate, then Software Engineer', sub: 'Chatbot services and their integrations' },
-  { kind: 'stage', time: '2020 - 2022', name: 'Make it scale', tone: 'teal', org: 'Abzooba', role: 'Senior Software Engineer', sub: 'DataOps versioning on Pachyderm and MinIO, production Kubernetes' },
-  { kind: 'stage', time: '2022 - 2024', name: 'Own the platform', tone: 'coral', org: 'Abzooba', role: 'Lead Product Engineer', sub: 'Core architect of the Xpresso.ai MLOps platform, mentored 4 engineers' },
-  { kind: 'switch', time: 'Jan 2025', name: 'Switch', tone: 'ink', org: 'New role, new team', sub: 'From leading MLOps product engineering to system software at NVIDIA' },
-  { kind: 'stage', time: '2025 - 2026', name: 'Bring RTX GPUs to CI', tone: 'lime', org: 'NVIDIA', role: 'Senior System Software Engineer', sub: 'Designed and built RTX CI for PyTorch on Windows' },
+  { kind: 'stage', time: eraYears('era-1'), name: 'Learn the craft', tone: 'pink', org: 'Abzooba', role: eraRole('era-1'), sub: 'Chatbot services and their integrations' },
+  { kind: 'stage', time: eraYears('era-2'), name: 'Make it scale', tone: 'teal', org: 'Abzooba', role: eraRole('era-2'), sub: 'DataOps versioning on Pachyderm and MinIO, production Kubernetes' },
+  { kind: 'stage', time: eraYears('era-3'), name: 'Own the platform', tone: 'coral', org: 'Abzooba', role: eraRole('era-3'), sub: 'Core architect of the Xpresso.ai MLOps platform, mentored 4 engineers' },
+  { kind: 'switch', time: monthLabel(role('nvidia').from), name: 'Switch', tone: 'ink', org: 'New role, new team', sub: 'From leading MLOps product engineering to system software at NVIDIA' },
+  { kind: 'stage', time: eraYears('era-4'), name: 'Bring RTX GPUs to CI', tone: 'lime', org: 'NVIDIA', role: eraRole('era-4'), sub: 'Designed and built RTX CI for PyTorch on Windows' },
   { kind: 'pivot', time: '2026', name: 'Pivot', tone: 'accent', org: 'Industry to an MS', sub: 'To stop treating models and LLMs as a black box, and understand them well enough to build better infrastructure for them' },
-  { kind: 'stage', time: '2026 - 2027', name: 'Go deeper into vision and AI', tone: 'accent', org: 'Stony Brook', role: 'MS in Computer Science', why: 'Why: to understand the models I build infrastructure for', sub: 'Computer vision, VLMs and systems' },
+  { kind: 'stage', time: eraYears('era-5'), name: 'Go deeper into vision and AI', tone: 'accent', org: 'Stony Brook', role: STUDY.title, why: 'Why: to understand the models I build infrastructure for', sub: 'Computer vision, VLMs and systems' },
   { kind: 'deploy', time: 'June 2027', name: 'Deploy: full-time role', tone: 'accent', org: 'Waiting for review', sub: 'Systems, infrastructure and applied AI' },
 ];
 

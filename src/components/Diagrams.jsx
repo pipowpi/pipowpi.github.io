@@ -410,6 +410,8 @@ const STEPS = { api: [4, 900, 3], pipeline: [5, 1100, 4], gpuvm: [4, 1500, 3], m
 
 // A diagram in the layout. `tone` sets its highlight color. Drawings with steps render one frame per
 // step; the one matching data-step is shown (styles.css, .mt-f).
+export const DIAGRAM_NAMES = Object.keys(MOTIFS);
+
 export function Motif({ name, tone = 'accent', className = '' }) {
   const M = MOTIFS[name];
   const [n, ms, rest] = STEPS[name] || [1, 0, 0];

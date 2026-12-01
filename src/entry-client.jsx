@@ -2,7 +2,20 @@
 // React and the island components are loaded on demand from hydrate.jsx.
 const html = document.documentElement;
 
-// ---- Theme toggle (light / dark), remembered in localStorage.
+// ---- Theme: follows the system setting (boot script in build.mjs) until the visitor uses the toggle,
+// which is remembered in localStorage.
+function setTheme(next) {
+  html.setAttribute('data-theme', next);
+  document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute('content', next === 'dark' ? '#121316' : '#F4F4F2'));
+  syncThemeButtons();
+}
+function savedTheme() {
+  try { return localStorage.getItem('gkk-theme'); } catch (e) { return null; }
+}
+window.matchMedia?.('(prefers-color-scheme: light)').addEventListener?.('change', (e) => {
+  if (!savedTheme()) setTheme(e.matches ? 'light' : 'dark');
+});
+
 function syncThemeButtons() {
   const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
   document.querySelectorAll('[data-theme-toggle]').forEach((b) => {
@@ -29,10 +42,8 @@ document.addEventListener('click', (e) => {
   const theme = e.target.closest('[data-theme-toggle]');
   if (theme) {
     const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-    html.setAttribute('data-theme', next);
     store('gkk-theme', next);
-    document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute('content', next === 'dark' ? '#121316' : '#F4F4F2'));
-    syncThemeButtons();
+    setTheme(next);
     return;
   }
   const motion = e.target.closest('[data-motion-toggle]');
@@ -81,6 +92,9 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
+// ---- Visitor counts (GoatCounter), only when the site has it turned on (SITE.goatcounter).
+if (document.querySelector('script[data-goatcounter]')) import('./analytics.js');
+
 // ---- Wide charts that scroll sideways on phones start at their newest end.
 document.querySelectorAll('[data-scroll-end]').forEach((el) => { el.scrollLeft = el.scrollWidth; });
 
@@ -99,7 +113,7 @@ if (spy && 'IntersectionObserver' in window) {
 
 // ---- Pause looping CSS animations while they are off screen. Each animated element is watched
 // through its parent, because a moving element can be clipped out of view by its own animation.
-const LOOPS = '.rot, .ping, .busy-fill, .tline, .conn, .mt-spin, .mt-scan, .mt-draw, .tassel, .door-glow, .chip-comet, .chip-ticker, .chip-led, [class*="animate-"]';
+const LOOPS = '.rot, .ping, .busy-fill, .tline, .conn, .mt-spin, .mt-scan, .tassel, .door-glow, .chip-comet, .chip-ticker, .chip-led, [class*="animate-"]';
 if ('IntersectionObserver' in window) {
   const kids = new Map();
   const io = new IntersectionObserver((entries) => {
