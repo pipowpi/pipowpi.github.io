@@ -1,5 +1,7 @@
-import { SITE, NAV } from '../data/site.js';
-import { Button, Icon, MotionToggle, ThemeToggle, Wrap, cn, useHref } from './ui.jsx';
+import { SITE, NAV, SECTION_TONE } from '../data/site.js';
+import { RESUME } from '../data/assets.js';
+import BUILD from '../generated/build.json';
+import { Button, Icon, MotionToggle, PiMark, ThemeToggle, Wrap, cn, tone, useHref } from './ui.jsx';
 
 // The page background: a blueprint grid with a soft wash of the page's two colors along the top,
 // both fading out within the first screen (styles in styles.css, .backdrop).
@@ -13,14 +15,14 @@ function Header({ active }) {
     <header className="sticky top-0 z-30 border-b pt-[env(safe-area-inset-top)] border-rule bg-[var(--header)] backdrop-blur-md">
       <Wrap className="flex items-center justify-between gap-3 py-3">
         <a className="flex items-center gap-3 text-ink" href={href('')} aria-label={`${SITE.name}, home`}>
-          <span className="inline-flex size-9 items-center justify-center rounded-md bg-accent font-display text-small font-bold text-on-accent">{SITE.initials}</span>
+          <span className="inline-flex size-9 items-center justify-center rounded-md bg-accent text-on-accent"><PiMark className="size-6" /></span>
           <span className="hidden font-display text-large font-semibold md:inline" translate="no">{SITE.name}</span>
         </a>
         <div className="flex items-center gap-1 sm:gap-2">
           <nav aria-label="Main">
             <ul className="flex">
               {NAV.map((n) => (
-                <li key={n.key}>
+                <li key={n.key} style={tone(SECTION_TONE[n.key])}>
                   <a href={href(n.href)} aria-current={active === n.key ? 'page' : undefined}
                     className={cn('relative inline-flex min-h-10 items-center px-2 text-small font-medium sm:px-3 sm:text-body',
                       active === n.key ? 'text-ink after:absolute after:inset-x-2 after:-bottom-[13px] after:h-[3px] after:bg-accent sm:after:inset-x-3' : 'text-lead hover:text-ink')}>
@@ -30,11 +32,40 @@ function Header({ active }) {
               ))}
             </ul>
           </nav>
+          <button type="button" data-palette-open aria-label="Jump to a page, project or post" aria-keyshortcuts="Control+K Meta+K /"
+            className="hidden min-h-10 cursor-pointer items-center gap-2 rounded-md border border-rule-strong px-2.5 text-small text-lead transition-colors duration-(--duration-fast) hover:border-accent hover:text-accent sm:inline-flex">
+            <Icon name="search" className="size-4" /><kbd className="hidden font-mono text-caption md:inline">⌘K</kbd>
+          </button>
+          {RESUME && (
+            <a href={href(RESUME)} download className="hidden min-h-10 items-center gap-1.5 rounded-md border border-rule-strong px-3 text-small font-medium text-ink transition-colors duration-(--duration-fast) hover:border-accent hover:text-accent sm:inline-flex">
+              <Icon name="download" className="size-4" />Resume
+            </a>
+          )}
           <ThemeToggle />
         </div>
       </Wrap>
     </header>
   );
+}
+
+const BUILD_DATE = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+// The site's own pipeline, in one line: when and from which commit this copy was built and tested.
+function BuildStamp() {
+  if (!BUILD.ci) return <p className="text-caption text-lead">Local build</p>;
+  const date = BUILD_DATE.format(new Date(`${BUILD.date}T12:00:00Z`));
+  return (
+    <p className="flex flex-wrap items-center gap-x-1.5 text-caption text-lead">
+      <span aria-hidden="true" className="inline-block size-2 rounded-full bg-pass" />
+      <span>Built and tested on {date} from commit</span>
+      <a href={BUILD.commitUrl} className="inline-flex min-h-6 items-center font-mono text-ink underline decoration-rule-strong underline-offset-4 hover:text-accent" target="_blank" rel="noopener noreferrer">{BUILD.sha}<span className="sr-only"> (opens in a new tab)</span></a>
+      {BUILD.runUrl && <a href={BUILD.runUrl} className="inline-flex min-h-6 items-center underline decoration-rule-strong underline-offset-4 hover:text-accent" target="_blank" rel="noopener noreferrer">see the run<span className="sr-only"> (opens in a new tab)</span></a>}
+    </p>
+  );
+}
+
+function FooterResume() {
+  const href = useHref();
+  return <a className="inline-flex min-h-11 items-center gap-1.5 font-medium text-ink hover:text-accent" href={href(RESUME)} download>Resume<Icon name="download" className="size-4" /></a>;
 }
 
 function Footer() {
@@ -49,9 +80,13 @@ function Footer() {
             <Button primary href={`mailto:${SITE.email}`}><Icon name="mail" className="size-[18px]" />{SITE.email}</Button>
             <a className="inline-flex min-h-11 items-center gap-1.5 font-medium text-ink hover:text-accent" href={SITE.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn<Icon name="external" className="size-4" /><span className="sr-only"> (opens in a new tab)</span></a>
             <a className="inline-flex min-h-11 items-center gap-1.5 font-medium text-ink hover:text-accent" href={SITE.github} target="_blank" rel="noopener noreferrer">GitHub<Icon name="external" className="size-4" /><span className="sr-only"> (opens in a new tab)</span></a>
+            {RESUME && <FooterResume />}
           </div>
           <div className="mt-10 flex flex-wrap items-center justify-between gap-4">
-            <p className="text-caption text-lead">{SITE.name}, {SITE.location}</p>
+            <div className="flex flex-col gap-1">
+              <p className="text-caption text-lead">{SITE.name}, {SITE.location}</p>
+              <BuildStamp />
+            </div>
             <div className="flex items-center gap-3">
               <a href="#main" className="t-label inline-flex min-h-10 items-center text-lead hover:text-accent">Back to top</a>
               <MotionToggle />
@@ -69,7 +104,8 @@ export function Layout({ active, children }) {
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:text-on-accent">Skip to content</a>
       <Backdrop page={active} />
       <Header active={active} />
-      <main id="main">{children}</main>
+      {/* On a section's own page, links and cards take that section's color. */}
+      <main id="main" style={SECTION_TONE[active] ? tone(SECTION_TONE[active]) : undefined}>{children}</main>
       <Footer />
     </>
   );

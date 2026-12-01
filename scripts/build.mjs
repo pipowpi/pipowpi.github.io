@@ -64,7 +64,7 @@ function resetOut() {
   fs.rmSync(OUT, { recursive: true, force: true });
   fs.mkdirSync(OUT, { recursive: true });
   fs.writeFileSync(path.join(OUT, MARKER), 'Made by scripts/build.mjs. This folder is deleted and rebuilt on every build.\n');
-  for (const dir of ['assets/fonts', 'assets/img']) {
+  for (const dir of ['assets/fonts', 'assets/img', 'assets/files'].filter((d) => fs.existsSync(path.join(ROOT, d)))) {
     fs.cpSync(path.join(ROOT, dir), path.join(OUT, dir), { recursive: true });
   }
   fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
@@ -255,6 +255,20 @@ async function build() {
   // Drafts left out of this build: only their titles are shown, as "in review", on the Writing page.
   const upcoming = all.filter((p) => !posts.includes(p)).map(({ slug, title, summary, tags, diagram }) => ({ slug, title, summary, tags, diagram }));
   write('src/generated/upcoming.json', JSON.stringify(upcoming, null, 2) + '\n');
+  // Where this build came from, shown in the footer. In GitHub Actions the deploy only happens after
+  // the browser tests pass, so a CI build can say it was tested; a local build says so instead.
+  const ci = process.env.GITHUB_ACTIONS === 'true';
+  const sha = process.env.GITHUB_SHA || '';
+  const repo = process.env.GITHUB_REPOSITORY || '';
+  write('src/generated/build.json', JSON.stringify({
+    ci,
+    date: new Date().toISOString().slice(0, 10),
+    sha: sha.slice(0, 7),
+    commitUrl: ci && repo && sha ? `https://github.com/${repo}/commit/${sha}` : '',
+    runUrl: ci && repo && process.env.GITHUB_RUN_ID ? `https://github.com/${repo}/actions/runs/${process.env.GITHUB_RUN_ID}` : '',
+  }) + '\n');
+  // Which optional files exist (the resume PDF), so pages only link to files that are there.
+  write('src/generated/files.json', JSON.stringify({ resume: fs.existsSync(path.join(ROOT, 'assets/files/Gopi-Krishna-Kanugula-Resume.pdf')) }) + '\n');
 
   const [css, js, server] = await Promise.all([buildCss(), buildClient(), loadServer()]);
   const hash = (s) => crypto.createHash('sha256').update(s).digest('hex').slice(0, 10);

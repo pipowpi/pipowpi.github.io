@@ -1,7 +1,10 @@
 import { SITE } from '../../data/site.js';
-import { HERO, LATEST, FACTS, PHASE, NOW } from '../../data/home.js';
-import { Button, Icon, Mark, Sheet, Stat, TextLink, Wrap, cn, tone, useHref } from '../ui.jsx';
+import { HERO, LATEST, PHASE, NOW } from '../../data/home.js';
+import { RESUME } from '../../data/assets.js';
+import { Button, Icon, Mark, Sheet, TextLink, Wrap, cn, tone, useHref } from '../ui.jsx';
 import { StepIcon, STATE_TEXT } from './StepIcons.jsx';
+import { SiteMap } from './SiteMap.jsx';
+import { HeroChip } from './HeroChip.jsx';
 
 // Where this academic year stands: a four-stop track, the first stop running.
 function PhaseTrack() {
@@ -22,15 +25,19 @@ function PhaseTrack() {
   );
 }
 
-function NowCard() {
+// The current phase: the MS, where the year stands, and what's being built and learned.
+export function NowCard() {
   const href = useHref();
   return (
-    <Sheet as="aside" aria-labelledby="now-title" className="p-5 md:p-6">
-      <h2 id="now-title" className="font-display text-h4 font-semibold leading-tight">Right now</h2>
-      <div className="mt-5"><PhaseTrack /></div>
-      <dl className="mt-5 border-t border-rule">
+    <Sheet as="aside" aria-labelledby="now-title" className="grid grid-cols-1 gap-5 p-5 md:p-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-8">
+      <div>
+        <h2 id="now-title" className="font-display text-h4 font-semibold leading-tight">Right now</h2>
+        <p className="mt-2 text-small leading-relaxed text-lead">{HERO.lede[1]}</p>
+      </div>
+      <div className="lg:pt-1"><PhaseTrack /></div>
+      <dl className="border-t border-rule lg:border-t-0">
         {NOW.map((r) => (
-          <div key={r.k} style={tone(r.tone)} className="flex gap-3.5 border-b border-rule py-3 last:border-b-0 last:pb-0">
+          <div key={r.k} style={tone(r.tone)} className="flex gap-3.5 border-b border-rule py-3 first:lg:pt-0 last:border-b-0 last:pb-0">
             <Mark name={r.icon} size="sm" />
             <div className="min-w-0">
               <dt className="t-label text-ink">{r.k}</dt>
@@ -45,15 +52,18 @@ function NowCard() {
   );
 }
 
+// Who Gopi is and his strongest recent work on the left, the π chip on the right (768px and up),
+// then a row of section tiles across the full width.
 export function Hero() {
   const href = useHref();
   return (
-    <Wrap className="grid grid-cols-1 items-center gap-10 pt-10 pb-10 md:pt-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-14">
+    <Wrap className="grid grid-cols-1 gap-x-14 gap-y-10 pt-10 pb-10 md:pt-12 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:items-start">
       <div>
         <p className="text-title font-medium text-lead">{HERO.hello}</p>
         <h1 className="mt-3 font-display text-h2 font-semibold leading-[1.1] md:text-display">{HERO.title}</h1>
+        <p className="mt-5 max-w-[58ch] text-large leading-relaxed text-lead">{HERO.lede[0]}</p>
         <a href={href(LATEST.href)} style={tone('lime')}
-          className="group mt-6 flex max-w-[58ch] items-start gap-3.5 rounded-md border border-[color-mix(in_srgb,var(--accent)_40%,transparent)] bg-wash p-4 transition-colors duration-(--duration-fast) hover:border-accent">
+          className="tint group mt-6 flex max-w-[58ch] items-start gap-3.5 rounded-md border p-4 transition-colors duration-(--duration-fast)">
           <Mark name="gpu" size="sm" />
           <span className="min-w-0">
             <span className="t-label block text-accent">{LATEST.label}</span>
@@ -61,20 +71,18 @@ export function Hero() {
             <span className="mt-1.5 inline-flex items-center gap-1 text-small font-medium text-accent underline decoration-[color-mix(in_srgb,var(--accent)_40%,transparent)] underline-offset-4 group-hover:decoration-accent">{LATEST.link}<Icon name="arrow" className="size-4" /></span>
           </span>
         </a>
-        {HERO.lede.map((para, i) => <p key={i} className={cn('max-w-[58ch] text-large leading-relaxed text-lead', i ? 'mt-3' : 'mt-5')}>{para}</p>)}
-        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+        <div className="mt-7 flex flex-wrap items-center gap-3">
           <Button primary href={href('work/')}>See my work</Button>
+          {RESUME && <Button href={href(RESUME)} download><Icon name="download" className="size-[18px]" />Resume</Button>}
           <Button href={`mailto:${SITE.email}`}><Icon name="mail" className="size-[18px]" />Email me</Button>
         </div>
-        <p className="mt-7 inline-flex items-center gap-2.5 text-small font-medium text-run">
+        <p className="mt-6 inline-flex items-center gap-2.5 text-small font-medium text-run">
           <span className="ping relative inline-block size-2 rounded-full bg-run" aria-hidden="true" />
           {SITE.availability}
         </p>
-        <dl className="mt-8 grid max-w-[560px] grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-4">
-          {FACTS.map((f) => <Stat key={f.label} value={f.n} label={f.label} tone={f.tone} />)}
-        </dl>
       </div>
-      <NowCard />
+      <HeroChip className="hidden md:mx-auto md:block md:w-full md:max-w-[480px] lg:max-w-none lg:self-center" />
+      <div className="lg:col-span-2"><SiteMap /></div>
     </Wrap>
   );
 }

@@ -18,3 +18,10 @@ dist/
 /assets/app.css
 /assets/app.js
 .preview/
+# LaTeX build files for the resume (npm run resume)
+.resume-build/
+resume/*.aux
+resume/*.log
+resume/*.out
+resume/*.fls
+resume/*.fdb_latexmk

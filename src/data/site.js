@@ -2,12 +2,13 @@
 export const SITE = {
   name: 'Gopi Krishna Kanugula',
   short: 'Gopi',
-  initials: 'GK',
   role: 'Systems and infrastructure engineer',
   description:
     'Systems and infrastructure engineer working on CI/CD, GPU virtualization and MLOps, now studying vision-language models at Stony Brook University.',
   email: 'pi.kanugula@gmail.com',
-  linkedin: 'https://linkedin.com/in/gopi-krishna-kanugula-0099a711a/',
+  // Put the PDF at this path to turn on every resume link on the site (header, home, footer).
+  resume: 'assets/files/Gopi-Krishna-Kanugula-Resume.pdf',
+  linkedin: 'https://linkedin.com/in/gopi-krishna-kanugula/',
   github: 'https://github.com/pipowpi',
   location: 'Stony Brook, NY',
   // Where the site is served. Used for canonical links, the sitemap, the RSS feed and link previews.
@@ -15,6 +16,10 @@ export const SITE = {
   availability: 'Open to roles from June 2027',
   seeking: 'Systems, infrastructure and applied AI roles',
 };
+
+// Each section has one color, used everywhere it appears: its home page tile, its nav underline,
+// and links and cards on its own page. The resume is amber, the site's main accent.
+export const SECTION_TONE = { work: 'lime', projects: 'pink', writing: 'teal', about: 'coral', resume: 'accent' };
 
 export const NAV = [
   { key: 'work', label: 'Work', href: 'work/' },

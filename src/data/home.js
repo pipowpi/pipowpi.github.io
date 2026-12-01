@@ -5,20 +5,22 @@ export const HERO = {
   hello: 'Hi, I’m Gopi.',
   title: 'I build the systems that help teams develop, test and ship software.',
   lede: [
-    'The software might be a web app, an ML model or an LLM agent. Over eight years at Abzooba and NVIDIA, I’ve worked on most of the stack behind it. I’ve written Python APIs, set up and monitored machines, managed infrastructure as code and built CI/CD pipelines. When something breaks, I can find the cause at any layer, from the OS to the code to the database.',
+    'Over eight years at Abzooba and NVIDIA, I’ve worked across the stack: Python APIs, infrastructure as code, machine setup and monitoring, and CI/CD. When something breaks, I can find the cause at any layer, from the OS to the code to the database.',
     'I’m now studying for an MS in Computer Science at Stony Brook, focusing on computer vision and vision-language models. I want to understand the models as well as I understand the infrastructure around them.',
   ],
 };
 
+// Three results from the resume, shown as big numbers under the section tiles. `tone` is the career
+// era the work belongs to (the same colors as the Work page's career chart).
+export const HIGHLIGHTS = [
+  { value: '0 → 1', label: 'RTX CI for PyTorch', ctx: 'Automated Windows CUDA testing, designed and built at NVIDIA', tone: 'lime', href: 'work/#nvidia' },
+  { value: '75%', label: 'less inference compute', ctx: 'Model serving at Abzooba, with responses 200% faster', tone: 'teal', href: 'work/#abzooba' },
+  { value: '10 min → <1 s', label: 'dashboard load time', ctx: 'Grafana and Prometheus telemetry at NVIDIA', tone: 'lime', href: 'work/#nvidia' },
+];
+
 // The strongest recent work, linked from the top of the home page.
 export const LATEST = { label: 'Most recent work', text: 'At NVIDIA, I designed and built RTX CI for PyTorch on Windows.', link: 'Read the case study', href: 'work/#pytorch-ci' };
 
-export const FACTS = [
-  { n: '8+', label: 'years in software', tone: 'pink' },
-  { n: '2', label: 'companies', tone: 'teal' },
-  { n: '4', label: 'engineers mentored', tone: 'coral' },
-  { n: '3', label: 'core services owned', tone: 'lime' },
-];
 
 // This academic year, stop by stop. `state` drives the icon: running, queued.
 export const PHASE = [

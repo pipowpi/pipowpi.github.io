@@ -54,6 +54,10 @@ const ICON_PATHS = {
   pause: <><path d="M9 5v14M15 5v14" /></>,
   play: <><path d="M8 5.5v13l10.5-6.5z" /></>,
   arrow: <path d="M5 12h14M13 6l6 6-6 6" />,
+  download: <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />,
+  chat: <path d="M5 6h14a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1h-9l-4 3v-3H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1z" />,
+  up: <path d="M12 19V5M6 11l6-6 6 6" />,
+  search: <><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4 4" /></>,
   mail: <><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></>,
 };
 
@@ -68,6 +72,17 @@ export function Icon({ name, className = 'size-5', strokeWidth = 1.8 }) {
 
 // A line icon inside a small square frame, drawn like a symbol on a schematic.
 const MARK_SIZES = { sm: 'size-8 [&_svg]:size-[18px]', md: 'size-10 [&_svg]:size-[22px]', lg: 'size-12 [&_svg]:size-[26px]' };
+// The site's brand mark: π (from "pipowpi"), drawn as a path in a 24 x 24 box so it looks the same
+// everywhere and needs no font glyph.
+export const PI_PATH = 'M4.6 8.4C5.9 7.2 7.3 6.8 9 6.8H19.6M9.7 7.1C9.7 11.2 9.1 15.6 7.4 18.7M15.3 7.1V16.3C15.3 18 16.1 18.8 17.3 18.8C18.1 18.8 18.7 18.4 19.2 17.7';
+export function PiMark({ className = '' }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+      <path d={PI_PATH} />
+    </svg>
+  );
+}
+
 export function Mark({ name, size = 'md', className = '' }) {
   return (
     <span className={cn('inline-flex shrink-0 items-center justify-center rounded-md border border-rule-strong bg-sheet text-accent', MARK_SIZES[size], className)}>

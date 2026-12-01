@@ -1,0 +1,187 @@
+%-------------------------------------------------------------------------------
+% Gopi Krishna Kanugula: resume
+%
+% Based on Jake's Resume (Jake Gutierrez, MIT license), which builds on sb2nov's
+% template: https://github.com/jakegut/resume
+%
+% Build:  npm run resume   (or: latexmk -pdf -outdir=.resume-build resume/resume.tex)
+% The site serves the PDF at assets/files/Gopi-Krishna-Kanugula-Resume.pdf.
+% GitHub Actions compiles this file on every deploy, so the live PDF always
+% matches this source.
+%
+% Writing rules: say what I did (designed, built, led), no client names, no
+% usage numbers for the NVIDIA CI, plain words, no em dashes.
+%-------------------------------------------------------------------------------
+
+\documentclass[letterpaper,10pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\input{glyphtounicode}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Margins
+\addtolength{\oddsidemargin}{-0.55in}
+\addtolength{\evensidemargin}{-0.55in}
+\addtolength{\textwidth}{1.1in}
+\addtolength{\topmargin}{-0.62in}
+\addtolength{\textheight}{1.25in}
+
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Section headings
+\titleformat{\section}{
+  \vspace{-5pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+% Machine-readable PDF text (applicant tracking systems)
+\pdfgentounicode=1
+
+%-------------------------
+% Macros (from Jake's Resume)
+\newcommand{\resumeItem}[1]{\item\small{{#1 \vspace{-2.5pt}}}}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-6pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-6pt}
+}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-4pt}}
+
+%-------------------------------------------------------------------------------
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+    \textbf{\Huge \scshape Gopi Krishna Kanugula} \\ \vspace{2pt}
+    \footnotesize Stony Brook, NY $|$ (302) 279-4297 $|$
+    \href{mailto:pi.kanugula@gmail.com}{\underline{pi.kanugula@gmail.com}} $|$
+    \href{https://linkedin.com/in/gopi-krishna-kanugula}{\underline{linkedin.com/in/gopi-krishna-kanugula}} $|$
+    \href{https://github.com/pipowpi}{\underline{github.com/pipowpi}} $|$
+    \href{https://pipowpi.github.io}{\underline{pipowpi.github.io}}
+\end{center}
+
+%----------SUMMARY----------
+\section{Summary}
+\small{Senior systems engineer with 8+ years building CI/CD, GPU virtualization and MLOps platforms at NVIDIA and Abzooba,
+from bare-metal GPUs and Kubernetes to model serving and LLM tooling. Completing an MS in Computer Science focused on
+computer vision and vision-language models, and moving into AI engineering and technical lead roles.}
+\vspace{-6pt}
+
+%----------EXPERIENCE----------
+\section{Experience}
+  \resumeSubHeadingListStart
+
+    \resumeSubheading
+      {NVIDIA Graphics Pvt Ltd}{Jan 2025 - Jun 2026}
+      {Senior System Software Engineer}{Pune, India}
+      \resumeItemListStart
+        \resumeItem{Designed and built \textbf{RTX CI}, a Windows CI/CD test harness that brought automated Windows CUDA validation to \textbf{PyTorch}: on-demand, RTX GPU-backed Windows VMs in Kubernetes pods (KubeVirt, VFIO GPU passthrough, custom QEMU images), triggered from GitHub Actions.}
+        \resumeItem{Designed and built a \textbf{job query service} as an alternative to GitHub's Actions Runner Controller; its pull-based model lets runners fetch jobs with no inbound access to the GPU cluster.}
+        \resumeItem{Built CI pipelines for PyTorch and ComfyUI on NVIDIA's unreleased \textbf{Windows on ARM}, working directly with PyTorch core developers on cross-compilation toolchains.}
+        \resumeItem{Redesigned the CI core service for PyTorch's out-of-tree CI without downtime, and led a \textbf{STRIDE} threat analysis that shaped Kubernetes network policies and a pre-execution security gateway.}
+        \resumeItem{Cut Grafana/Prometheus dashboard load times from over 10 minutes to under a second with asynchronous query execution.}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Abzooba (UST)}{Aug 2022 - Dec 2024}
+      {Lead Product Engineer}{Pune, India}
+      \resumeItemListStart
+        \resumeItem{Core architect and technical lead for \textbf{Xpresso.ai}, an end-to-end MLOps platform, including a major Databricks-based deployment: architecture, multi-tenant isolation, data engineering and model monitoring.}
+        \resumeItem{Introduced pluggable \textbf{LLM and agent workflow} support, with the API wrappers and evaluation tooling to swap models without platform changes; directed CI/CD across AWS CodeBuild, Bamboo and Azure DevOps.}
+        \resumeItem{\textbf{Mentored 4 engineers} and owned delivery of 3 core microservices for enterprise clients across time zones.}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Abzooba}{Dec 2020 - Jul 2022}
+      {Senior Software Engineer}{Pune, India}
+      \resumeItemListStart
+        \resumeItem{Designed and built a \textbf{data versioning system} from scratch: dataset hashing, artifact tracking and transactional metadata sync across cloud storage.}
+        \resumeItem{Led the Flask to FastAPI migration, \textbf{doubling API throughput}; led root-cause analysis on production Kubernetes clusters.}
+        \resumeItem{Optimized model inference and serving, \textbf{cutting resource use by 75\%} and improving response times by 200\%; made container builds 6x faster.}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Abzooba}{Jun 2017 - Nov 2020}
+      {Software Engineer, Associate Software Engineer}{Pune, India}
+      \resumeItemListStart
+        \resumeItem{Built a model conversion framework that moved \textbf{95\%+ of user models to ONNX}, for up to 50\% lower inference latency, and core DataOps infrastructure on Apache Airflow.}
+        \resumeItem{Developed chatbot microservices in Node.js with REST APIs and webhooks for Slack, Salesforce and Facebook.}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+%----------PROJECTS----------
+\section{Projects}
+    \resumeSubHeadingListStart
+      \resumeProjectHeading
+          {\textbf{3D head reconstruction: SMIRK with the GNM head model} $|$ \emph{PyTorch, computer vision}}{Fall 2026, in progress}
+          \resumeItemListStart
+            \resumeItem{Adapting SMIRK, a single-image 3D face reconstruction model, from FLAME to the denser \textbf{GNM} head model (17,821 vertices against 5,023), to fine-tune on FEED and compare against SMIRK.}
+            \resumeItem{Done so far: ran the pretrained baseline, traced its encoders, renderer and losses, and mapped GNM's 253 identity and 383 expression coefficients.}
+          \resumeItemListEnd
+      \resumeProjectHeading
+          {\textbf{RISC-V CPU} $|$ \emph{SystemVerilog, computer architecture}}{Fall 2026, in progress}
+          \resumeItemListStart
+            \resumeItem{Designing and building a RISC-V processor for the graduate computer architecture course.}
+          \resumeItemListEnd
+    \resumeSubHeadingListEnd
+
+%----------EDUCATION----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Stony Brook University (SUNY)}{Expected May 2027}
+      {Master of Science in Computer Science}{Stony Brook, NY}
+      \resumeItemListStart
+        \resumeItem{Coursework: Computer Vision, Vision Language Models, Analysis of Algorithms, Computer Architecture, Systems Security.}
+      \resumeItemListEnd
+    \resumeSubheading
+      {Indian Institute of Technology (IIT), Kharagpur}{May 2018}
+      {Bachelor of Technology in Computer Science and Engineering}{Kharagpur, India}
+  \resumeSubHeadingListEnd
+
+%----------SKILLS----------
+\section{Technical Skills}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{AI and LLMs}{: PyTorch, computer vision, vision-language models, LLM agents, MCP, RAG, evaluation harnesses} \\
+     \textbf{MLOps and Data}{: ONNX Runtime, Databricks, Apache Airflow, MLflow, DVC, model serving, data versioning} \\
+     \textbf{Infrastructure}{: Kubernetes, KubeVirt, VFIO, QEMU/KVM, Docker, Terraform, Ansible, AWS, GCP, Azure} \\
+     \textbf{CI/CD, Reliability, Security}{: GitHub Actions, Jenkins, Azure DevOps, Prometheus, Grafana, ELK, STRIDE, RBAC/JWT} \\
+     \textbf{Languages}{: Python, C++, SQL, Bash, JavaScript/Node.js; FastAPI, Flask, REST, WebSockets}
+    }}
+ \end{itemize}
+
+\end{document}

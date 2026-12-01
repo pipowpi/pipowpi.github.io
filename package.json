@@ -10,7 +10,8 @@
     "dev": "node scripts/build.mjs --watch",
     "preview": "python3 -m http.server 8000 -d dist",
     "preview:drafts": "python3 -m http.server 8001 -d .preview",
-    "test": "python3 tests/webapp_test.py"
+    "test": "python3 tests/webapp_test.py",
+    "resume": "latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=.resume-build resume/resume.tex && mkdir -p assets/files && cp .resume-build/resume.pdf assets/files/Gopi-Krishna-Kanugula-Resume.pdf"
   },
   "devDependencies": {
     "clsx": "^2.1.1",

@@ -88,7 +88,8 @@ def check_page(page, url, shot):
     page.screenshot(path=shot, full_page=True)
     res = page.evaluate(LAYOUT_JS)
     res['theme'] = page.evaluate("document.documentElement.dataset.theme")
-    res['links'] = page.evaluate("[...document.querySelectorAll('a[href]')].map((a) => a.href).filter((h) => h.startsWith(location.origin))")
+    # new URL(...) rather than a.href, which is not a string on SVG links.
+    res['links'] = page.evaluate("[...document.querySelectorAll('a[href]')].map((a) => new URL(a.getAttribute('href'), location.href).href).filter((h) => h.startsWith(location.origin))")
     n = page.evaluate("document.querySelectorAll('a[href], button, summary').length")
     covered = []
     for i in range(n):
@@ -108,14 +109,14 @@ def interactions(browser, base, post):
     pg.goto(base)
     pg.wait_for_load_state('networkidle')
     # Theme toggle: flips, persists across reload, label follows.
-    t = pg.locator('header button')
+    t = pg.locator('header [data-theme-toggle]')
     before = pg.evaluate("document.documentElement.dataset.theme")
     t.click()
     after = pg.evaluate("document.documentElement.dataset.theme")
     pg.reload()
     out['theme'] = {'flips': before != after, 'persists': pg.evaluate("document.documentElement.dataset.theme") == after,
-                    'label': pg.locator('header button').get_attribute('aria-label')}
-    pg.locator('header button').click()
+                    'label': pg.locator('header [data-theme-toggle]').get_attribute('aria-label')}
+    pg.locator('header [data-theme-toggle]').click()
     # Motion toggle (footer): pauses every animation, persists across reload, resumes.
     pg.goto(base + 'work/')
     pg.wait_for_load_state('networkidle')
@@ -134,6 +135,28 @@ def interactions(browser, base, post):
     b.click()
     out['collapsible'] = {'starts_closed': closed, 'opens': pg.locator('#nvidia .clps-body').first.is_visible(),
                           'expanded': b.get_attribute('aria-expanded') == 'true', 'text': b.locator('.clps-text').inner_text().startswith('Hide')}
+    # The jump box: "/" opens it, typing filters, Enter goes to the page; Esc closes it.
+    pg.set_viewport_size(SIZES['1440'])
+    pg.goto(base)
+    pg.wait_for_load_state('networkidle')
+    pg.keyboard.press('/')
+    pg.wait_for_selector('dialog.palette[open]')
+    pg.keyboard.type('career')
+    pg.wait_for_timeout(100)
+    first = pg.locator('.palette-item[aria-selected="true"] .palette-title').inner_text()
+    pg.keyboard.press('Enter')
+    try:
+        pg.wait_for_url(lambda u: u.endswith('work/#career'), timeout=5000)
+        went = True
+    except Exception:
+        went = False
+    pg.wait_for_load_state('networkidle')
+    out['palette'] = {'opens': True, 'filters': first == 'Career', 'navigates': went}
+    pg.keyboard.press('Control+k')
+    pg.wait_for_selector('dialog.palette[open]')
+    pg.keyboard.press('Escape')
+    out['palette']['closes'] = pg.locator('dialog.palette[open]').count() == 0
+    pg.set_viewport_size(SIZES['390'])
     # Nav links (mobile header) go to the right page and mark it current.
     nav = {}
     for name, path in [('Work', 'work/'), ('Projects', 'projects/'), ('Writing', 'writing/'), ('About', 'about/')]:
@@ -218,7 +241,7 @@ def main():
         # The first post, if this build has any (the live build may have none).
         pg = browser.new_page()
         pg.goto(args.base + 'writing/')
-        first = pg.eval_on_selector_all('main a[href]', r"els => els.map((a) => a.href).filter((h) => /\/writing\/[^/]+\/$/.test(h))")
+        first = pg.eval_on_selector_all('main a[href]', r"els => els.map((a) => new URL(a.getAttribute('href'), location.href).href).filter((h) => /\/writing\/[^/]+\/$/.test(h))")
         post = first[0].replace(args.base, '') if first else None
         pg.close()
         pages = PAGES + ([post] if post else [])
@@ -254,6 +277,8 @@ def main():
         failures.append('theme toggle')
     if not all(it['motion'].values()):
         failures.append(f"motion toggle {it['motion']}")
+    if not all(it['palette'].values()):
+        failures.append(f"jump box {it['palette']}")
     if not all(it['collapsible'].values()):
         failures.append(f"collapsible {it['collapsible']}")
     failures += [f'nav {k}' for k, v in it['nav'].items() if not v]

@@ -1,3 +1,18 @@
+// The career chart on the Work page: every role as a bar on a time axis, newest on top, so the
+// promotions read as a staircase. from/to are 'YYYY-MM'. `step` is how this role followed the one
+// below it: promoted, switch (new company, role and team) or pivot (to the MS). `next` is the open slot.
+// `cues` are the icons drawn inside the bar and `tag` the short words beside them (shown when the bar has
+// room); `focus` is the fuller version, read by screen readers and shown on hover.
+export const CAREER = [
+  { kind: 'next', title: 'Next: a full-time role', org: 'Open to roles', when: 'From June 2027', from: '2027-06', to: '2027-12', tone: 'accent' },
+  { kind: 'study', title: 'MS in Computer Science', org: 'Stony Brook University', when: 'Fall 2026 - May 2027', from: '2026-08', to: '2027-05', tone: 'accent', href: '#era-5', step: 'pivot', cues: ['eye', 'sparkle'], focus: 'Vision, VLMs' },
+  { title: 'Senior System Software Engineer', org: 'NVIDIA', from: '2025-01', to: '2026-06', tone: 'lime', href: '#nvidia', step: 'switch', cues: ['gpu', 'server', 'shield'], focus: 'RTX CI, KubeVirt, security review', tag: 'RTX CI' },
+  { title: 'Lead Product Engineer', org: 'Abzooba (UST)', from: '2022-08', to: '2024-12', tone: 'coral', href: '#abzooba', step: 'promoted', cues: ['layers', 'branch', 'sparkle'], focus: 'MLOps platform, CI/CD, pluggable LLMs', tag: 'MLOps, CI/CD, LLMs' },
+  { title: 'Senior Software Engineer', org: 'Abzooba', from: '2020-12', to: '2022-07', tone: 'teal', href: '#era-2', step: 'promoted', cues: ['database', 'server', 'gauge'], focus: 'DataOps, Kubernetes, performance', tag: 'DataOps, K8s' },
+  { title: 'Software Engineer', org: 'Abzooba', from: '2019-01', to: '2020-11', tone: 'pink', href: '#era-1', step: 'promoted', cues: ['code', 'server'], focus: 'Backend services and APIs', tag: 'Backend, APIs' },
+  { title: 'Associate Software Engineer', org: 'Abzooba', from: '2017-06', to: '2018-12', tone: 'pink', href: '#era-1', cues: ['code', 'chat'], focus: 'Chatbots and API integrations', tag: 'Chatbots' },
+];
+
 // Career eras, oldest first. `weight` sets each era's share of the timeline bar (roughly months).
 export const ERAS = [
   {

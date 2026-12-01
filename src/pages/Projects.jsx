@@ -52,7 +52,7 @@ function HeadProject() {
   const p = HEAD;
   const pct = Math.round((p.milestones.done / p.milestones.total) * 100);
   return (
-    <Sheet as="article" id={p.id} style={tone(p.tone)} className="border-t-[3px] border-t-accent p-5 md:p-6">
+    <Sheet as="article" id={p.id} style={tone(p.tone)} className="tint-soft border-t-[3px] border-t-accent p-5 md:p-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
         <div className="flex items-start justify-between gap-3 sm:contents">
           <Mark name={p.icon} size="lg" />
@@ -113,7 +113,7 @@ function SmallProject({ p }) {
   const href = useHref();
   const hasDiagram = p.stages || p.loop;
   return (
-    <Sheet as="article" id={p.id} style={tone(p.tone)} className={cn('grid grid-cols-1 gap-y-6 border-t-[3px] border-t-accent p-5 md:p-6', hasDiagram && 'md:gap-y-7',
+    <Sheet as="article" id={p.id} style={tone(p.tone)} className={cn('tint-soft grid grid-cols-1 gap-y-6 border-t-[3px] border-t-accent p-5 md:p-6', hasDiagram && 'md:gap-y-7',
       p.diagram && 'lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] lg:gap-x-8')}>
       <div className="flex flex-col">
         <div className="flex items-start justify-between gap-3">

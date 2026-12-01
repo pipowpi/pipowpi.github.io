@@ -1,6 +1,9 @@
 import { renderToString } from 'react-dom/server';
 import App from './App.jsx';
 import { SITE, PAGE_META } from './data/site.js';
+import { PYTORCH_CI, XPRESSO } from './data/work.js';
+import { HEAD, COURSE, PERSONAL } from './data/projects.js';
+import FILES from './generated/files.json';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -60,6 +63,34 @@ export function render(route) {
   return { html, head };
 }
 
+// What the ⌘K box can jump to (entry-client.jsx loads it on first open). Paths are from the site root.
+function searchIndex(posts) {
+  const items = [
+    ...NAV_ITEMS,
+    { title: 'Career', kind: 'Section', href: 'work/#career', keys: 'experience roles timeline promotions resume' },
+    { title: 'Stages', kind: 'Section', href: 'work/#stages', keys: 'eras skills work' },
+    { title: PYTORCH_CI.title, kind: 'Case study', href: 'work/#nvidia', keys: 'nvidia rtx ci pytorch windows kubevirt vfio job query service' },
+    { title: XPRESSO.title, kind: 'Case study', href: 'work/#abzooba', keys: 'abzooba xpresso mlops dataops' },
+    { title: HEAD.title, kind: 'Project', href: `projects/#${HEAD.id}`, keys: 'smirk gnm flame 3d face' },
+    ...[...COURSE, ...PERSONAL].map((p) => ({ title: p.title, kind: 'Project', href: `projects/#${p.id}`, keys: p.context })),
+    ...posts.filter((p) => !p.draft).map((p) => ({ title: p.title, kind: 'Post', href: `writing/${p.slug}/`, keys: p.tags.join(' ') })),
+    ...(FILES.resume ? [{ title: 'Download my resume', kind: 'File', href: SITE.resume, download: true, keys: 'cv pdf' }] : []),
+    { title: 'Email me', kind: 'Contact', href: `mailto:${SITE.email}`, external: true, keys: SITE.email },
+    { title: 'LinkedIn', kind: 'Link', href: SITE.linkedin, external: true },
+    { title: 'GitHub', kind: 'Link', href: SITE.github, external: true },
+    { title: 'Switch light or dark theme', kind: 'Action', action: 'theme', keys: 'dark light mode' },
+    { title: 'Pause or play animations', kind: 'Action', action: 'motion', keys: 'motion stop' },
+  ];
+  return JSON.stringify(items);
+}
+const NAV_ITEMS = [
+  { title: 'Home', kind: 'Page', href: '' },
+  { title: 'Work', kind: 'Page', href: 'work/', keys: 'experience case studies' },
+  { title: 'Projects', kind: 'Page', href: 'projects/' },
+  { title: 'Writing', kind: 'Page', href: 'writing/', keys: 'posts blog' },
+  { title: 'About', kind: 'Page', href: 'about/', keys: 'bio toolbox education' },
+];
+
 // Files that are not pages: the sitemap, robots.txt and the RSS feed of published posts.
 export function extras(routes, posts) {
   const today = new Date().toISOString().slice(0, 10);
@@ -90,5 +121,5 @@ ${published.map((p) => `  <item>
 </channel>
 </rss>
 `;
-  return { 'sitemap.xml': sitemap, 'robots.txt': robots, 'writing/feed.xml': feed };
+  return { 'sitemap.xml': sitemap, 'robots.txt': robots, 'writing/feed.xml': feed, 'assets/search.json': searchIndex(posts) };
 }

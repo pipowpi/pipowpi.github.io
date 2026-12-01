@@ -90,7 +90,7 @@ export default function CareerRun() {
             className="replay t-label inline-flex min-h-10 cursor-pointer items-center gap-1.5 text-lead transition-opacity duration-(--duration-base) hover:text-accent active:translate-y-px disabled:cursor-default disabled:opacity-0">
             <Icon name="play" className="size-3.5" />Replay
           </button>
-          <TextLink href={href('work/#timeline')} className="inline-flex min-h-10 items-center text-small">See the full timeline</TextLink>
+          <TextLink href={href('work/#career')} className="inline-flex min-h-10 items-center text-small">See the career chart</TextLink>
         </div>
       </div>
       <div className="border-b border-rule bg-paper px-2 pt-3 md:px-6 md:pt-4">

@@ -1,4 +1,4 @@
-import { PILLARS } from '../../data/home.js';
+import { PILLARS, HIGHLIGHTS } from '../../data/home.js';
 import { PYTORCH_CI, XPRESSO } from '../../data/work.js';
 import { HEAD, COURSE } from '../../data/projects.js';
 import { POSTS as posts } from '../../data/posts.js';
@@ -6,24 +6,39 @@ import { PostList } from '../PostList.jsx';
 import { Diagram } from '../Diagram.jsx';
 import { Mark, Sheet, StatusPill, Tag, TextLink, tone, useHref } from '../ui.jsx';
 
-// "What I work on": four cards, each with a diagram and the main tools. On phones they sit in a
-// row you swipe through; from 768px up they form a 2 x 2 grid.
+// Three results as big numbers, each linking to the case study it comes from.
+export function Highlights() {
+  const href = useHref();
+  return (
+    <ul className="grid grid-cols-1 gap-3 sm:grid-cols-3 md:gap-4" aria-label="Highlights">
+      {HIGHLIGHTS.map((h) => (
+        <li key={h.label} style={tone(h.tone)}>
+          <a href={href(h.href)} className="tint-soft group flex h-full flex-col rounded-md border border-t-[3px] border-t-accent p-4 transition-colors duration-(--duration-fast) md:p-5">
+            <span className="t-stat whitespace-nowrap text-accent sm:t-metric xl:t-stat">{h.value}</span>
+            <span className="mt-2 text-body font-semibold text-ink">{h.label}</span>
+            <span className="mt-1 text-small leading-snug text-lead">{h.ctx}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+// "What I do": four compact areas, each with its icon, a line and the main tools.
 export function Focus() {
   const href = useHref();
   return (
-    <ul className="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:px-0 md:pb-0" aria-label="Areas of work">
+    <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:gap-4" aria-label="Areas of work">
       {PILLARS.map((p) => (
-        <li key={p.title} style={tone(p.tone)} className="w-[86%] max-w-[420px] shrink-0 snap-start md:w-auto md:max-w-none">
-          <Sheet as="a" interactive href={href(p.href)} className="group flex h-full flex-col overflow-hidden">
-            <div className="flex h-[190px] items-center justify-center border-b border-rule bg-paper px-5 py-4 md:h-[230px] md:px-6 md:py-5">
-              <Diagram name={p.motif} tone={p.tone} className="h-full w-full" />
-            </div>
-            <div className="flex flex-1 flex-col p-4">
-              <span className="flex items-center gap-2 text-body font-semibold text-ink group-hover:text-accent"><i aria-hidden="true" className="inline-block size-2.5 rounded-sm bg-accent" />{p.title}</span>
-              <span className="mt-1 block text-small leading-snug text-lead">{p.sub}</span>
-              <span className="mt-auto flex flex-wrap gap-1.5 pt-3">{p.tools.map((t) => <Tag key={t}>{t}</Tag>)}</span>
-            </div>
-          </Sheet>
+        <li key={p.title} style={tone(p.tone)}>
+          <a href={href(p.href)} className="tint-soft group flex h-full flex-col rounded-md border p-4 transition-colors duration-(--duration-fast)">
+            <span className="flex items-center gap-3">
+              <Mark name={p.icon} size="sm" />
+              <span className="text-body font-semibold leading-snug text-ink group-hover:text-accent">{p.title}</span>
+            </span>
+            <span className="mt-2 text-small leading-snug text-lead">{p.sub}</span>
+            <span className="mt-auto flex flex-wrap gap-1.5 pt-3">{p.tools.map((t) => <Tag key={t}>{t}</Tag>)}</span>
+          </a>
         </li>
       ))}
     </ul>
@@ -48,7 +63,7 @@ export function SelectedWork() {
   return (
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
       {CASES.map((c) => (
-        <Sheet key={c.to} as="a" interactive href={href(c.to)} style={tone(c.tone)} className="group flex flex-col overflow-hidden border-t-[3px] border-t-accent p-5 md:p-6">
+        <Sheet key={c.to} as="a" interactive href={href(c.to)} style={tone(c.tone)} className="tint-soft group flex flex-col overflow-hidden border-t-[3px] border-t-accent p-5 md:p-6">
           <div className="-mx-5 -mt-5 mb-5 flex h-[200px] items-center justify-center border-b border-rule bg-paper px-5 py-4 md:-mx-6 md:-mt-6 md:h-[220px] md:px-6">
             <Diagram name={c.diagram} tone={c.tone} className={`h-full max-w-full ${c.aspect}`} />
           </div>

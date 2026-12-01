@@ -44,6 +44,19 @@ document.addEventListener('click', (e) => {
     restartDiagrams();
     return;
   }
+  const palette = e.target.closest('[data-palette-open]');
+  if (palette) { openPalette(); return; }
+  // ---- The π chip's LED: a small easter egg that "overclocks" the chip for a few seconds.
+  const oc = e.target.closest('[data-overclock]');
+  if (oc) {
+    const chip = oc.closest('.hero-chip');
+    chip.classList.remove('overclock');
+    void chip.getBoundingClientRect(); // restart the animation if clicked again
+    chip.classList.add('overclock');
+    clearTimeout(chip.ocTimer);
+    chip.ocTimer = setTimeout(() => chip.classList.remove('overclock'), 4500);
+    return;
+  }
   // ---- Phone panels (Collapsible): open and close.
   const clps = e.target.closest('[data-clps]');
   if (clps) {
@@ -58,9 +71,35 @@ document.addEventListener('click', (e) => {
 syncThemeButtons();
 syncMotionButtons();
 
+// ---- ⌘K / Ctrl+K / "/" opens the jump box (palette.js, loaded the first time it is used).
+function openPalette() { import('./palette.js').then((m) => m.openPalette()); }
+document.addEventListener('keydown', (e) => {
+  const typing = e.target.closest('input, textarea, select, [contenteditable]');
+  if (((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') || (e.key === '/' && !typing && !e.metaKey && !e.ctrlKey)) {
+    e.preventDefault();
+    openPalette();
+  }
+});
+
+// ---- Wide charts that scroll sideways on phones start at their newest end.
+document.querySelectorAll('[data-scroll-end]').forEach((el) => { el.scrollLeft = el.scrollWidth; });
+
+// ---- On-page menus marked data-spy underline the section being read.
+const spy = document.querySelector('nav[data-spy]');
+if (spy && 'IntersectionObserver' in window) {
+  const links = new Map([...spy.querySelectorAll('a[href^="#"]')].map((a) => [a.getAttribute('href').slice(1), a]));
+  const visible = new Set();
+  const so = new IntersectionObserver((entries) => {
+    entries.forEach((en) => (en.isIntersecting ? visible.add(en.target.id) : visible.delete(en.target.id)));
+    const current = [...links.keys()].find((id) => visible.has(id));
+    links.forEach((a, id) => (id === current ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current')));
+  }, { rootMargin: '-120px 0px -55% 0px' });
+  links.forEach((_, id) => { const sec = document.getElementById(id); if (sec) so.observe(sec); });
+}
+
 // ---- Pause looping CSS animations while they are off screen. Each animated element is watched
 // through its parent, because a moving element can be clipped out of view by its own animation.
-const LOOPS = '.rot, .ping, .busy-fill, .tline, .conn, .mt-spin, .mt-scan, .mt-draw, .tassel, .door-glow, [class*="animate-"]';
+const LOOPS = '.rot, .ping, .busy-fill, .tline, .conn, .mt-spin, .mt-scan, .mt-draw, .tassel, .door-glow, .chip-comet, .chip-ticker, .chip-led, [class*="animate-"]';
 if ('IntersectionObserver' in window) {
   const kids = new Map();
   const io = new IntersectionObserver((entries) => {

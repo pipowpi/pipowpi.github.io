@@ -256,6 +256,30 @@ A 14px label with a dot. The dot's shape and motion also carry the state, so col
 - Toggle button with `aria-pressed`. Minimum height 40px.
 - When selected: accent border, wash background, accent text.
 
+### Brand mark and the home hero
+
+- The brand mark is π (from "pipowpi"), drawn as a path (`PI_PATH`, `PiMark` in `ui.jsx`) on an amber square: header, favicon and share image. It needs no font glyph.
+- The home hero's right side is the π chip (`components/home/HeroChip.jsx`): traces in the four section colors run to edge connectors labelled `/work`, `/projects`, `/writing` and `/about` (mouse shortcuts to those pages). Light pulses travel inward, an LED blinks, and the digits of pi scroll on the die. Hover brightens it. All CSS, paused off screen and with the pause button. Shown from 768px up.
+
+### Work page career chart
+
+- The Work page opens with a career chart: each role is a bar in its era color on a 2017 to 2027 axis, newest on top, so the promotions read as a staircase. Markers on each step say how the move happened (promoted, new company, pivot to the MS). The MS bar is striped (in progress) and the next role is a dashed open slot. Labels sit on whichever side of the bar has room. It is a plain list for screen readers, and scrolls sideways on phones, starting at the newest end.
+
+### Small touches
+
+- Footer build stamp: "Built and tested on (date) from commit (sha)", from GitHub Actions. True by construction, since a deploy only happens after the tests pass.
+- ⌘K / "/" jump box (`src/palette.js`), a native `<dialog>` with a combobox and listbox.
+- Page-to-page cross-fade with CSS view transitions; the header stays put. Off under reduced motion and when animations are paused.
+- The Work page's sticky menu underlines the section being read (`nav[data-spy]`).
+- Easter egg: clicking the π chip's LED overclocks it for a few seconds.
+
+### Section colors and tinted surfaces
+
+- Each section owns one color, used everywhere it appears: Work lime, Projects pink, Writing teal, About coral, Resume amber (`SECTION_TONE` in `src/data/site.js`). It colors the section's home page tile, its nav underline, and links and cards on its own page (`<main>` takes the tone).
+- `.tint` (10% wash, tinted border) is for navigation tiles; `.tint-soft` (5% wash) is for cards such as case studies and projects, and keeps their colored top rule.
+- Home starts with the hero, then one tile per section (Experience, Projects, Writing, Resume), so everything is reachable from the first screen. On phones the tiles come before the "Right now" card.
+- Section headings are plain words (Career, What I do, Experience). Creative pieces stay; their labels don't need to be clever.
+
 ### Shared components (`src/components/ui.jsx`)
 
 | Component | Use |

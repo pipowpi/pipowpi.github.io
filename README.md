@@ -16,6 +16,8 @@ There is also a `/styleguide/` page (not linked, not indexed) that shows every c
 
 - **Prerendering.** `scripts/build.mjs` renders each page with React on the server (`src/entry-server.jsx`) and writes plain HTML into `dist/`. Posts are Markdown, converted with `marked`.
 - **Islands.** Most of the site is static HTML. Only two parts run React in the browser: the career run on Home and the post filter on Writing. Each is wrapped in `<Island>` (`src/components/ui.jsx`). `src/entry-client.jsx` is about 1 KB of plain JavaScript: it handles the theme and motion toggles, the phone panels and the diagrams, and loads React (`src/hydrate.jsx`) only when an island comes near the screen. Work, Projects, About and the posts load no React at all.
+- **Jump box.** Press ⌘K, Ctrl+K or "/" (or the search button in the header) to jump to any page, case study, project or post, download the resume, or switch theme. `src/palette.js` loads only the first time it opens; its list is `assets/search.json`, written by the build.
+- **Build stamp.** The footer shows the date and commit of the deployed build, with a link to its GitHub Actions run. Local builds say "Local build".
 - **Diagrams.** Each diagram is prerendered once per animation step, and `entry-client.jsx` shows the steps in turn by changing `data-step`. They animate without React.
 - **Motion.** Animations play while they are on screen and pause when you scroll past them. The footer has a pause button that stops all of them at once, including the career run part way through, and `prefers-reduced-motion` is respected.
 - **Phones.** Long detail (era work lists, case study phases) is folded behind a "Show ..." button below 768px. Without JavaScript it stays open.
@@ -42,7 +44,8 @@ The build deletes and rebuilds its output folder each time, so it refuses an `OU
 
 | What | Where |
 | --- | --- |
-| Name, email, links, nav, availability | `src/data/site.js` |
+| Name, email, links, nav, availability, section colors | `src/data/site.js` |
+| Resume (turns on every resume link) | `assets/files/Gopi-Krishna-Kanugula-Resume.pdf` |
 | Home hero, focus areas, career run, terminal lines | `src/data/home.js` |
 | Work timeline and case studies | `src/data/work.js` |
 | Projects (milestones, diagrams, checklists) | `src/data/projects.js` |
@@ -79,6 +82,14 @@ Two optional lines add a drawing: `diagram:` names one from `src/components/Diag
 Fenced code blocks with three backticks work too. The file name becomes the URL: `writing/my-post/`. Straight quotes and `...` are turned into curly quotes and `…` automatically (except inside code).
 
 **The four posts included now are drafts written for you to review.** They are marked `draft: true`. The live site leaves drafts out: the Writing page lists them as "In review" (title and summary, no link), and links to them elsewhere on the site are hidden until they are published. `npm run build:preview` and `npm run dev` show them in full with a "Draft" label. Rewrite them in your own words and set `draft: false` to publish, or delete them.
+
+## Resume
+
+The resume is LaTeX, based on Jake's Resume template: `resume/resume.tex`. Run `npm run resume` to compile it (needs a TeX distribution with `latexmk`, such as MacTeX) and copy the PDF to `assets/files/Gopi-Krishna-Kanugula-Resume.pdf`, which turns on the resume links in the header, on Home and in the footer. Commit both files.
+
+GitHub Actions also compiles `resume/resume.tex` on every run and uses that PDF for the site, so the live resume always matches the source.
+
+When something changes (a project milestone, a new role, a published post), update the resume and the site in the same commit: `resume/resume.tex`, then the matching data in `src/data/`.
 
 ## Design system and reviews
 
