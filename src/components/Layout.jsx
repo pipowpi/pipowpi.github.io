@@ -6,7 +6,12 @@ import { Button, Icon, MotionToggle, PiMark, ThemeToggle, Wrap, cn, tone, useHre
 // The page background: a blueprint grid with a soft wash of the page's two colors along the top,
 // both fading out within the first screen (styles in styles.css, .backdrop).
 function Backdrop({ page }) {
-  return <div className="backdrop" data-page={page} aria-hidden="true" />;
+  return (
+    <>
+      <div className="grid-ticks" aria-hidden="true" />
+      <div className="backdrop" data-page={page} aria-hidden="true" />
+    </>
+  );
 }
 
 function Header({ active }) {
@@ -34,7 +39,7 @@ function Header({ active }) {
           </nav>
           <button type="button" data-palette-open aria-label="Jump to a page, project or post" aria-keyshortcuts="Control+K Meta+K /"
             className="hidden min-h-10 cursor-pointer items-center gap-2 rounded-md border border-rule-strong px-2.5 text-small text-lead transition-colors duration-(--duration-fast) hover:border-accent hover:text-accent sm:inline-flex">
-            <Icon name="search" className="size-4" /><kbd className="hidden font-mono text-caption md:inline">⌘K</kbd>
+            <Icon name="search" className="size-4" /><kbd data-kbd-hint className="hidden font-mono text-caption md:inline">⌘K</kbd>
           </button>
           {RESUME && (
             <a href={href(RESUME)} download data-track="header-resume" className="hidden min-h-10 items-center gap-1.5 rounded-md border border-rule-strong px-3 text-small font-medium text-ink transition-colors duration-(--duration-fast) hover:border-accent hover:text-accent sm:inline-flex">
@@ -75,7 +80,7 @@ function Footer() {
         <h2 className="font-display text-h4 font-semibold leading-tight">Contact</h2>
         <div>
           <p className="max-w-[24ch] font-display text-h2 font-semibold leading-tight md:text-h1">If you’re hiring, I’d like to hear from you.</p>
-          <p className="mt-3 max-w-[60ch] text-body text-lead">I’m looking for full-time work in systems, infrastructure or applied AI from June 2027. Email is the quickest way to reach me.</p>
+          <p className="mt-3 max-w-[60ch] text-body text-lead">I am looking for a full-time role in systems, infrastructure or applied AI starting in June 2027. Email is the fastest way to reach me, and I am happy to go into more detail on any of the work on this site.</p>
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
             <Button primary href={`mailto:${SITE.email}`} data-track="footer-email"><Icon name="mail" className="size-[18px]" />{SITE.email}</Button>
             <a className="inline-flex min-h-11 items-center gap-1.5 font-medium text-ink hover:text-accent" href={SITE.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn<Icon name="external" className="size-4" /><span className="sr-only"> (opens in a new tab)</span></a>

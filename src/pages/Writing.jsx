@@ -9,7 +9,7 @@ function WhyIWrite() {
   return (
     <div className="grid grid-cols-1 gap-8 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
       <p className="max-w-[60ch] text-large leading-relaxed text-ink">
-        Writing is how I check that I understand something. If I can’t explain an idea simply, I go back to the source and try again. These posts are what came out of that.
+        Writing is how I check whether I understand something. When I cannot explain an idea simply, I go back to the source material and work through it again. The posts here are the result of that process.
       </p>
       <ol className="grid grid-cols-1 gap-x-6 sm:grid-cols-3" aria-label="How a post gets written">
         {[['Learn', 'Work with it or study it', 'pink'], ['Explain', 'Write it in plain words', 'teal'], ['Find the gaps', 'Fix what I could not explain', 'lime']].map(([t, s, c], i) => (
@@ -31,7 +31,7 @@ function Upcoming() {
       {UPCOMING.map((p) => (
         <li key={p.slug} className="grid grid-cols-1 gap-x-6 gap-y-1.5 border-t border-rule py-5 md:grid-cols-[200px_minmax(0,1fr)_auto]" style={tone(topicTone(p.tags[0]))}>
           {p.diagram ? (
-            <span className="hidden h-[112px] items-center justify-center rounded-md border border-rule bg-paper p-2.5 md:flex">
+            <span className="hidden h-[112px] items-center justify-center rounded-md border border-rule well p-2.5 md:flex">
               <Motif name={p.diagram} tone={topicTone(p.tags[0])} className="h-full w-full" />
             </span>
           ) : <span className="hidden md:block" />}
@@ -55,7 +55,7 @@ export default function Writing() {
     <Layout active="writing">
       <Wrap>
         <PageHead title="Notes and explainers">
-          Notes on things I’ve worked with or studied, written in plain language.
+          Technical notes on systems I have built or studied, written in plain language for engineers who want the reasoning as well as the result.
         </PageHead>
         <Section id="why" label="Why this page" note="A way of learning"><WhyIWrite /></Section>
         {posts.length > 0 && (

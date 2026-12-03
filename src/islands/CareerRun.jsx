@@ -10,6 +10,8 @@ import { DeployIcon, PivotIcon, STATE_TEXT, StepIcon, SwitchIcon } from '../comp
 // (a full-time role) waits for review. The server render shows that final state. If the card is
 // already on screen before the page is scrolled, it stays in that state (no reset flash); Replay runs it.
 // Pausing animations (the footer button) at any point cancels the run and shows that final state.
+// With animations off (the footer button, or the system's reduce-motion setting) the run never starts
+// by itself, but pressing Replay still runs it: that is the visitor asking for it.
 const RUN_END = CAREER_STEPS.findIndex((s) => s.kind === 'deploy') - 1; // the MS
 const DUR = CAREER_STEPS.map((s) => (s.kind === 'switch' ? 1100 : s.kind === 'pivot' ? 1500 : 1400));
 
@@ -24,7 +26,7 @@ function statusLine(at) {
   const cur = CAREER_STEPS[Math.max(at, 0)];
   if (at < 0) return 'queued: career.yml';
   if (cur.kind === 'switch') return 'switch: new company, new role, new team';
-  if (cur.kind === 'pivot') return 'pivot: stop treating models as a black box, learn them to build better infra for them';
+  if (cur.kind === 'pivot') return 'pivot: industry to an MS in computer vision and VLMs';
   if (at < RUN_END) return `running: ${cur.name} (${cur.time})`;
   return `running: ${cur.name}. next: deploy, waiting for review`;
 }
@@ -42,9 +44,9 @@ export default function CareerRun() {
   // Stop wherever the run is and show the final state.
   const settle = () => { cancel(); setAt(RUN_END); setPlayed(true); };
 
-  const play = () => {
+  const play = (asked = false) => {
     cancel();
-    if (motionOff()) { settle(); return; }
+    if (!asked && motionOff()) { settle(); return; }
     setPlayed(false);
     setAt(0);
     let t = 0;
@@ -55,7 +57,7 @@ export default function CareerRun() {
     timers.current.push(setTimeout(() => setPlayed(true), t + 300));
   };
 
-  // The footer pause button sets data-motion="off" on <html>: settle the moment it does.
+  // The footer pause button sets data-motion="off" on <html>: settle the moment it is pressed.
   useEffect(() => {
     const mo = new MutationObserver(() => { if (motionOff()) settle(); });
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-motion'] });
@@ -72,7 +74,7 @@ export default function CareerRun() {
     setAt(-1); // queue everything, then run once the card is on screen
     setPlayed(false);
     const io = new IntersectionObserver((entries) => {
-      if (entries.some((e) => e.isIntersecting)) { io.disconnect(); timers.current.push(setTimeout(play, 250)); }
+      if (entries.some((e) => e.isIntersecting)) { io.disconnect(); timers.current.push(setTimeout(() => play(), 250)); }
     }, { threshold: 0.35 });
     io.observe(el);
     return () => io.disconnect();
@@ -86,14 +88,15 @@ export default function CareerRun() {
           <span translate="no" className="font-mono text-body text-ink">career.yml</span>
         </p>
         <div className="flex items-center gap-5">
-          <button type="button" onClick={play} disabled={!played}
-            className="replay t-label inline-flex min-h-10 cursor-pointer items-center gap-1.5 text-lead transition-opacity duration-(--duration-base) hover:text-accent active:translate-y-px disabled:cursor-default disabled:opacity-0">
-            <Icon name="play" className="size-3.5" />Replay
+          {/* While the run plays, Skip jumps to the end; once it has finished, Replay runs it again. */}
+          <button type="button" onClick={played ? () => play(true) : settle}
+            className="replay t-label inline-flex min-h-10 cursor-pointer items-center gap-1.5 text-lead hover:text-accent active:translate-y-px">
+            <Icon name={played ? 'play' : 'arrow'} className="size-3.5" />{played ? 'Replay' : 'Skip'}
           </button>
           <TextLink href={href('work/#career')} className="inline-flex min-h-10 items-center text-small">See the career chart</TextLink>
         </div>
       </div>
-      <div className="border-b border-rule bg-paper px-2 pt-3 md:px-6 md:pt-4">
+      <div className="border-b border-rule well px-2 pt-3 md:px-6 md:pt-4">
         <CareerWalk at={at} className="mx-auto block h-auto w-full max-w-[680px]" />
       </div>
       <ol data-at={at} className="grid grid-cols-1 p-5 md:p-6 xl:grid-cols-[repeat(3,minmax(0,1fr))_92px_minmax(0,1fr)_92px_repeat(2,minmax(0,1fr))]" aria-label="Career so far, as a build run">

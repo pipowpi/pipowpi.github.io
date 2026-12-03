@@ -24,7 +24,7 @@ export function PytorchCase() {
     <Sheet as="article" id={c.id} style={tone('lime')} className="tint-soft border-t-[3px] border-t-accent p-5 md:p-6">
       <CaseHead icon="gpu" c={c} />
       <Glance className="mt-6" items={c.glance} />
-      <figure className="mt-7 rounded-md border border-rule bg-paper p-4 md:p-6">
+      <figure className="mt-7 rounded-md border border-rule well p-4 md:p-6">
         {/* Below 520px the labels would be too small to read, so the diagram keeps its size and scrolls sideways. */}
         <div className="-mx-4 overflow-x-auto px-4 md:mx-0 md:px-0" tabIndex={0} role="region" aria-label="Job flow diagram (scrolls sideways on small screens)">
           <Diagram name="jobquery" tone="lime" className="mx-auto aspect-[470/240] w-full min-w-[500px] max-w-[640px]" />

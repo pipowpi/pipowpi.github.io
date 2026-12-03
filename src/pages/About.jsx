@@ -34,12 +34,9 @@ export default function About() {
         <Section id="how" label="How I work" note="The habits behind the work">
           <ul className="grid grid-cols-1 gap-x-10 md:grid-cols-2">
             {PRINCIPLES.map((p) => (
-              <li key={p.title} style={tone(p.tone)} className="flex gap-4 border-t border-rule py-5">
-                <Mark name={p.icon} size="sm" />
-                <div className="min-w-0">
-                  <h3 className="font-display text-title font-semibold leading-snug">{p.title}</h3>
-                  <p className="mt-1.5 text-body leading-relaxed text-lead">{p.text}</p>
-                </div>
+              <li key={p.title} className="border-t border-rule py-5">
+                <h3 className="font-display text-title font-semibold leading-snug">{p.title}</h3>
+                <p className="mt-1.5 text-body leading-relaxed text-lead">{p.text}</p>
               </li>
             ))}
           </ul>
@@ -65,9 +62,9 @@ export default function About() {
         <Section id="toolbox" label="Toolbox">
           <dl className="grid grid-cols-1 gap-x-10 md:grid-cols-2">
             {TOOLBOX.map((g) => (
-              <div key={g.k} style={tone(topicTone(g.k))} className="border-t-2 border-accent py-4">
+              <div key={g.k} style={tone(topicTone(g.k))} className="border-t border-rule py-4">
                 <dt className="flex items-center gap-2 text-body font-semibold text-ink"><i aria-hidden="true" className="inline-block size-2.5 rounded-sm bg-accent" />{g.k}</dt>
-                <dd className="mt-3"><ul className="flex flex-wrap gap-1.5">{g.items.map((t) => <li key={t}><Tag className="border-[color-mix(in_srgb,var(--accent)_35%,transparent)]">{t}</Tag></li>)}</ul></dd>
+                <dd className="mt-3"><ul className="flex flex-wrap gap-1.5">{g.items.map((t) => <li key={t}><Tag>{t}</Tag></li>)}</ul></dd>
               </div>
             ))}
           </dl>

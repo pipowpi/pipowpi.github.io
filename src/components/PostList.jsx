@@ -22,7 +22,7 @@ export function PostList({ posts, detail = false, compact = false, className = '
           <a href={href(`writing/${p.slug}/`)} className={cn('group grid grid-cols-1 gap-x-8 gap-y-1.5', compact ? 'py-4' : 'py-5 md:grid-cols-[minmax(0,1fr)_auto]',
             detail && p.diagram && 'md:grid-cols-[200px_minmax(0,1fr)_auto] md:gap-x-6')}>
             {detail && p.diagram && (
-              <span className="hidden h-[112px] items-center justify-center rounded-md border border-rule bg-paper p-2.5 transition-colors group-hover:border-accent md:flex">
+              <span className="hidden h-[112px] items-center justify-center rounded-md border border-rule well p-2.5 transition-colors group-hover:border-accent md:flex">
                 <Motif name={p.diagram} tone={topicTone(p.tags[0])} className="h-full w-full" />
               </span>
             )}

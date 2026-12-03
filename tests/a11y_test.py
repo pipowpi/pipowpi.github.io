@@ -20,6 +20,11 @@ from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
+
+def no_analytics(target):
+    """Answer GoatCounter's script with an empty one, so tests never depend on (or count as) visits."""
+    target.route('https://gc.zgo.at/**', lambda r: r.fulfill(status=200, content_type='application/javascript', body=''))
+
 PAGES = ['', 'work/', 'projects/', 'writing/', 'about/', '404.html']
 SIZES = {'390': {'width': 390, 'height': 844}, '1440': {'width': 1440, 'height': 900}}
 
@@ -127,6 +132,7 @@ def main():
         browser = p.chromium.launch()
         # Plus the first post, when the build has any.
         probe = browser.new_page()
+        no_analytics(probe)
         probe.goto(args.base + 'writing/')
         first = probe.evaluate("document.querySelector('#posts li[data-slug]')?.dataset.slug || null")
         probe.close()
@@ -134,6 +140,7 @@ def main():
         for theme in ['dark', 'light']:
             for size, vp in SIZES.items():
                 ctx = browser.new_context(viewport=vp, reduced_motion='reduce')
+                no_analytics(ctx)
                 ctx.add_init_script(f"try {{ localStorage.setItem('gkk-theme', '{theme}') }} catch (e) {{}}")
                 page = ctx.new_page()
                 for path in pages:

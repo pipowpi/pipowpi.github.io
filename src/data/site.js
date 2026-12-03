@@ -4,7 +4,7 @@ export const SITE = {
   short: 'Gopi',
   role: 'Systems and infrastructure engineer',
   description:
-    'Systems and infrastructure engineer working on CI/CD, GPU virtualization and MLOps, now studying vision-language models at Stony Brook University.',
+    'Systems and infrastructure engineer with eight years of CI/CD, GPU virtualization and MLOps work at NVIDIA and Abzooba, now completing an MS in Computer Science at Stony Brook University with a focus on computer vision and vision-language models.',
   email: 'pi.kanugula@gmail.com',
   // Put the PDF at this path to turn on every resume link on the site (header, home, footer).
   resume: 'assets/files/Gopi-Krishna-Kanugula-Resume.pdf',
@@ -34,17 +34,17 @@ export const NAV = [
 
 export const PAGE_META = {
   home: { title: SITE.name, description: SITE.description },
-  work: { title: 'Work', description: 'CI/CD, GPU virtualization and MLOps work at NVIDIA and Abzooba, year by year.' },
+  work: { title: 'Work', description: 'Eight years of systems work at Abzooba and NVIDIA, from DataOps and an MLOps platform to RTX CI for PyTorch, with a career chart and two detailed case studies.' },
   projects: {
     title: 'Projects',
     description:
-      'Course and personal projects: 3D head reconstruction with GNM, a RISC-V CPU, a VLM project and an open version of the RTX CI design.',
+      'Graduate course projects at Stony Brook (3D head reconstruction with the GNM head model, a RISC-V CPU and a vision-language model project) and a planned open-source version of the RTX CI design.',
   },
   writing: {
     title: 'Writing',
-    description: 'Notes and explainers on CI/CD, GPU virtualization, security and vision-language models.',
+    description: 'Technical notes on CI/CD, GPU virtualization, threat modeling and vision-language models, written from hands-on work and study.',
   },
-  about: { title: 'About', description: 'About Gopi Krishna Kanugula: background, how I work, toolbox and education.' },
+  about: { title: 'About', description: 'Gopi Krishna Kanugula, systems and infrastructure engineer: background, working habits, toolbox and education.' },
   styleguide: { title: 'Style guide', description: 'Tokens and components used on this site.' },
   404: { title: 'Not found', description: 'Page not found.' },
 };
@@ -60,7 +60,7 @@ export const TOPIC_TONE = {
   MLOps: 'coral', 'ML and vision': 'coral', 'ML platforms': 'coral',
   Security: 'pink',
   VLMs: 'accent', 'Deep learning': 'accent', Vision: 'accent',
-  Languages: 'ink', 'Backend and APIs': 'pink',
+  Languages: 'ink', 'Languages and frameworks': 'ink', 'Backend and APIs': 'pink',
   'Infrastructure and DevOps': 'lime', 'CI/CD and monitoring': 'teal',
 };
 /** @param {string} t */

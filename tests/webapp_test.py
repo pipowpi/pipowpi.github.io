@@ -26,6 +26,11 @@ from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
+
+def no_analytics(target):
+    """Answer GoatCounter's script with an empty one, so tests never depend on (or count as) visits."""
+    target.route('https://gc.zgo.at/**', lambda r: r.fulfill(status=200, content_type='application/javascript', body=''))
+
 PAGES = ['', 'work/', 'projects/', 'writing/', 'about/', 'styleguide/', '404.html']  # plus the first post, if any
 SIZES = {'390': {'width': 390, 'height': 844}, '768': {'width': 768, 'height': 1024},
          '1024': {'width': 1024, 'height': 768}, '1440': {'width': 1440, 'height': 900}}
@@ -106,6 +111,7 @@ def check_page(page, url, shot):
 def interactions(browser, base, post):
     out = {}
     pg = browser.new_page(viewport=SIZES['390'])
+    no_analytics(pg)
     pg.goto(base)
     pg.wait_for_load_state('networkidle')
     # Theme toggle: flips, persists across reload, label follows.
@@ -205,6 +211,7 @@ def interactions(browser, base, post):
     pg.close()
     # Pausing mid-run: the home career run must jump to its final step and stay there.
     pg = browser.new_page(viewport=SIZES['1440'])
+    no_analytics(pg)
     pg.goto(base)
     pg.wait_for_load_state('networkidle')
     final = None
@@ -240,6 +247,7 @@ def main():
         browser = p.chromium.launch(headless=True)
         # The first post, if this build has any (the live build may have none).
         pg = browser.new_page()
+        no_analytics(pg)
         pg.goto(args.base + 'writing/')
         first = pg.eval_on_selector_all('main a[href]', r"els => els.map((a) => new URL(a.getAttribute('href'), location.href).href).filter((h) => /\/writing\/[^/]+\/$/.test(h))")
         post = first[0].replace(args.base, '') if first else None
@@ -248,6 +256,7 @@ def main():
         for theme in args.themes.split(','):
             for size, vp in SIZES.items():
                 ctx = browser.new_context(viewport=vp, color_scheme=theme, reduced_motion='reduce')
+                no_analytics(ctx)
                 # A saved theme, as the site's own toggle would leave it.
                 ctx.add_init_script(f"try {{ localStorage.setItem('gkk-theme', '{theme}'); }} catch (e) {{}}")
                 for path in pages:

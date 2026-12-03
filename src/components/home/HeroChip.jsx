@@ -1,12 +1,12 @@
-import { PI_PATH, useHref } from '../ui.jsx';
+import { PI_PATH } from '../ui.jsx';
 
 // Home page hero art: a chip with π on it (the site's brand, from "pipowpi"), wired out to four
-// edge connectors labelled with the site's section paths, each in its section color: Work lime (top),
-// Projects pink (left), Writing teal (bottom), About coral (right). Small details for the curious:
-// light pulses travel in along the traces, a status LED blinks, a pin-1 dot, silkscreen text, and the
-// digits of pi scroll under the symbol. Hovering the chip "powers it up" (brighter traces, faster
-// pulses), the section labels link to their pages, and clicking the LED overclocks it. Plain SVG and CSS (styles.css, .chip-*): no JavaScript, and every animation stops off
-// screen, with the pause button, and under reduced motion.
+// edge connectors, each tagged with an area of work: CUDA (top), K8s (left), PyTorch (bottom),
+// VLMs (right). Small details for the curious: light pulses travel in along the traces, a status LED
+// blinks, a pin-1 dot, silkscreen text, and the digits of pi scroll under the symbol. Hovering the chip
+// "powers it up" (brighter traces, faster pulses), and clicking the LED overclocks it. Plain SVG and
+// CSS (styles.css, .chip-*): no JavaScript, and every animation stops off screen, with the pause
+// button, and under reduced motion.
 
 const W = 520;
 const H = 440;
@@ -14,10 +14,10 @@ const C = { x: 190, y: 150, s: 140 }; // the chip body
 const N = 6; // pins per side
 const PAD = { left: 60, right: 460, top: 52, bottom: 388 }; // where each side's traces end
 const SIDES = [
-  { side: 'top', tone: 'lime', label: '/work' },
-  { side: 'left', tone: 'pink', label: '/projects' },
-  { side: 'bottom', tone: 'teal', label: '/writing' },
-  { side: 'right', tone: 'coral', label: '/about' },
+  { side: 'top', tone: 'lime', label: 'CUDA' },
+  { side: 'left', tone: 'pink', label: 'K8s' },
+  { side: 'bottom', tone: 'teal', label: 'PyTorch' },
+  { side: 'right', tone: 'coral', label: 'VLMs' },
 ];
 const DIGITS = '3.14159 26535 89793 23846 26433 83279 50288 41971 69399 37510 ';
 
@@ -45,25 +45,16 @@ const toPath = (pts) => `M${pts.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}
 
 const TRACES = SIDES.flatMap(({ side, tone }) => Array.from({ length: N }, (_, i) => ({ side, tone, i, pts: trace(side, i) })));
 
-// Each label links to its section: a mouse shortcut (keyboard and screen reader users have the
-// main navigation), so it stays out of the tab order like the rest of this drawing.
+// Each connector's tag, horizontal, just outside the pads.
 function Label({ side, tone, label }) {
-  const href = useHref();
   const mid = C.x + C.s / 2;
   const pos = {
-    top: { x: mid, y: 30, r: 0 },
-    bottom: { x: mid, y: 420, r: 0 },
-    left: { x: 30, y: C.y + C.s / 2, r: -90 },
-    right: { x: 490, y: C.y + C.s / 2, r: 90 },
+    top: { x: mid, y: 30, a: 'middle' },
+    bottom: { x: mid, y: 420, a: 'middle' },
+    left: { x: PAD.left - 14, y: C.y + C.s / 2, a: 'end' },
+    right: { x: PAD.right + 14, y: C.y + C.s / 2, a: 'start' },
   }[side];
-  return (
-    <a href={href(`${label.slice(1)}/`)} tabIndex={-1} className="chip-link">
-      <g transform={pos.r ? `rotate(${pos.r} ${pos.x} ${pos.y})` : undefined}>
-        <rect x={pos.x - 50} y={pos.y - 14} width="100" height="28" rx="6" className="chip-hit" />
-        <text x={pos.x} y={pos.y} textAnchor="middle" dominantBaseline="middle" className="chip-label" style={{ fill: `var(--${tone})` }}>{label}</text>
-      </g>
-    </a>
-  );
+  return <text x={pos.x} y={pos.y} textAnchor={pos.a} dominantBaseline="middle" className="chip-label" style={{ fill: `var(--${tone})` }}>{label}</text>;
 }
 
 export function HeroChip({ className = '' }) {

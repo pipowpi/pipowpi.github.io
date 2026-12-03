@@ -52,7 +52,7 @@ export const COURSE = [
     context: 'Computer Architecture',
     status: 'live',
     title: 'RISC-V CPU',
-    text: 'Designing and building a RISC-V processor for the graduate computer architecture course. Details and results to follow.',
+    text: 'A RISC-V processor that I am designing and building in SystemVerilog for the graduate computer architecture course. The design and its results will be published here once the course project is complete.',
     diagram: 'riscv',
     diagramTitle: 'One load instruction going through the five steps every RISC-V core performs.',
     stages: [
@@ -70,7 +70,7 @@ export const COURSE = [
     context: 'Vision-language models',
     status: 'live',
     title: 'VLM course project',
-    text: 'An applied project for the graduate vision-language models course. Code and write-up after the semester.',
+    text: 'An applied project for the graduate vision-language models course. The code and a written report will be published after the semester ends.',
     diagram: 'vlm',
     diagramTitle: 'The pipeline the project builds on: patches, a vision encoder, an adapter, then the language model.',
     stages: [
@@ -92,7 +92,7 @@ export const PERSONAL = [
     context: 'CI/CD and Kubernetes',
     status: 'planned',
     title: 'Open version of the RTX CI design',
-    text: 'A from-scratch, public version of the pull-based RTX CI I designed and built at NVIDIA, built with open tools and no proprietary code, with a full write-up.',
+    text: 'A public, from-scratch implementation of the pull-based CI design that I built at NVIDIA, using only open-source tools and none of NVIDIA’s code, together with a complete design write-up.',
     diagram: 'pullloop',
     diagramTitle: 'The pull loop: every job gets a fresh VM, and nothing outside the cluster reaches in.',
     loop: ['Runner asks for a job', 'Job service hands one out', 'Fresh VM runs it', 'Result reported, VM destroyed'],
@@ -104,7 +104,7 @@ export const PERSONAL = [
     context: 'Web, React',
     status: 'live',
     title: 'This portfolio',
-    text: 'React and Tailwind, rendered to static HTML at build time and hydrated in the browser, so it runs on GitHub Pages with no server.',
+    text: 'A static site built with React and Tailwind CSS. Every page is rendered to HTML at build time, and only the interactive parts load React in the browser. Each change is built and checked in GitHub Actions for layout, accessibility and speed before it deploys to GitHub Pages.',
     stages: [
       ['Content', 'Markdown posts and data files'],
       ['Build', 'React renders every page to HTML'],

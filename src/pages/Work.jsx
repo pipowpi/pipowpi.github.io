@@ -11,7 +11,7 @@ export default function Work() {
     <Layout active="work">
       <Wrap>
         <PageHead title="8 years in software">
-          I started out on product work and spent the next six years on platforms. At Abzooba that meant DataOps and reliability, and later leading an MLOps platform. At NVIDIA it meant building RTX CI for PyTorch on Windows.
+          I spent my first years in software on product work and the six years after that on platforms. At Abzooba, that meant DataOps, production reliability and, later, leading the architecture of an MLOps platform. At NVIDIA, it meant designing and building RTX CI for PyTorch on Windows.
           My course and personal projects are on the <TextLink href={href('projects/')}>Projects</TextLink> page.
         </PageHead>
         <nav aria-label="On this page" data-spy className="sticky top-[65px] z-20 -mx-5 border-y border-rule bg-[var(--header)] px-5 backdrop-blur-md md:-mx-8 md:px-8">

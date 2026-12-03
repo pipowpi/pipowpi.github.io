@@ -83,6 +83,10 @@ syncThemeButtons();
 syncMotionButtons();
 
 // ---- ⌘K / Ctrl+K / "/" opens the jump box (palette.js, loaded the first time it is used).
+// The header hint says ⌘K on Apple devices and Ctrl K everywhere else.
+if (!/Mac|iPhone|iPad/.test(navigator.userAgentData?.platform || navigator.platform || navigator.userAgent)) {
+  document.querySelectorAll('[data-kbd-hint]').forEach((k) => { k.textContent = 'Ctrl K'; });
+}
 function openPalette() { import('./palette.js').then((m) => m.openPalette()); }
 document.addEventListener('keydown', (e) => {
   const typing = e.target.closest('input, textarea, select, [contenteditable]');
@@ -114,16 +118,28 @@ if (spy && 'IntersectionObserver' in window) {
 // ---- Pause looping CSS animations while they are off screen. Each animated element is watched
 // through its parent, because a moving element can be clipped out of view by its own animation.
 const LOOPS = '.rot, .ping, .busy-fill, .tline, .conn, .mt-spin, .mt-scan, .tassel, .door-glow, .chip-comet, .chip-ticker, .chip-led, [class*="animate-"]';
+// Each loop is watched through its HTML container (the chip or the diagram, not an inner SVG
+// element, whose box browsers measure differently). Scanned again when islands add new loops.
+let watchLoops = () => {};
 if ('IntersectionObserver' in window) {
-  const kids = new Map();
+  const kids = new Map();     // container -> its looping elements
+  const shown = new Map();    // container -> on screen?
+  const seen = new WeakSet();
   const io = new IntersectionObserver((entries) => {
-    for (const en of entries) kids.get(en.target).forEach((el) => el.toggleAttribute('data-paused', !en.isIntersecting));
+    for (const en of entries) {
+      shown.set(en.target, en.isIntersecting);
+      kids.get(en.target).forEach((el) => el.toggleAttribute('data-paused', !en.isIntersecting));
+    }
   });
-  requestAnimationFrame(() => document.querySelectorAll(LOOPS).forEach((el) => {
-    const host = el.parentElement;
-    if (!kids.has(host)) { kids.set(host, []); io.observe(host); }
-    kids.get(host).push(el);
-  }));
+  watchLoops = () => document.querySelectorAll(LOOPS).forEach((el) => {
+    if (seen.has(el)) return;
+    seen.add(el);
+    const host = el.closest('.hero-chip, .motif') || el.parentElement;
+    if (!kids.has(host)) { kids.set(host, new Set()); io.observe(host); }
+    kids.get(host).add(el);
+    if (shown.has(host)) el.toggleAttribute('data-paused', !shown.get(host));
+  });
+  requestAnimationFrame(watchLoops);
 }
 
 // ---- Diagrams (components/Diagrams.jsx): each stepped drawing holds one prerendered frame per step.
@@ -170,7 +186,7 @@ let pending = false;
 new MutationObserver(() => {
   if (pending) return;
   pending = true;
-  requestAnimationFrame(() => { pending = false; watchDiagrams(); });
+  requestAnimationFrame(() => { pending = false; watchDiagrams(); watchLoops(); });
 }).observe(document.getElementById('root'), { childList: true, subtree: true });
 
 // ---- Islands: load React and hydrate only the interactive parts, each one as it comes near the

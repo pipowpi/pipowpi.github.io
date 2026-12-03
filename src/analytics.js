@@ -1,6 +1,6 @@
 // Visitor events for GoatCounter, loaded only when SITE.goatcounter is set (entry-server.jsx adds
 // GoatCounter's script). No cookies and nothing personal: each event is a name and a count.
-//   - clicks on anything marked data-track="name" (hero buttons, home tiles, resume links)
+//   - clicks on anything marked data-track="name" (hero buttons, highlights, case studies, resume links)
 //   - resume downloads, email links and LinkedIn or GitHub links, wherever they are
 //   - the jump box being opened
 //   - scroll depth (25, 50, 75 and 100 percent of the page, once each per visit to the page)

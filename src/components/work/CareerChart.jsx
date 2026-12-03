@@ -80,7 +80,7 @@ export function CareerChart() {
       </div>
       <figcaption className="mt-3 text-caption text-lead">
         <span className="t-label mb-1 block text-accent md:hidden" aria-hidden="true">← Swipe back for earlier years</span>
-        Four roles at Abzooba with three promotions, then a new company, role and team at NVIDIA, then the MS. Click a bar to read about that part.
+        Four roles at Abzooba with three promotions, followed by a new company, role and team at NVIDIA, and then the MS at Stony Brook. Select a bar to read about that period.
       </figcaption>
     </figure>
   );

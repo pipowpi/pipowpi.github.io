@@ -20,6 +20,11 @@ from urllib.parse import urlparse
 
 from playwright.sync_api import sync_playwright
 
+
+def no_analytics(target):
+    """Answer GoatCounter's script with an empty one, so tests never depend on (or count as) visits."""
+    target.route('https://gc.zgo.at/**', lambda r: r.fulfill(status=200, content_type='application/javascript', body=''))
+
 PAGES = ['', 'work/', 'projects/', 'writing/', 'about/']
 BUDGET = {'lcp': 2000, 'cls': 0.05, 'js': 100_000, 'css': 30_000, 'total': 600_000}
 NETWORK = {'offline': False, 'latency': 150, 'downloadThroughput': 1.6 * 1024 * 1024 / 8, 'uploadThroughput': 750 * 1024 / 8}
@@ -48,6 +53,7 @@ def main():
         for theme in ['dark', 'light']:
             for path in PAGES:
                 ctx = browser.new_context(viewport={'width': 390, 'height': 844}, device_scale_factor=2, is_mobile=True, has_touch=True)
+                no_analytics(ctx)
                 ctx.add_init_script(f"try {{ localStorage.setItem('gkk-theme', '{theme}') }} catch (e) {{}}")
                 ctx.add_init_script(OBSERVE_JS)
                 page = ctx.new_page()

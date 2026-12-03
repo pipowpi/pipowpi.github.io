@@ -139,12 +139,15 @@ export function StatusPill({ status, children }) {
   );
 }
 
-// A number with its label and a colored rule above it (home facts, About numbers).
+// A number with its label: a plain column with a thin rule on its left, and a small dot in its color
+// (About numbers). No box, no wash: the numeral carries it.
 export function Stat({ value, label, tone: t, size = 'metric' }) {
   return (
-    <div style={tone(t)} className="flex flex-col border-t-2 border-accent pt-3">
+    <div style={tone(t)} className="flex flex-col border-l border-rule pl-4">
       <dd className={cn('order-1 text-ink', size === 'stat' ? 't-stat' : 't-metric')}>{value}</dd>
-      <dt className="order-2 mt-1.5 text-caption leading-snug text-lead">{label}</dt>
+      <dt className="order-2 mt-1.5 inline-flex items-center gap-1.5 text-caption leading-snug text-lead">
+        <span aria-hidden="true" className="inline-block size-1.5 shrink-0 rounded-full bg-accent" />{label}
+      </dt>
     </div>
   );
 }

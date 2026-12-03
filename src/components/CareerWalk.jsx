@@ -4,7 +4,7 @@ import { CAREER_STEPS } from '../data/home.js';
 const TONE = CAREER_STEPS.map((st) => `var(--${st.tone})`);
 
 // A small line-art character walks the career run, one stop per stage, and picks up a prop at each:
-// a speech bubble (Learn the craft), a hard hat (Make it scale), a lead's star (Own the platform),
+// a speech bubble (chatbots and APIs), a hard hat (the data layer), a lead's star (the Xpresso.ai platform),
 // a GPU chip (Bring RTX GPUs to CI) and a grad cap (the MS). Props from finished stages stay
 // above their stop. Between Abzooba and NVIDIA is a switch: a signpost where the path changes
 // direction, and the character hops across. Between NVIDIA and the MS is the pivot: a book on a post,

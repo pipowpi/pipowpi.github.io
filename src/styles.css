@@ -43,7 +43,10 @@
   --term-run: #FFB224;
   --header: rgba(18, 19, 22, 0.78);
   --wash-o: 16%;
-  --tint-mix: 16%;      /* How much of a section color goes into its tinted backgrounds (tone() in ui.jsx) */
+  --tint-mix: 16%;
+  --well: #0E0F12;       /* Recessed frames for diagrams: a step darker than the page */
+  --well-shade: rgb(0 0 0 / 0.35);
+  --mt-dim: 68%;        /* Secondary diagram labels (.mt-dim) */      /* How much of a section color goes into its tinted backgrounds (tone() in ui.jsx) */
   color-scheme: dark;
 }
 [data-theme="light"] {
@@ -69,7 +72,10 @@
   --term-run: #FFB224;
   --header: rgba(244, 244, 242, 0.8);
   --wash-o: 13%;
-  --tint-mix: 9%;       /* Lighter in light mode, so colored text on a tint keeps 4.5:1 contrast */
+  --tint-mix: 9%;
+  --well: #ECEDEA;
+  --well-shade: rgb(23 24 27 / 0.08);
+  --mt-dim: 62%;       /* Lighter in light mode, so colored text on a tint keeps 4.5:1 contrast */
   color-scheme: light;
 }
 
@@ -228,6 +234,19 @@
     background-image: linear-gradient(color-mix(in srgb, var(--ink) 7%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--ink) 7%, transparent) 1px, transparent 1px), linear-gradient(color-mix(in srgb, var(--ink) 3.5%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--ink) 3.5%, transparent) 1px, transparent 1px);
     background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px; background-position: center top;
     mask-image: linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 0.6) 45%, transparent 100%); }
+  /* Small + ticks where the 120px grid lines cross, down the whole page: the grid itself fades out
+     after the first screen, the ticks keep the drafted-sheet feel below it. Drawn with a mask so the
+     color follows the theme. */
+  body { position: relative; }
+  .grid-ticks { position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: color-mix(in srgb, var(--ink) 11%, transparent);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M60 56v8M56 60h8' stroke='black' stroke-width='1'/%3E%3C/svg%3E") center -60px / 120px 120px repeat;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M60 56v8M56 60h8' stroke='black' stroke-width='1'/%3E%3C/svg%3E") center -60px / 120px 120px repeat; }
+  /* Diagram frames: recessed a step below the page, with a faint dot matrix and an inner shadow, so
+     the schematics read as instruments set into the page rather than more cards. */
+  .well { background-color: var(--well);
+    background-image: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--ink) 9%, transparent) 1px, transparent 1.4px);
+    background-size: 16px 16px; box-shadow: inset 0 1px 4px var(--well-shade); }
   .backdrop, .backdrop[data-page=home] { --w1: var(--accent); --w2: var(--teal); }
   .backdrop[data-page=work] { --w1: var(--lime); --w2: var(--coral); }
   .backdrop[data-page=projects] { --w1: var(--pink); --w2: var(--teal); }
@@ -239,7 +258,9 @@
   /* Stepped diagrams: one prerendered frame per step, stacked; the frame matching data-step shows. */
   /* !important: a display utility (block, flex) on a diagram would otherwise unstack its frames. */
   .motif { display: grid !important; grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
-  .mt-f { grid-area: 1 / 1; min-width: 0; min-height: 0; opacity: 0; visibility: hidden; transition: opacity .35s var(--ease-out), visibility 0s linear .35s; }
+  /* Step change: the new frame fades in on top while the old one stays fully drawn underneath, then
+     drops out. The parts both frames share never change, so static lines don't dim or pulse. */
+  .mt-f { grid-area: 1 / 1; min-width: 0; min-height: 0; opacity: 0; visibility: hidden; transition: opacity 0s linear .35s, visibility 0s linear .35s; }
   .motif:not([data-steps]) > .mt-f,
   .motif[data-step="0"] > .mt-f[data-k="0"],
   .motif[data-step="1"] > .mt-f[data-k="1"],
@@ -248,11 +269,11 @@
   .motif[data-step="4"] > .mt-f[data-k="4"],
   .motif[data-step="5"] > .mt-f[data-k="5"],
   .motif[data-step="6"] > .mt-f[data-k="6"],
-  .motif[data-step="7"] > .mt-f[data-k="7"] { opacity: 1; visibility: visible; transition: opacity .35s var(--ease-out); }
+  .motif[data-step="7"] > .mt-f[data-k="7"] { z-index: 1; opacity: 1; visibility: visible; transition: opacity .35s var(--ease-out); }
   .motif svg { display: block; width: 100%; height: 100%; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
   .mt-text { fill: color-mix(in srgb, var(--ink) 88%, transparent); stroke: none; font: 500 13px var(--font-mono); }
   .mt-sm { font-size: 11.5px; }
-  .mt-dim { fill: color-mix(in srgb, var(--ink) 58%, transparent); }
+  .mt-dim { fill: color-mix(in srgb, var(--ink) var(--mt-dim), transparent); }
   .mt-hi { fill: var(--hi); }
   .mt-box { fill: color-mix(in srgb, var(--ink) 4%, transparent); }
   .mt-box-hi { stroke: var(--hi); fill: color-mix(in srgb, var(--hi) 16%, transparent); }
@@ -353,8 +374,6 @@
   .chip-dot { fill: var(--rule-strong); }
   .chip-silk { font: 500 7.5px var(--font-mono); fill: color-mix(in srgb, var(--ink) 45%, transparent); }
   .chip-label { font: 500 13px var(--font-mono); }
-  .chip-hit { fill: transparent; }
-  .chip-link:hover .chip-label { text-decoration: underline; text-underline-offset: 3px; }
   /* Hover powers it up: full-color traces, faster pulses, the LED steady. */
   .hero-chip:hover .chip-trace { stroke: var(--c); }
   .hero-chip:hover .chip-comet { animation-duration: 1.5s; }
@@ -382,7 +401,7 @@
   .palette-box { display: flex; flex-direction: column; max-height: min(520px, 70vh); }
   .palette input { width: 100%; border: 0; border-bottom: 1px solid var(--rule); background: transparent; color: var(--ink); padding: 16px 18px; font: 400 16px var(--font-sans); outline: none; }
   .palette input::placeholder { color: var(--lead); }
-  .palette-list { overflow-y: auto; padding: 6px; }
+  .palette-list { overflow-y: auto; padding: 6px 6px 12px; scroll-padding-block: 6px; }
   .palette-item { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; padding: 8px 12px; border-radius: 6px; cursor: pointer; }
   .palette-item[aria-selected="true"] { background: var(--wash); }
   .palette-item[aria-selected="true"] .palette-title { color: var(--accent); }

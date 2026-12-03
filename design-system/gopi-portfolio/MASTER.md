@@ -54,7 +54,7 @@ All component code uses tokens (`bg-sheet`, `text-lead`), never raw hex.
   - Inside a project card or a Work case study, `--accent` is set to that item's color, so its icon, numbers, links and diagram highlight follow.
 - **Green (`--pass`)** stays for done checklist items.
 - **Topics** have one color each, everywhere (writing tags and filters, post pages, the About toolbox, the home focus areas): lime = infrastructure and GPUs, teal = CI/CD, coral = ML platforms and MLOps, pink = backend and security, amber = vision and AI, ink = languages. The map lives in `src/data/site.js` (`TOPIC_TONE`).
-- **Lists of four** (home facts, the "Right now" rows, About numbers, About habits) cycle through the colors so each item is easy to tell apart.
+- **Lists of four** (About numbers, About habits) cycle through the colors so each item is easy to tell apart.
 - **How to apply a color:** wrap the item with `style={tone('teal')}` (from `ui.jsx`). That swaps `--accent` and `--wash` inside it, so icons, numbers, links and highlights follow without new classes.
 
 ### Background and drawings
@@ -275,10 +275,10 @@ A 14px label with a dot. The dot's shape and motion also carry the state, so col
 
 ### Section colors and tinted surfaces
 
-- Each section owns one color, used everywhere it appears: Work lime, Projects pink, Writing teal, About coral, Resume amber (`SECTION_TONE` in `src/data/site.js`). It colors the section's home page tile, its nav underline, and links and cards on its own page (`<main>` takes the tone).
+- Each section owns one color, used everywhere it appears: Work lime, Projects pink, Writing teal, About coral, Resume amber (`SECTION_TONE` in `src/data/site.js`). It colors the section's nav underline, its home page highlights and case studies, and links and cards on its own page (`<main>` takes the tone).
 - `.tint` (10% wash, tinted border) is for navigation tiles; `.tint-soft` (5% wash) is for cards such as case studies and projects, and keeps their colored top rule.
-- Home starts with the hero, then one tile per section (Experience, Projects, Writing, Resume), so everything is reachable from the first screen. On phones the tiles come before the "Right now" card.
-- Section headings are plain words (Career, What I do, Experience). Creative pieces stay; their labels don't need to be clever.
+- Home has four zones, each with one visual anchor so the playful pieces take turns instead of competing: the hero (the π chip), Highlights (big numbers on plain hairline cards), Selected work (the two case-study diagrams) and Career (the walking career run). Contact is the footer. Sections are reached from the top nav, which shows on every screen size; the hero keeps See my work, Resume and Email me.
+- Section headings are plain words (Highlights, Career, Experience). Creative pieces stay; their labels don't need to be clever.
 
 ### Shared components (`src/components/ui.jsx`)
 

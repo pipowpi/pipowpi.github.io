@@ -1,40 +1,32 @@
 export const BIO = [
-  "I live in Stony Brook, NY, where I’m finishing an MS in Computer Science with a focus on computer vision and vision-language models. Before this I spent eight years in software. The first few were on product work, and the six after that were on platforms, first an MLOps platform at Abzooba and then RTX CI for PyTorch on Windows at NVIDIA. I came back to school because I didn’t want to keep treating models and LLMs as a black box. I want to understand them well enough to build better infrastructure for them.",
-  'The problems I enjoy most are the ones where the requirement is clear but the architecture isn’t. I also write a lot, mostly to make sure I really understand what I’m working on.',
+  'I am a systems and infrastructure engineer based in Stony Brook, NY, completing an MS in Computer Science at Stony Brook University with a focus on computer vision and vision-language models. Before returning to school, I spent eight years in industry. I began on product work, building chatbot services and their integrations, and spent the following six years on platforms: first the Xpresso.ai MLOps platform at Abzooba, where I grew into its core architect and technical lead, and then RTX CI for PyTorch on Windows at NVIDIA. I came back to school because I did not want to keep treating models and LLMs as a black box. I want to understand them well enough to build better infrastructure for them.',
+  'The problems I enjoy most are the ones where the requirement is clear but the architecture is not, such as running GPU tests for an open-source project on machines that must stay closed to the outside. I write regularly, mostly to test whether I understand what I am working on.',
 ];
 
 // A different angle from the Work page: how I approach the job rather than what I shipped.
 export const PRINCIPLES = [
   {
-    icon: 'pen',
-    tone: 'accent',
-    title: 'Write it down to understand it',
-    text: 'If I cannot explain a system in plain words, I do not understand it yet. Design notes and the posts on this site come from that habit.',
+    title: 'Design notes and posts as a thinking tool',
+    text: 'If I cannot explain a system in plain words, I do not understand it well enough yet. I write design notes as I work, and the posts on this site grew out of that habit.',
   },
   {
-    icon: 'shield',
-    tone: 'pink',
-    title: 'Give the risky part the fewest doors',
-    text: 'On the RTX CI work, runners pulled jobs so nothing outside the cluster needed a way in. I start security from the data flow, not the checklist.',
+    title: 'Outbound-only access to the GPU cluster',
+    text: 'On RTX CI, runners pulled their jobs over outbound connections, so nothing outside the cluster needed a way in. I approach security by following how requests and data move through a system, and I place the boundaries from there rather than from a checklist.',
   },
   {
-    icon: 'gauge',
-    tone: 'teal',
-    title: 'Measure before fixing',
-    text: 'The 10-minute telemetry dashboards were a query problem. Finding the bottleneck first turned the fix into a change in how queries ran, and load times dropped to under a second.',
+    title: 'Find the cause before the fix',
+    text: 'At Abzooba I led root-cause analysis on production Kubernetes clusters: memory leaks, socket timeouts and storage bottlenecks under concurrent load. Each one was traced to its cause before anything was changed.',
   },
   {
-    icon: 'book',
-    tone: 'coral',
-    title: 'Teach what I learn',
-    text: 'At Abzooba I ran regular DevOps and MLOps sessions and mentored 4 engineers. Explaining things to others is how I find the gaps in my own understanding.',
+    title: 'Mentoring and team training',
+    text: 'At Abzooba I ran regular DevOps and MLOps training sessions and mentored four engineers. Explaining a system to someone else is also how I find the gaps in my own understanding of it.',
   },
 ];
 
 export const NOW = [
   { k: 'Studying', tone: 'accent', icon: 'book', v: 'MS in Computer Science at Stony Brook University, expected May 2027.' },
   { k: 'Building', tone: 'pink', icon: 'wrench', v: '3D head reconstruction with GNM, a RISC-V CPU and a VLM project.', link: ['See projects', 'projects/'] },
-  { k: 'Learning', tone: 'teal', icon: 'sparkle', v: 'Agents and tool use, building small local agents against open models with Ollama.' },
+  { k: 'Learning', tone: 'teal', icon: 'sparkle', v: 'How agents use tools, by building small local agents on open models with Ollama.' },
   { k: 'Looking for', tone: 'lime', icon: 'target', v: 'Systems, infrastructure and applied AI roles starting June 2027.' },
 ];
 
@@ -42,7 +34,7 @@ export const TOOLBOX = [
   { k: 'Infrastructure', items: ['Kubernetes', 'KubeVirt', 'VFIO', 'QEMU/KVM', 'Docker', 'Terraform', 'Ansible', 'AWS', 'GCP', 'Azure'] },
   { k: 'CI/CD and observability', items: ['GitHub Actions', 'Jenkins', 'Bamboo', 'Azure DevOps', 'Prometheus', 'Grafana', 'ELK'] },
   { k: 'ML and vision', items: ['PyTorch', 'ONNX Runtime', 'Databricks', 'Airflow', 'MLflow', 'DVC'] },
-  { k: 'Languages', items: ['Python', 'C++', 'Bash', 'SQL', 'Node.js', 'FastAPI'] },
+  { k: 'Languages and frameworks', items: ['Python', 'C++', 'Bash', 'SQL', 'Node.js', 'FastAPI'] },
   { k: 'Security', items: ['STRIDE', 'Network policies', 'RBAC', 'JWT'] },
 ];
 

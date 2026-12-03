@@ -20,6 +20,11 @@ from pathlib import Path
 from PIL import Image, ImageChops
 from playwright.sync_api import sync_playwright
 
+
+def no_analytics(target):
+    """Answer GoatCounter's script with an empty one, so tests never depend on (or count as) visits."""
+    target.route('https://gc.zgo.at/**', lambda r: r.fulfill(status=200, content_type='application/javascript', body=''))
+
 PAGES = ['', 'work/', 'projects/', 'writing/', 'about/', '404.html']
 WIDTHS = [390, 1440]
 THRESHOLD = 0.002  # share of pixels that may differ (antialiasing noise)
@@ -76,6 +81,7 @@ def main():
         for theme in ['dark', 'light']:
             for w in WIDTHS:
                 ctx = browser.new_context(viewport={'width': w, 'height': 900}, reduced_motion='reduce')
+                no_analytics(ctx)
                 ctx.add_init_script(f"try {{ localStorage.setItem('gkk-theme', '{theme}'); localStorage.setItem('gkk-motion', 'off') }} catch (e) {{}}")
                 for path in PAGES:
                     name = f'{(path.strip("/").replace("/", "-").replace(".html", "") or "home")}-{w}-{theme}'

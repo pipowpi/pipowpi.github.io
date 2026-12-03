@@ -68,9 +68,9 @@ function HeadProject() {
       </div>
       <div className="mt-6 grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,400px)] xl:items-center">
         <Glance items={p.glance} className="xl:grid-cols-2" />
-        <figure className="rounded-md border border-rule bg-paper p-4">
+        <figure className="rounded-md border border-rule well p-4">
           <Diagram name="mesh" tone="pink" className="mx-auto aspect-[2/1] w-full max-w-[400px]" />
-          <figcaption className="mt-2 text-caption text-lead">One face photo in, a 3D head mesh with expression out.</figcaption>
+          <figcaption className="mt-2 text-caption text-lead">From a single face photograph, the model reconstructs a 3D head mesh that includes its expression.</figcaption>
         </figure>
       </div>
       <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
@@ -126,7 +126,7 @@ function SmallProject({ p }) {
         {p.link && isLive(p.link[1]) && <p className="mt-auto pt-5"><TextLink href={href(p.link[1])}>{p.link[0]}</TextLink></p>}
       </div>
       {p.diagram && (
-        <figure className="rounded-md border border-rule bg-paper p-4">
+        <figure className="rounded-md border border-rule well p-4">
           <Diagram name={p.diagram} tone={p.tone} className="mx-auto aspect-[440/200] w-full max-w-[440px]" />
           <figcaption className="mt-2 text-caption text-lead">{p.diagramTitle}</figcaption>
           {/* The drawing is decorative; the same steps as text for screen readers. */}
@@ -166,7 +166,7 @@ export default function Projects() {
               <li><StatusPill status="planned" /></li>
             </ul>
           )}>
-          My course projects from the MS at Stony Brook, along with open versions of ideas from my work in industry.
+          Course projects from my MS at Stony Brook, and open-source versions of ideas from my work in industry.
         </PageHead>
 
         <Section id="fall-2026" label="Fall 2026" note="Stony Brook University">
