@@ -27,12 +27,12 @@ export function Highlights() {
 const CASES = [
   {
     to: 'work/#pytorch-ci', icon: 'gpu', tone: 'lime', diagram: 'jobquery', aspect: 'aspect-[470/240]', title: PYTORCH_CI.title, org: PYTORCH_CI.org, dates: '2025 - 2026',
-    text: 'PyTorch had no CI that tested its Windows builds on RTX GPUs. I designed and built RTX CI, which runs each job in a fresh Windows VM with a passthrough RTX GPU on bare-metal Kubernetes. Runners pull their jobs from a job query service that I built as an alternative to GitHub’s Actions Runner Controller.',
+    text: 'Eighteen months from a prototype on one Windows machine to a working system: on-demand Windows VMs with GPU passthrough on bare-metal Kubernetes, a pull-based job service, a port to Windows on ARM, and a STRIDE security review that shaped the cluster’s network policies.',
     tags: ['KubeVirt', 'VFIO', 'GitHub Actions', 'STRIDE'],
   },
   {
     to: 'work/#xpresso', icon: 'layers', tone: 'coral', diagram: 'dataops', aspect: 'aspect-[440/200]', title: XPRESSO.title, org: XPRESSO.org, dates: XPRESSO.dates,
-    text: 'An end-to-end MLOps platform for data, training, serving and deployment. Over four years I grew from software engineer to its core architect and technical lead, and I designed and built its DataOps layer for versioning datasets and models.',
+    text: 'An end-to-end MLOps platform for data, training, serving and deployment. Over four years I grew from software engineer to its core architect and technical lead, and I built its DataOps layer for versioning datasets and models.',
     tags: ['Pachyderm', 'MinIO', 'Kubernetes', 'FastAPI'],
   },
 ];

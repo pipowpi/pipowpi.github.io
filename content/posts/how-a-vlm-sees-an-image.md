@@ -1,6 +1,6 @@
 ---
 title: How a vision-language model sees an image
-summary: Patches, an encoder, and a small adapter: the three steps that turn pixels into something a language model can read.
+summary: Patches, an encoder and a small adapter: the three steps that turn pixels into something a language model can read.
 date: 2026-10-02
 read: 6 min
 tags: VLMs, Deep learning

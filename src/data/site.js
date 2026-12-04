@@ -2,9 +2,9 @@
 export const SITE = {
   name: 'Gopi Krishna Kanugula',
   short: 'Gopi',
-  role: 'Systems and infrastructure engineer',
+  role: 'Software and systems engineer',
   description:
-    'Systems and infrastructure engineer with eight years of CI/CD, GPU virtualization and MLOps work at NVIDIA and Abzooba, now completing an MS in Computer Science at Stony Brook University with a focus on computer vision and vision-language models.',
+    'Software and systems engineer with eight years of building applications, ML platforms and CI/CD infrastructure at Abzooba and NVIDIA, now completing an MS in Computer Science at Stony Brook University with a focus on computer vision and vision-language models.',
   email: 'pi.kanugula@gmail.com',
   // Put the PDF at this path to turn on every resume link on the site (header, home, footer).
   resume: 'assets/files/Gopi-Krishna-Kanugula-Resume.pdf',
@@ -44,7 +44,7 @@ export const PAGE_META = {
     title: 'Writing',
     description: 'Technical notes on CI/CD, GPU virtualization, threat modeling and vision-language models, written from hands-on work and study.',
   },
-  about: { title: 'About', description: 'Gopi Krishna Kanugula, systems and infrastructure engineer: background, working habits, toolbox and education.' },
+  about: { title: 'About', description: 'Gopi Krishna Kanugula, software and systems engineer: background, working habits, toolbox and education.' },
   styleguide: { title: 'Style guide', description: 'Tokens and components used on this site.' },
   404: { title: 'Not found', description: 'Page not found.' },
 };

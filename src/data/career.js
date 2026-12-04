@@ -19,7 +19,7 @@ export const ROLES = [
 export const STUDY = { id: 'ms', title: 'MS in Computer Science', org: 'Stony Brook University', from: '2026-08', to: '2027-05', when: 'Fall 2026 - May 2027', era: /** @type {EraId} */ ('era-5') };
 
 /** When the next role can start. */
-export const NEXT = { from: '2027-06', when: 'From June 2027' };
+export const NEXT = { from: '2027-06', when: 'from June 2027' };
 
 /** Each career era's color, used everywhere the era appears. @type {Record<EraId, string>} */
 export const ERA_TONE = { 'era-1': 'pink', 'era-2': 'teal', 'era-3': 'coral', 'era-4': 'lime', 'era-5': 'accent' };

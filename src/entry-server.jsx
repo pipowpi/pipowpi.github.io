@@ -26,7 +26,7 @@ const urlOf = (route) => SITE.url + route.file.replace(/index\.html$/, '');
 
 // Share card for each page (assets/og/<key>.png). The build copies the default card to every key;
 // scripts/og.py then draws the real one from ogCards() below (CI does this on every deploy).
-const HOME_LINE = 'I build the systems that help teams develop, test and ship software.';
+const HOME_LINE = 'I’ve spent eight years building software and ML systems, and now I’m going deeper into the intelligence behind them.';
 const ogKey = (route) => (route.page === 'post' ? `post-${route.slug}` : route.page);
 const hasCard = (route) => !['styleguide', '404'].includes(route.page);
 export function ogCards(routes) {

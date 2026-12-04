@@ -1,13 +1,15 @@
+import { POSTS, UPCOMING } from './posts.js';
+
 export const BIO = [
-  'I am a systems and infrastructure engineer based in Stony Brook, NY, completing an MS in Computer Science at Stony Brook University with a focus on computer vision and vision-language models. Before returning to school, I spent eight years in industry. I began on product work, building chatbot services and their integrations, and spent the following six years on platforms: first the Xpresso.ai MLOps platform at Abzooba, where I grew into its core architect and technical lead, and then RTX CI for PyTorch on Windows at NVIDIA. I came back to school because I did not want to keep treating models and LLMs as a black box. I want to understand them well enough to build better infrastructure for them.',
-  'The problems I enjoy most are the ones where the requirement is clear but the architecture is not, such as running GPU tests for an open-source project on machines that must stay closed to the outside. I write regularly, mostly to test whether I understand what I am working on.',
+  'I’m a software and systems engineer in Stony Brook, NY. I spent eight years in industry, at Abzooba and then NVIDIA, building applications and the platforms behind them; the Work page has the details. I came back to school because I didn’t want to keep treating models and LLMs as a black box. I want to understand them well enough to build better systems for them, which is why my MS focuses on computer vision and vision-language models.',
+  'The problems I enjoy most are the ones where the requirement is clear but the architecture isn’t, such as running GPU tests for an open-source project on machines that must stay closed to the outside. I like to find the real cause of a failure before changing anything, and I write regularly, mostly to test whether I understand what I’m working on.',
 ];
 
 // A different angle from the Work page: how I approach the job rather than what I shipped.
 export const PRINCIPLES = [
   {
     title: 'Design notes and posts as a thinking tool',
-    text: 'If I cannot explain a system in plain words, I do not understand it well enough yet. I write design notes as I work, and the posts on this site grew out of that habit.',
+    text: 'If I can’t explain a system in plain words, I don’t understand it well enough yet. I write design notes as I work, and the posts on this site grew out of that habit.',
   },
   {
     title: 'Outbound-only access to the GPU cluster',
@@ -23,11 +25,16 @@ export const PRINCIPLES = [
   },
 ];
 
+// How many posts are out and how many are in review, worked out from the build (drafts are left out
+// of the live site), so this line never goes stale.
+/** @param {number} k @param {string} what */
+const posts = (k, what) => `${k} ${k === 1 ? 'post' : 'posts'} ${what}`;
+const writingCount = () => [POSTS.length && posts(POSTS.length, 'published'), UPCOMING.length && posts(UPCOMING.length, 'in review')].filter(Boolean).join(' and ') || 'the first posts are being written';
+
 export const NOW = [
   { k: 'Studying', tone: 'accent', icon: 'book', v: 'MS in Computer Science at Stony Brook University, expected May 2027.' },
-  { k: 'Building', tone: 'pink', icon: 'wrench', v: '3D head reconstruction with GNM, a RISC-V CPU and a VLM project.', link: ['See projects', 'projects/'] },
-  { k: 'Learning', tone: 'teal', icon: 'sparkle', v: 'How agents use tools, by building small local agents on open models with Ollama.' },
-  { k: 'Looking for', tone: 'lime', icon: 'target', v: 'Systems, infrastructure and applied AI roles starting June 2027.' },
+  { k: 'Learning', tone: 'pink', icon: 'sparkle', v: 'How agents use tools, by building small local agents on open models with Ollama.' },
+  { k: 'Writing', tone: 'teal', icon: 'pen', v: `Notes on CI/CD, GPU virtualization, security and vision-language models: ${writingCount()}.`, link: ['See the writing page', 'writing/'] },
 ];
 
 export const TOOLBOX = [

@@ -52,7 +52,7 @@ export const COURSE = [
     context: 'Computer Architecture',
     status: 'live',
     title: 'RISC-V CPU',
-    text: 'A RISC-V processor that I am designing and building in SystemVerilog for the graduate computer architecture course. The design and its results will be published here once the course project is complete.',
+    text: 'A RISC-V processor I’m designing and building in SystemVerilog for the graduate computer architecture course. The design and its results will be published here once the course project is complete.',
     diagram: 'riscv',
     diagramTitle: 'One load instruction going through the five steps every RISC-V core performs.',
     stages: [

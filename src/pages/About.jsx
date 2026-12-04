@@ -51,7 +51,7 @@ export default function About() {
                   <dt className="t-label text-lead">{n.k}</dt>
                   <dd className="text-body leading-snug text-ink">
                     {n.v}
-                    {n.link && <> <TextLink href={href(n.link[1])}>{n.link[0]}</TextLink></>}
+                    {n.link && <span className="mt-1 block"><TextLink href={href(n.link[1])}>{n.link[0]}</TextLink></span>}
                   </dd>
                 </div>
               </div>
@@ -77,7 +77,7 @@ export default function About() {
                 <span aria-hidden="true" className={cn('absolute top-1.5 -left-7 size-4 rounded-full border-2',
                   i === 0 ? 'border-accent bg-accent' : 'border-pink bg-pink')} />
                 <p className="font-display text-h4 font-semibold leading-snug text-ink">{e.title}</p>
-                <p className="text-body text-ink">{e.place}<span className="t-meta text-lead">, {e.date}</span></p>
+                <p className="text-body text-ink">{e.place}<span className="t-meta text-lead"> · {e.date}</span></p>
                 {e.note && <p className="mt-1 text-small text-lead">{e.note}</p>}
               </li>
             ))}

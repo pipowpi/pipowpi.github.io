@@ -12,7 +12,7 @@ export default function Home() {
       <Hero />
       <Wrap>
         <Section id="highlights" label="Highlights"><Highlights /></Section>
-        <Section id="selected" label="Selected work" note="2 case studies"><SelectedWork /></Section>
+        <Section id="selected" label="Selected work" note="Two case studies"><SelectedWork /></Section>
         <Section id="now" label="Now" note="Fall 2026, Stony Brook University"><NowProjects /></Section>
         <Section id="so-far" wide label="Career" note="2017 to now">
           <Island name="CareerRun" component={CareerRun} />

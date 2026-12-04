@@ -9,10 +9,10 @@ function WhyIWrite() {
   return (
     <div className="grid grid-cols-1 gap-8 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
       <p className="max-w-[60ch] text-large leading-relaxed text-ink">
-        Writing is how I check whether I understand something. When I cannot explain an idea simply, I go back to the source material and work through it again. The posts here are the result of that process.
+        Writing is how I check whether I understand something. When I can’t explain an idea simply, I go back to the source material and work through it again. The posts here are the result of that process.
       </p>
       <ol className="grid grid-cols-1 gap-x-6 sm:grid-cols-3" aria-label="How a post gets written">
-        {[['Learn', 'Work with it or study it', 'pink'], ['Explain', 'Write it in plain words', 'teal'], ['Find the gaps', 'Fix what I could not explain', 'lime']].map(([t, s, c], i) => (
+        {[['Learn', 'Work with it or study it', 'pink'], ['Explain', 'Write it in plain words', 'teal'], ['Find the gaps', 'Fix what I couldn’t explain', 'lime']].map(([t, s, c], i) => (
           <li key={t} style={tone(c)} className="border-t-2 border-accent py-3">
             <span className="t-chip font-semibold text-accent">{i + 1}</span>
             <p className="text-body font-semibold text-ink">{t}</p>
@@ -55,7 +55,7 @@ export default function Writing() {
     <Layout active="writing">
       <Wrap>
         <PageHead title="Notes and explainers">
-          Technical notes on systems I have built or studied, written in plain language for engineers who want the reasoning as well as the result.
+          Technical notes on systems I’ve built or studied, written in plain language for engineers who want the reasoning as well as the result.
         </PageHead>
         <Section id="why" label="Why this page" note="A way of learning"><WhyIWrite /></Section>
         {posts.length > 0 && (

@@ -51,7 +51,7 @@ h1 {{ font: 600 {size}px/1.12 Bitter; margin-top: {18 if kicker else 64}px; max-
 .foot b {{ color: #FFB224; font-weight: 400; }}
 </style></head><body><div class="grid"></div><div class="wash"></div>
 <div class="in">
-  <div class="top"><div class="mark"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#121316" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="{PI}"/></svg></div><div><p class="name">Gopi Krishna Kanugula</p><p class="role">Systems and infrastructure engineer</p></div></div>
+  <div class="top"><div class="mark"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#121316" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="{PI}"/></svg></div><div><p class="name">Gopi Krishna Kanugula</p><p class="role">Software and systems engineer</p></div></div>
   {kicker}<h1>{html.escape(c['title'])}</h1>
   <div class="strip"><span style="flex:1;background:#FF8FB1"></span><span style="flex:2;background:#38C9B0"></span><span style="flex:3;background:#FF6B57"></span><span style="flex:1.5;background:#C3E26B"></span><span class="dash" style="flex:1"></span></div>
   <div class="foot"><span>8 years at Abzooba and NVIDIA. <b>Now an MS in CS at Stony Brook.</b></span><span>pipowpi.github.io</span></div>

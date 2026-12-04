@@ -43,7 +43,7 @@ export const ERAS = [
     role: eraRole('era-2'),
     metric: { value: '2x', label: 'API throughput' },
     work: [
-      'Designed and built a data versioning service on Pachyderm, with MinIO as object storage.',
+      'Built a data versioning service on Pachyderm, with MinIO as object storage.',
       'Led root-cause analysis on production Kubernetes clusters: memory leaks, socket timeouts and storage bottlenecks.',
       'Optimized model serving to use 75% less compute, and made container builds 6x faster with multi-stage caching.',
     ],
@@ -105,8 +105,8 @@ export const PYTORCH_CI = {
   dates: 'Jan 2025 - Jun 2026',
   title: 'RTX CI for PyTorch on Windows',
   glance: [
-    ['Problem', 'PyTorch had no CI that tested its Windows builds on RTX GPUs'],
-    ['My role', 'Designed and built it, from the Windows VM image to the job query service'],
+    ['Problem', 'No CI tested PyTorch’s Windows builds on RTX GPUs'],
+    ['My role', 'Designed and built the system, from the Windows VM image to the job query service'],
     ['Approach', 'Windows VMs in Kubernetes on bare-metal RTX machines, with runners pulling jobs from my own job query service'],
     ['Stack', 'KubeVirt, VFIO, QEMU, GitHub Actions'],
   ],
@@ -130,7 +130,7 @@ export const PYTORCH_CI = {
   ],
   keyPiece: {
     title: 'The job query service',
-    text: 'The usual way to run self-hosted GitHub runners on Kubernetes is the Actions Runner Controller (ARC). Instead, I designed and built an organization-local job query service. Runners ask it for work over outbound connections, so the RTX machines never accept inbound traffic, and a gateway checks each job before it runs.',
+    text: 'The usual way to run self-hosted GitHub runners on Kubernetes is the Actions Runner Controller (ARC). Instead, I wrote an organization-local job query service. Runners ask it for work over outbound connections, so the RTX machines never accept inbound traffic, and a gateway checks each job before it runs.',
   },
   also: {
     title: 'Also: dashboard load time from over 10 minutes to under a second',
@@ -162,7 +162,7 @@ export const XPRESSO = {
     { name: 'Serving', sub: 'ONNX Runtime and FastAPI services' },
     { name: 'Deploy', sub: 'Kubernetes, multi-tool CI/CD' },
   ],
-  flowNote: "The platform’s lifecycle. The highlighted stage is the DataOps layer I designed and built.",
+  flowNote: "The platform’s lifecycle. The highlighted stage is the DataOps layer I built.",
   stats: [
     { value: 3, suffix: 'x', label: 'more tool integrations', ctx: 'From an extensible connector framework for SQL, NoSQL and cloud storage' },
     { value: 2, suffix: 'x', label: 'API throughput', ctx: 'After migrating the backend services from Flask to FastAPI' },

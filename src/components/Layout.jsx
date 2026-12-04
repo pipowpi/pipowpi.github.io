@@ -80,7 +80,7 @@ function Footer() {
         <h2 className="font-display text-h4 font-semibold leading-tight">Contact</h2>
         <div>
           <p className="max-w-[24ch] font-display text-h2 font-semibold leading-tight md:text-h1">If you’re hiring, I’d like to hear from you.</p>
-          <p className="mt-3 max-w-[60ch] text-body text-lead">I am looking for a full-time role in systems, infrastructure or applied AI starting in June 2027. Email is the fastest way to reach me, and I am happy to go into more detail on any of the work on this site.</p>
+          <p className="mt-3 max-w-[60ch] text-body text-lead">I’m looking for a full-time role in systems, infrastructure or applied AI starting in June 2027. Email is the fastest way to reach me, and I’m happy to go into more detail on any of the work on this site.</p>
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
             <Button primary href={`mailto:${SITE.email}`} data-track="footer-email"><Icon name="mail" className="size-[18px]" />{SITE.email}</Button>
             <a className="inline-flex min-h-11 items-center gap-1.5 font-medium text-ink hover:text-accent" href={SITE.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn<Icon name="external" className="size-4" /><span className="sr-only"> (opens in a new tab)</span></a>
