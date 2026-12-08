@@ -1,9 +1,11 @@
-// Projects, grouped by where they come from. status: 'live' (in progress) or 'planned'.
+// Projects, grouped by where they come from. status: 'live' (in progress), 'done' or 'planned'.
 /** @type {import('./types.js').Project} */
 export const HEAD = {
   id: 'head-reconstruction',
   icon: 'face',
   tone: 'accent',
+  badge: 'cse 527 · flagship',
+  diagramHeader: 'smirk · gnm 3d head mesh',
   context: 'CSE 527 Computer Vision, course project',
   status: 'live',
   title: '3D head reconstruction: swapping FLAME for GNM in SMIRK',
@@ -34,13 +36,14 @@ export const HEAD = {
     'Ran the pretrained SMIRK baseline and inspected its parameters, mesh and reconstruction.',
     'Unblocked FLAME loading by converting its Chumpy-dependent model file to NumPy data.',
     'Traced the encoders, renderer, image translator and training losses.',
-    "Mapped GNM’s interface: 253 identity and 383 expression coefficients, and 17,821 vertices against FLAME’s 5,023.",
+    'Mapped GNM’s interface: 253 identity and 383 expression coefficients, and 17,821 vertices against FLAME’s 5,023.',
   ],
   next: [
     'Connect GNM to the encoders and renderer, with new landmark and face-mask mappings.',
     'Revise FLAME-specific losses and confirm training works on a small subset.',
     'Fine-tune on FEED and evaluate against SMIRK on held-out images.',
   ],
+  tags: ['PyTorch', 'CUDA', 'GNM', 'SMIRK', 'Python', '3D Vision'],
 };
 
 /** @type {import('./types.js').Project[]} */
@@ -48,7 +51,9 @@ export const COURSE = [
   {
     id: 'riscv',
     icon: 'cpu',
-    tone: 'accent',
+    tone: 'coral',
+    badge: 'cse 502 · rtl',
+    diagramHeader: 'rv64ima · 5-stage + sv48',
     context: 'CSE 502 Computer Architecture',
     status: 'done',
     title: 'RISC-V CPU',
@@ -62,11 +67,14 @@ export const COURSE = [
       ['Memory', 'Loads and stores'],
       ['Write back', 'Result into the register file'],
     ],
+    tags: ['SystemVerilog', 'RV64IMA', 'Sv48 PTW', 'AXI4'],
   },
   {
     id: 'vlm',
     icon: 'eye',
-    tone: 'accent',
+    tone: 'teal',
+    badge: 'grad seminar · vlm',
+    diagramHeader: 'vlm · patch → adapter → llm',
     context: 'Vision-language models',
     status: 'live',
     title: 'VLM course project',
@@ -80,27 +88,79 @@ export const COURSE = [
       ['Language model', 'Reads image and text tokens'],
     ],
     link: ['How a VLM sees an image', 'writing/how-a-vlm-sees-an-image/'],
+    tags: ['PyTorch', 'Vision-Language', 'Multimodal'],
   },
 ];
 
 /** @type {import('./types.js').Project[]} */
 export const PERSONAL = [
   {
+    id: 'lecture-scribe',
+    icon: 'book',
+    tone: 'teal',
+    badge: 'local-first · 32 gb unified memory',
+    diagramHeader: 'lecture-scribe · stage-isolated pipeline',
+    context: 'Prototype to production pipeline · Apple Silicon',
+    status: 'live',
+    title: 'Multimodal AI Lecture Scribe',
+    tagline: 'A local-first multimodal AI system that turns recorded STEM lectures into verified, LaTeX-ready study notes on 32 GB Apple Silicon.',
+    problem: 'Audio-only transcription loses visual context such as handwritten proofs, diagrams and pseudocode, while frame-only extraction misses the instructor’s reasoning, verbal corrections and student Q&A. Most existing note-takers also rely on cloud APIs and silently hallucinate when ASR loops or math OCR fails.',
+    glance: [
+      ['Hardware', '32 GB Apple Silicon (local-first)'],
+      ['Architecture', 'Deterministic backbone + bounded verifier'],
+      ['Models', 'MLX Whisper V3 · Qwen3-VL · GLM-OCR · Qwen3.6 27B'],
+      ['Outputs', 'LaTeX, Markdown and PDF with provenance'],
+    ],
+    pipeline: [
+      { step: '01', name: 'Ingest & Resilient ASR', detail: 'FFmpeg · Silero VAD · MLX Whisper Large V3', note: 'loop & low-conf recovery' },
+      { step: '02', name: 'Board-State Extraction', detail: 'Pre-erasure keyframes · Qwen3-VL (4B/8B) · GLM-OCR', note: 'equations & diagrams' },
+      { step: '03', name: 'Temporal Align & Synthesis', detail: 'Visual lifespans + spoken transcript + slide PDFs', note: 'Qwen3.6 27B' },
+      { step: '04', name: 'Bounded Agentic Verifier', detail: 'Triggered only on flagged ambiguities or conflicts', note: 're-crop · re-decode · tag' },
+    ],
+    flow: [
+      { name: 'Ingest + ASR', sub: 'FFmpeg, Silero VAD and MLX Whisper V3' },
+      { name: 'Board States', sub: 'Pre-erasure keyframes, Qwen3-VL and GLM-OCR' },
+      { name: 'Align + Synthesize', sub: 'Temporal alignment and Qwen3.6 27B' },
+      { name: 'Bounded Verifier', sub: 'Targeted re-check and timestamped provenance', highlight: true },
+    ],
+    flowNote: 'Each stage writes disk checkpoints and explicitly unloads its model before the next loads, keeping 27B LLMs, 8B VLMs and Whisper within 32 GB of unified memory.',
+    architecture: [
+      ['Resilient ASR & Media Ingestion', 'FFmpeg audio extraction, Silero VAD segmentation and MLX Whisper Large V3 with automated detection and recovery for repetition loops and low-confidence spans.'],
+      ['Board-State Visual Extraction', 'Change-based keyframe selection capturing stable pre-erasure board states instead of fixed intervals, paired with Qwen3-VL (4B/8B) and GLM-OCR for equations, diagrams and pseudocode.'],
+      ['Temporal Alignment & Synthesis', 'Aligns visual lifespans with spoken explanations and optional slide PDFs, generating structured notes with Qwen3.6 27B while preserving proofs, edge cases, complexity analysis and slide-vs-spoken discrepancies.'],
+      ['Bounded Agentic Verifier', 'Tool-calling verification triggered only on flagged ambiguities or cross-modal conflicts to selectively re-inspect cropped frames, re-decode audio windows or emit explicit uncertainty tags with timestamped evidence links.'],
+      ['Local Resource Discipline', 'Stage-isolated execution with disk checkpoints and explicit model unloading so 27B LLMs, 8B VLMs and Whisper run reliably within 32 GB of unified memory.'],
+    ],
+    focus: [
+      ['Memory budgeting', 'Stage-isolated execution, disk checkpoints and explicit model unloading inside a strict 32 GB unified memory envelope.'],
+      ['Evidence provenance', 'Flagged ambiguities link directly to timestamped frame and audio evidence, or surface explicit uncertainty tags rather than guessing.'],
+      ['Systematic evaluation', 'Gold benchmark clips, atomic-claim grounding checks and deterministic vs. agentic ablations.'],
+    ],
+    tags: ['Python', 'MLX Whisper', 'Ollama', 'Qwen3-VL', 'Qwen3.6 27B', 'GLM-OCR', 'FFmpeg', 'Silero VAD', 'LaTeX'],
+    upcomingLinks: ['GitHub repo', 'Benchmark write-up'],
+  },
+  {
     id: 'open-ci',
     icon: 'server',
-  tone: 'lime',
+    tone: 'lime',
+    badge: 'ci/cd · kubernetes',
+    diagramHeader: 'open-ci · pull-based vm loop',
     context: 'CI/CD and Kubernetes',
     status: 'planned',
     title: 'Open version of the RTX CI design',
-    text: 'A public, from-scratch implementation of the pull-based CI design that I built at NVIDIA, using only open-source tools and none of NVIDIA’s code, together with a complete design write-up.',
+    text: 'A public, from-scratch implementation of the pull-based CI design that I built at Nvidia, using only open-source tools and none of Nvidia’s code, together with a complete design write-up.',
     diagram: 'pullloop',
     diagramTitle: 'The pull loop: every job gets a fresh VM, and nothing outside the cluster reaches in.',
     loop: ['Runner asks for a job', 'Job service hands one out', 'Fresh VM runs it', 'Result reported, VM destroyed'],
     link: ['See the original case study', 'work/#pytorch-ci'],
+    tags: ['Kubernetes', 'KubeVirt', 'VFIO', 'GitHub Actions'],
   },
   {
     id: 'this-site',
     icon: 'code',
+    tone: 'pink',
+    badge: 'web · static + islands',
+    diagramHeader: 'portfolio · static build pipeline',
     context: 'Web, React',
     status: 'live',
     title: 'This portfolio',
@@ -111,5 +171,6 @@ export const PERSONAL = [
       ['GitHub Pages', 'Serves plain files'],
       ['Browser', 'Hydrates for the interactive parts'],
     ],
+    tags: ['React', 'Tailwind CSS', 'WebGL2', 'GitHub Actions'],
   },
 ];

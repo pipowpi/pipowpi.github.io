@@ -1,4 +1,5 @@
-import { Chip, cn, tone, useHref } from './ui.jsx';
+import { clsx as cn } from 'clsx';
+import { Chip, tone, useHref } from './ui-core.jsx';
 import { topicTone } from '../data/site.js';
 import { Motif } from './Diagrams.jsx';
 

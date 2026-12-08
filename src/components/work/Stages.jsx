@@ -1,10 +1,8 @@
-import { ERAS } from '../../data/work.js';
-import { Chip, Collapsible, enDash, tone } from '../ui.jsx';
+// Career stage metadata and architecture SVGs used by CareerRun.
 
 // Continuous story arc: each era moves one layer deeper down the stack (L1 App -> L5 Models/Silicon),
-// paired with its commit hash from CareerChart above, a cohesive first-person narrative and a
-// bridge line that explains how one chapter led directly into the next.
-const ERA_STORY = {
+// paired with a cohesive first-person narrative and a bridge line to the next chapter.
+export const ERA_STORY = {
   'era-1': {
     tone: 'pink', idx: '01', hash: 'a17c09', depth: 1, layer: 'Application & APIs',
     narrative: 'I started at the top of the stack, building conversational chatbot services in Node.js on Microsoft Bot Framework. Wiring them into Slack, Salesforce and Facebook over REST APIs and webhooks taught me how concurrent client sessions behave in production, and got me hooked on the plumbing behind the product.',
@@ -21,8 +19,8 @@ const ERA_STORY = {
     bridge: 'Six years of running platforms on top of Linux made me want to build closer to the hardware.',
   },
   'era-4': {
-    tone: 'lime', idx: '04', hash: 'e25f90', depth: 4, layer: 'Bare-Metal GPU Systems',
-    narrative: 'Moving to NVIDIA meant starting from zero on bare metal. I designed and built RTX CI: ephemeral Windows VMs with VFIO physical RTX GPU passthrough inside Kubernetes, fed by an outbound-only job query service I wrote instead of ARC. I also brought the pipeline to NVIDIA’s unreleased Windows on ARM platform and led a STRIDE threat analysis.',
+    tone: 'lime', idx: '04', hash: 'e25f90', depth: 4, layer: 'GPU Infrastructure & Virtualization',
+    narrative: 'Moving to Nvidia meant starting from zero on bare-metal Kubernetes. I designed and built RTX CI: ephemeral Windows VMs with VFIO physical RTX GPU passthrough, fed by an outbound-only job query service I wrote instead of ARC. I also brought the pipeline to Nvidia’s unreleased Windows on ARM platform and led a STRIDE threat analysis.',
     bridge: 'After building the infrastructure that trains and tests models, I wanted to stop treating the models as a black box.',
   },
   'era-5': {
@@ -32,237 +30,206 @@ const ERA_STORY = {
   },
 };
 
-// Borderless, animated visual metaphors for each stage — zero card frames or flowchart boxes.
-function StageArt({ id }) {
+// Technical architecture diagrams for each career stage, grounded in real systems built.
+export function StageArt({ id }) {
   switch (id) {
-    case 'era-1': // Converging webhook signal waves into a pulsing Node.js conversation hub
+    case 'era-1': // Multi-channel Webhook Gateway -> Node.js Bot Framework (Sessions + Router) -> APIs
       return (
-        <svg viewBox="0 0 340 190" className="stage-svg" aria-hidden="true">
+        <svg viewBox="0 0 360 206" className="stage-svg" aria-hidden="true">
           {[
-            ['Slack', 'M24 38 C98 38 112 95 178 95', 30, ''],
-            ['Salesforce', 'M24 95 C96 95 114 95 178 95', 87, 'st-g-pulse-2'],
-            ['Facebook', 'M24 152 C98 152 112 95 178 95', 144, 'st-g-pulse-3'],
-          ].map(([label, d, ly, delay]) => (
-            <g key={label}>
-              <path d={d} className="st-g-faint" />
-              <path d={d} className={`st-g-pulse ${delay}`} />
-              <circle cx="24" cy={ly + 8} r="3.5" className="st-g-dot" />
-              <text x="20" y={ly - 2} className="st-g-txt">{label}</text>
+            ['Slack', 'POST /events', 20, ''],
+            ['Salesforce', 'CRM hook', 80, 'st-g-pulse-2'],
+            ['Facebook', 'Messenger', 140, 'st-g-pulse-3'],
+          ].map(([name, sub, y, delay]) => (
+            <g key={name}>
+              <rect x="6" y={y} width="96" height="42" rx="6" className="st-g-fill" />
+              <text x="16" y={y + 18} className="st-g-txt">{name}</text>
+              <text x="16" y={y + 33} className="st-g-dim">{sub}</text>
+              <path d={`M102 ${y + 21} C122 ${y + 21} 122 101 140 101`} className="st-g-faint" />
+              <path d={`M102 ${y + 21} C122 ${y + 21} 122 101 140 101`} className={`st-g-pulse ${delay}`} />
             </g>
           ))}
-          <circle cx="192" cy="95" r="36" className="st-g-ripple" />
-          <circle cx="192" cy="95" r="30" className="st-g-fill" />
-          <circle cx="192" cy="95" r="20" className="st-g-glow" />
-          <text x="192" y="92" textAnchor="middle" className="st-g-txt">Node.js</text>
-          <text x="192" y="106" textAnchor="middle" className="st-g-dim">sessions</text>
-          <path d="M222 95 H310" className="st-g-faint" />
-          <path d="M222 95 H310" className="st-g-pulse st-g-pulse-2" />
-          <circle cx="312" cy="95" r="4" className="st-g-dot" />
-          <text x="312" y="80" textAnchor="end" className="st-g-txt">200 OK</text>
-          <text x="312" y="114" textAnchor="end" className="st-g-dim">REST · webhooks</text>
+          <rect x="140" y="24" width="124" height="154" rx="8" className="st-g-fill" />
+          <rect x="140" y="24" width="124" height="154" rx="8" className="st-g-glow" />
+          <text x="202" y="44" textAnchor="middle" className="st-g-txt">Node.js Service</text>
+          <text x="202" y="58" textAnchor="middle" className="st-g-dim">Bot Framework</text>
+          <rect x="152" y="70" width="100" height="28" rx="5" className="st-g-fill" />
+          <text x="202" y="88" textAnchor="middle" className="st-g-txt">REST · Webhooks</text>
+          <rect x="152" y="106" width="100" height="28" rx="5" className="st-g-fill" />
+          <text x="202" y="124" textAnchor="middle" className="st-g-txt">Session State</text>
+          <rect x="152" y="142" width="100" height="24" rx="5" className="st-g-faint" />
+          <text x="202" y="158" textAnchor="middle" className="st-g-dim">SQL · Python</text>
+          <path d="M264 101 H292" className="st-g-line" />
+          <path d="M264 101 H292" className="st-g-pulse st-g-pulse-2" />
+          <rect x="292" y="66" width="62" height="70" rx="6" className="st-g-fill" />
+          <text x="323" y="92" textAnchor="middle" className="st-g-txt">200 OK</text>
+          <text x="323" y="108" textAnchor="middle" className="st-g-dim">concurrent</text>
+          <text x="323" y="121" textAnchor="middle" className="st-g-dim">clients</text>
         </svg>
       );
 
-    case 'era-2': // Braided versioned data strata + radial telemetry arcs
+    case 'era-2': // Pachyderm + MinIO Versioned Data DAG -> FastAPI (2x) + Docker (6x) + ONNX K8s (-75%)
       return (
-        <svg viewBox="0 0 340 190" className="stage-svg" aria-hidden="true">
-          <path d="M16 42 C92 14 148 68 228 36 C268 20 296 34 324 28" className="st-g-faint" />
-          <path d="M16 54 C96 28 152 78 232 48 C272 34 298 46 324 40" className="st-g-glow" />
-          <path d="M16 54 C96 28 152 78 232 48 C272 34 298 46 324 40" className="st-g-pulse" />
+        <svg viewBox="0 0 360 206" className="stage-svg" aria-hidden="true">
+          <rect x="8" y="10" width="344" height="84" rx="8" className="st-g-fill" />
+          <text x="20" y="29" className="st-g-txt">Pachyderm + MinIO · Data Versioning DAG</text>
+          <path d="M26 62 H334" className="st-g-line" />
+          <path d="M26 62 H334" className="st-g-pulse" />
           {[
-            [42, 46, 'v1'],
-            [126, 56, 'v2'],
-            [218, 52, 'v3'],
-            [302, 42, 'v4'],
-          ].map(([cx, cy, lbl], k) => (
-            <g key={lbl}>
-              <circle cx={cx} cy={cy} r={k === 3 ? 6 : 4} className={k === 3 ? 'st-g-dot' : 'st-g-fill'} />
-              <text x={cx} y={cy - 11} textAnchor="middle" className="st-g-dim">{lbl}</text>
+            [42, 'v1', '7a2f'],
+            [132, 'v2', 'c91e'],
+            [222, 'v3', 'e4b0'],
+            [312, 'v4', 'f83d'],
+          ].map(([cx, v, hash], k) => (
+            <g key={v}>
+              <circle cx={cx} cy="62" r={k === 3 ? 7 : 5} className={k === 3 ? 'st-g-dot' : 'st-g-fill'} />
+              <text x={cx} y="48" textAnchor="middle" className="st-g-txt">{v}</text>
+              <text x={cx} y="82" textAnchor="middle" className="st-g-dim">{hash}</text>
             </g>
           ))}
-          <text x="16" y="18" className="st-g-dim">Pachyderm · MinIO lineage</text>
+          <path d="M64 94 V116 M180 94 V116 M296 94 V116" className="st-g-faint" />
           {[
-            [62, 134, '2x', 'FastAPI', 'M32 146 A32 32 0 1 1 88 122'],
-            [170, 134, '6x', 'Docker', 'M140 146 A32 32 0 1 1 200 140'],
-            [278, 134, '-75%', 'Compute', 'M248 146 A32 32 0 1 1 306 132'],
-          ].map(([cx, cy, val, sub, arc]) => (
-            <g key={sub}>
-              <circle cx={cx} cy={cy} r="32" className="st-g-faint" strokeDasharray="3 4" />
-              <path d={arc} className="st-g-glow" />
-              <text x={cx} y={cy + 3} textAnchor="middle" className="st-g-big">{val}</text>
-              <text x={cx} y={cy + 48} textAnchor="middle" className="st-g-dim">{sub}</text>
+            [8, 'FastAPI', '2×', 'API throughput'],
+            [126, 'Multi-stage', '6×', 'Docker builds'],
+            [244, 'ONNX · K8s', '-75%', 'serving compute'],
+          ].map(([x, head, val, sub]) => (
+            <g key={head} transform={`translate(${x} 116)`}>
+              <rect x="0" y="0" width="108" height="80" rx="7" className="st-g-fill" />
+              <rect x="0" y="0" width="108" height="80" rx="7" className="st-g-glow" />
+              <text x="54" y="20" textAnchor="middle" className="st-g-dim">{head}</text>
+              <text x="54" y="49" textAnchor="middle" className="st-g-big">{val}</text>
+              <text x="54" y="68" textAnchor="middle" className="st-g-dim">{sub}</text>
             </g>
           ))}
         </svg>
       );
 
-    case 'era-3': // Orbital Xpresso.ai platform constellation + 4 mentored engineer satellites
+    case 'era-3': // Xpresso.ai Layered MLOps Control Plane over Databricks + K8s
       return (
-        <svg viewBox="0 0 340 190" className="stage-svg" aria-hidden="true">
-          <circle cx="170" cy="95" r="78" className="st-g-orbit" />
-          <circle cx="170" cy="95" r="48" className="st-g-faint" />
+        <svg viewBox="0 0 360 206" className="stage-svg" aria-hidden="true">
+          <rect x="8" y="8" width="344" height="34" rx="7" className="st-g-fill" />
+          <rect x="8" y="8" width="344" height="34" rx="7" className="st-g-glow" />
+          <text x="20" y="29" className="st-g-txt">Xpresso.ai · Core Architecture &amp; Lead</text>
+          <text x="340" y="29" textAnchor="end" className="st-g-dim">4 mentored</text>
+
           {[
-            [64, 42, 'DataOps'],
-            [276, 42, 'Pluggable LLMs'],
-            [56, 148, 'ONNX · Serve'],
-            [284, 148, 'CodeBuild · CI'],
-          ].map(([x, y, label], idx) => (
-            <g key={label}>
-              <line x1="170" y1="95" x2={x} y2={y} className="st-g-faint" />
-              <line x1="170" y1="95" x2={x} y2={y} className={`st-g-pulse ${idx % 2 ? 'st-g-pulse-2' : ''}`} />
-              <circle cx={x} cy={y} r="5" className="st-g-fill" />
-              <text x={x} y={y < 95 ? y - 10 : y + 18} textAnchor="middle" className="st-g-txt">{label}</text>
+            [8, 54, 'DataOps', 'Pachyderm · MinIO'],
+            [184, 54, 'Pluggable LLMs', 'API wrappers · eval'],
+            [8, 108, 'Model Serving', 'ONNX · FastAPI · WS'],
+            [184, 108, 'Multi-CI/CD', 'CodeBuild · Bamboo'],
+          ].map(([x, y, title, sub], idx) => (
+            <g key={title} transform={`translate(${x} ${y})`}>
+              <rect x="0" y="0" width="168" height="44" rx="6" className="st-g-fill" />
+              <circle cx="14" cy="17" r="3" className="st-g-dot" />
+              <text x="24" y="20" className="st-g-txt">{title}</text>
+              <text x="14" y="36" className="st-g-dim">{sub}</text>
+              <path d="M84 44 V54" className="st-g-faint" />
+              {idx < 2 && <path d="M84 0 V-12" className="st-g-faint" />}
             </g>
           ))}
-          {[[170, 47], [218, 95], [170, 143], [122, 95]].map(([cx, cy], k) => (
-            <circle key={k} cx={cx} cy={cy} r="3.5" className="st-g-dot" />
-          ))}
-          <circle cx="170" cy="95" r="28" className="st-g-fill" />
-          <circle cx="170" cy="95" r="28" className="st-g-glow" />
-          <text x="170" y="92" textAnchor="middle" className="st-g-txt">Xpresso</text>
-          <text x="170" y="106" textAnchor="middle" className="st-g-dim">core lead</text>
+
+          <rect x="8" y="164" width="344" height="34" rx="7" className="st-g-fill" />
+          <text x="20" y="185" className="st-g-txt">Enterprise Runtime</text>
+          <text x="340" y="185" textAnchor="end" className="st-g-dim">Databricks · Kubernetes · RBAC</text>
         </svg>
       );
 
-    case 'era-4': // Dual-fan RTX hardware silhouette with spinning blades + outbound firewall pull
+    case 'era-4': // Nvidia RTX CI: GitHub -> Pre-run Gateway -> Job Query <- pull across NetPol <- KubeVirt Win VM + VFIO RTX
       return (
-        <svg viewBox="0 0 340 190" className="stage-svg" aria-hidden="true">
-          <text x="18" y="42" className="st-g-txt">GitHub</text>
-          <text x="18" y="56" className="st-g-dim">job queue</text>
-          <circle cx="38" cy="92" r="5" className="st-g-fill" />
-          <line x1="94" y1="20" x2="94" y2="170" className="st-g-faint" strokeDasharray="5 5" />
-          <text x="94" y="182" textAnchor="middle" className="st-g-dim">STRIDE boundary</text>
-          <path d="M138 92 H44" className="st-g-line" />
-          <path d="M138 92 H44" className="st-g-pull" />
-          <text x="94" y="82" textAnchor="middle" className="st-g-txt">← pull</text>
-          <g transform="translate(138 42)">
-            <path d="M12 0 H176 Q188 0 188 12 V88 Q188 100 176 100 H12 Q0 100 0 88 V12 Q0 0 12 0 Z" className="st-g-fill" />
-            <path d="M12 0 H176 Q188 0 188 12 V88 Q188 100 176 100 H12 Q0 100 0 88 V12 Q0 0 12 0 Z" className="st-g-glow" />
-            <path d="M36 100 V109 H104 V100 M116 100 V109 H148 V100" className="st-g-line" />
-            {[54, 134].map((fx) => (
+        <svg viewBox="0 0 360 206" className="stage-svg" aria-hidden="true">
+          <rect x="6" y="18" width="112" height="44" rx="6" className="st-g-fill" />
+          <text x="16" y="37" className="st-g-txt">GitHub Actions</text>
+          <text x="16" y="52" className="st-g-dim">PyTorch · WoA</text>
+          <path d="M62 62 V78" className="st-g-line" />
+          <rect x="6" y="78" width="112" height="44" rx="6" className="st-g-fill" />
+          <text x="16" y="97" className="st-g-txt">Pre-run Gateway</text>
+          <text x="16" y="112" className="st-g-dim">STRIDE screen</text>
+          <path d="M62 122 V138" className="st-g-line" />
+          <rect x="6" y="138" width="112" height="50" rx="6" className="st-g-fill" />
+          <text x="16" y="159" className="st-g-txt">Job Query Svc</text>
+          <text x="16" y="175" className="st-g-dim">ARC alternative</text>
+
+          <line x1="146" y1="12" x2="146" y2="194" className="st-g-faint" strokeDasharray="5 5" />
+          <text x="146" y="203" textAnchor="middle" className="st-g-dim">NetPol</text>
+
+          <path d="M174 162 H118" className="st-g-line" />
+          <path d="M174 162 H118" className="st-g-pull" />
+          <text x="146" y="152" textAnchor="middle" className="st-g-txt">← pull</text>
+
+          <rect x="174" y="14" width="180" height="174" rx="8" className="st-g-fill" />
+          <rect x="174" y="14" width="180" height="174" rx="8" className="st-g-glow" />
+          <text x="264" y="34" textAnchor="middle" className="st-g-txt">Bare-Metal K8s · 0 Inbound</text>
+
+          <rect x="186" y="46" width="156" height="50" rx="6" className="st-g-fill" />
+          <text x="196" y="66" className="st-g-txt">KubeVirt Windows VM</text>
+          <text x="196" y="83" className="st-g-dim">1 VM / job · QEMU/KVM</text>
+
+          <path d="M264 96 V112" className="st-g-line" />
+          <text x="298" y="108" className="st-g-dim">VFIO</text>
+
+          <g transform="translate(186 112)">
+            <rect x="0" y="0" width="156" height="62" rx="6" className="st-g-fill" />
+            {[42, 100].map((fx) => (
               <g key={fx}>
-                <circle cx={fx} cy="50" r="29" className="st-g-faint" />
+                <circle cx={fx} cy="31" r="20" className="st-g-faint" />
                 <g className="st-g-fan">
                   {[0, 60, 120, 180, 240, 300].map((deg) => (
-                    <path key={deg} d={`M${fx} 50 Q${fx + 10} 36 ${fx + 22} 38`} className="st-g-line" transform={`rotate(${deg} ${fx} 50)`} />
+                    <path key={deg} d={`M${fx} 31 Q${fx + 7} 21 ${fx + 15} 23`} className="st-g-line" transform={`rotate(${deg} ${fx} 31)`} />
                   ))}
                 </g>
-                <circle cx={fx} cy="50" r="6" className="st-g-dot" />
+                <circle cx={fx} cy="31" r="4" className="st-g-dot" />
               </g>
             ))}
-            <text x="94" y="-12" textAnchor="middle" className="st-g-txt">KubeVirt Windows VM · VFIO</text>
-            <text x="94" y="128" textAnchor="middle" className="st-g-dim">physical RTX passthrough</text>
+            <text x="138" y="28" textAnchor="middle" className="st-g-txt">RTX</text>
+            <text x="138" y="42" textAnchor="middle" className="st-g-dim">GPU</text>
           </g>
         </svg>
       );
 
-    default: // Era 5 (Stony Brook MS): 3D wireframe head + attention constellation + RISC-V wave
+    default: // Era 5 (Stony Brook MS): 3 technical tiles — SMIRK+GNM, VLM, and RV64IMA 2-Wide CPU
       return (
-        <svg viewBox="0 0 340 190" className="stage-svg" aria-hidden="true">
-          <g transform="translate(18 18)">
-            <ellipse cx="48" cy="64" rx="34" ry="44" className="st-g-fill" />
-            <ellipse cx="48" cy="64" rx="34" ry="44" className="st-g-glow" />
-            <ellipse cx="48" cy="64" rx="18" ry="44" className="st-g-faint" />
-            <path d="M16 48 Q48 56 80 48 M14 66 Q48 74 82 66 M20 84 Q48 92 76 84" className="st-g-line" />
-            <text x="48" y="126" textAnchor="middle" className="st-g-txt">SMIRK + GNM</text>
-            <text x="48" y="140" textAnchor="middle" className="st-g-dim">17.8k verts</text>
+        <svg viewBox="0 0 360 206" className="stage-svg" aria-hidden="true">
+          <g transform="translate(6 14)">
+            <rect x="0" y="0" width="110" height="178" rx="7" className="st-g-fill" />
+            <rect x="0" y="0" width="110" height="178" rx="7" className="st-g-glow" />
+            <text x="55" y="20" textAnchor="middle" className="st-g-txt">SMIRK → GNM</text>
+            <ellipse cx="55" cy="76" rx="28" ry="38" className="st-g-fill" />
+            <ellipse cx="55" cy="76" rx="14" ry="38" className="st-g-faint" />
+            <path d="M29 64 Q55 72 81 64 M27 80 Q55 88 83 80 M33 96 Q55 104 77 96" className="st-g-line" />
+            <text x="55" y="136" textAnchor="middle" className="st-g-txt">17.8k verts</text>
+            <text x="55" y="152" textAnchor="middle" className="st-g-dim">383 expr · FEED</text>
+            <text x="55" y="166" textAnchor="middle" className="st-g-dim">3D Vision</text>
           </g>
-          <g transform="translate(148 24)">
+
+          <g transform="translate(125 14)">
+            <rect x="0" y="0" width="110" height="178" rx="7" className="st-g-fill" />
+            <text x="55" y="20" textAnchor="middle" className="st-g-txt">VLM Stack</text>
             {[0, 1, 2].map((r) => [0, 1, 2].map((c) => (
-              <circle key={`${r}${c}`} cx={c * 24 + 8} cy={r * 24 + 8} r={(r + c) % 2 === 0 ? 4.5 : 3} className={(r === 1 && c === 1) ? 'st-g-dot' : 'st-g-fill'} />
+              <rect key={`${r}${c}`} x={22 + c * 22} y={36 + r * 22} width="18" height="18" rx="3"
+                className={(r + c) % 2 === 0 ? 'st-g-fill' : 'st-g-faint'} />
             )))}
-            <path d="M8 8 L32 32 L56 8 M8 56 L32 32 L56 56 M8 32 H56" className="st-g-faint" />
-            <path d="M8 8 L32 32 L56 56" className="st-g-pulse" />
-            <text x="32" y="84" textAnchor="middle" className="st-g-txt">VLM patches</text>
+            <path d="M55 104 V118" className="st-g-line" />
+            <rect x="14" y="118" width="82" height="22" rx="4" className="st-g-fill" />
+            <text x="55" y="133" textAnchor="middle" className="st-g-dim">ViT → MLP</text>
+            <text x="55" y="156" textAnchor="middle" className="st-g-txt">LLM Attn</text>
+            <text x="55" y="169" textAnchor="middle" className="st-g-dim">Multimodal</text>
           </g>
-          <g transform="translate(232 32)">
-            <path d="M0 32 V14 H16 V32 H32 V14 H48 V32 H64 V14 H80 V32 H96" className="st-g-glow" />
-            <path d="M0 60 L12 50 H44 L56 60 L44 70 H12 Z" className="st-g-fill" />
-            <path d="M56 60 L68 50 H96" className="st-g-line" />
-            <text x="28" y="64" textAnchor="middle" className="st-g-txt">EX</text>
-            <text x="48" y="96" textAnchor="middle" className="st-g-txt">RISC-V</text>
-            <text x="48" y="110" textAnchor="middle" className="st-g-dim">SystemVerilog</text>
+
+          <g transform="translate(244 14)">
+            <rect x="0" y="0" width="110" height="178" rx="7" className="st-g-fill" />
+            <text x="55" y="20" textAnchor="middle" className="st-g-txt">RV64IMA</text>
+            <path d="M12 58 V40 H28 V58 H44 V40 H60 V58 H76 V40 H92 V58 H98" className="st-g-glow" />
+            <rect x="12" y="70" width="86" height="22" rx="4" className="st-g-fill" />
+            <text x="55" y="85" textAnchor="middle" className="st-g-txt">2-wide Core</text>
+            <rect x="12" y="100" width="86" height="20" rx="4" className="st-g-faint" />
+            <text x="55" y="114" textAnchor="middle" className="st-g-dim">Sv48 PTW</text>
+            <rect x="12" y="126" width="86" height="20" rx="4" className="st-g-faint" />
+            <text x="55" y="140" textAnchor="middle" className="st-g-dim">2-way $ · AXI4</text>
+            <text x="55" y="166" textAnchor="middle" className="st-g-dim">SystemVerilog</text>
           </g>
         </svg>
       );
   }
 }
 
-export function Stages() {
-  return (
-    <ol className="stage-list" aria-label="Career story">
-      {ERAS.map((e) => {
-        const meta = ERA_STORY[e.id] || ERA_STORY['era-5'];
-        return (
-          <li key={e.id} id={e.id} style={tone(meta.tone)} className="stage-chapter">
-            <div className="stage-row">
-              {/* Unbroken vertical glowing signal spine */}
-              <div className="stage-rail" aria-hidden="true">
-                <span className={`stage-node ${e.now ? 'stage-node-now' : ''}`} />
-                <span className="stage-idx">{meta.idx}</span>
-              </div>
 
-              {/* Flowing first-person narrative + stack-depth cue */}
-              <div className="min-w-0">
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-                  <span className="font-mono text-caption font-semibold text-accent">{enDash(e.years)}</span>
-                  <span className="text-caption text-lead">· {e.org}</span>
-                  <span className="font-mono text-caption text-lead">#{meta.hash}</span>
-                  {e.switch && <Chip variant="ink" icon="convert"><span className="sr-only">Switch: </span>{e.switch}</Chip>}
-                  {e.pivot && <Chip variant="accent" icon="book" className="bg-transparent">{e.pivot}</Chip>}
-                </div>
-
-                <div className="stage-depth mt-2">
-                  <span className="stage-pips" aria-hidden="true">
-                    {[1, 2, 3, 4, 5].map((n) => (
-                      <i key={n} className={`stage-pip ${n <= meta.depth ? 'stage-pip-on' : ''}`} />
-                    ))}
-                  </span>
-                  <span>Layer {meta.depth}/5 · {meta.layer}</span>
-                </div>
-
-                <div className="mt-2.5 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-                  <div>
-                    <h3 className="font-display text-h3 font-semibold leading-snug text-ink">{e.title}</h3>
-                    <p className="mt-0.5 text-small text-lead">{e.role}</p>
-                  </div>
-                  {e.metric && (
-                    <p className="flex items-baseline gap-2">
-                      <span className="t-stat text-accent">{e.metric.value}</span>
-                      <span className="text-caption text-lead">{e.metric.label}</span>
-                    </p>
-                  )}
-                </div>
-
-                <Collapsible label="story and skills" className="clps-contents">
-                  <p className="mt-3.5 text-body leading-relaxed text-ink">{meta.narrative}</p>
-                  <p className="mt-3.5 font-mono text-caption text-lead" aria-label={`Skills, ${e.title}`}>
-                    {e.skills.join(' · ')}
-                  </p>
-                </Collapsible>
-              </div>
-
-              {/* Borderless animated visual metaphor floating cleanly on the right */}
-              <div className="stage-art">
-                <StageArt id={e.id} />
-              </div>
-            </div>
-
-            {/* Narrative bridge anchored directly to the unbroken spine between chapters */}
-            {meta.bridge && (
-              <div className="stage-bridge">
-                <span className="stage-bridge-rail" aria-hidden="true">
-                  <span className="stage-bridge-dot" />
-                </span>
-                <p className="stage-bridge-text">
-                  <span aria-hidden="true" className="mr-2 font-mono text-accent">↳</span>
-                  {meta.bridge}
-                </p>
-              </div>
-            )}
-          </li>
-        );
-      })}
-    </ol>
-  );
-}

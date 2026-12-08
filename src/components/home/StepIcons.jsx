@@ -1,4 +1,5 @@
-import { Icon, cn } from '../ui.jsx';
+import { clsx as cn } from 'clsx';
+import { Icon } from '../ui-core.jsx';
 
 // Step markers shared by the "Right now" track and the career run.
 export const STATE_TEXT = { done: 'passed', running: 'in progress', queued: 'queued' };

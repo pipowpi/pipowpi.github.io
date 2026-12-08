@@ -60,7 +60,7 @@ const WAYPOINTS = [
   },
   {
     id: 'w2', tone: 'lime', u: 0.58, v: 0.56, side: 'right-below',
-    years: '2025 - 2026', org: 'NVIDIA', title: 'Kubernetes RTX Infrastructure for CI on Windows',
+    years: '2025 - 2026', org: 'Nvidia', title: 'Kubernetes RTX Infrastructure for CI on Windows',
     sub: 'On-demand Windows VMs with VFIO GPU passthrough, pull-based job orchestration and STRIDE security.',
     tools: [
       { name: 'RTX GPUs', icon: 'gpu' },
@@ -108,7 +108,7 @@ export function Hero() {
       />
       <svg
         data-terrain-svg
-        className="pointer-events-none absolute inset-0 hidden h-full w-full lg:block"
+        className="terrain-desktop-only pointer-events-none absolute inset-0 hidden h-full w-full"
         aria-hidden="true"
       >
         <defs>
@@ -129,7 +129,7 @@ export function Hero() {
           <text x="0" y="2" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="8" fontWeight="600" fill="var(--accent)">IN → US</text>
         </g>
         <g data-trail-pins />
-        {/* Articulated headphone climber (walks India stops, boards flight at NVIDIA, lands at Stony Brook) */}
+        {/* Articulated headphone climber (walks India stops, boards flight at Nvidia, lands at Stony Brook) */}
         <g data-trail-climber className="climber" data-walking="false" opacity="0">
           <g className="climber-body" stroke="var(--ink)" strokeWidth="1.9" fill="none" strokeLinecap="round" strokeLinejoin="round">
             <g className="climber-leg climber-leg-a"><path d="M0 -8 L-4.5 1" /></g>
@@ -143,7 +143,7 @@ export function Hero() {
             <circle cx="5.2" cy="-23" r="1.5" fill="var(--accent)" stroke="none" />
           </g>
         </g>
-        {/* Airplane for the NVIDIA (India) -> Stony Brook (US) leg */}
+        {/* Airplane for the Nvidia (India) -> Stony Brook (US) leg */}
         <g data-trail-plane className="flight-plane" opacity="0">
           <path d="M-12 0 L-5 -2 L1 -9 L4 -9 L2 -2 L9 -1.5 L13 0 L9 1.5 L2 2 L4 9 L1 9 L-5 2 Z" fill="var(--paper)" stroke="var(--accent)" strokeWidth="1.6" strokeLinejoin="round" />
           <path d="M-11 -3.5 L-8 -3.5 L-6.5 0 L-8 3.5 L-11 3.5 L-9.5 0 Z" fill="var(--accent)" />
@@ -157,17 +157,14 @@ export function Hero() {
         <div className="pointer-events-auto max-w-[440px]">
           <div className="flex flex-wrap items-center gap-3">
             <p className="text-title font-medium text-lead">{HERO.hello}</p>
-            <p className="inline-flex items-center gap-2 rounded-full border border-rule-strong bg-sheet/75 px-3 py-1 text-caption font-medium text-run backdrop-blur-md">
+            <p className="inline-flex items-center gap-2 rounded-full border border-rule-strong bg-sheet/92 px-3 py-1 text-caption font-medium text-run">
               <span className="ping relative inline-block size-2 rounded-full bg-run" aria-hidden="true" />
               {SITE.availability}
             </p>
           </div>
           <h1 className="mt-4 font-display text-h1 font-semibold leading-[1.06] tracking-tight md:text-display">
-            I’ve built software and ML systems for eight years. Now I’m <em className="font-medium text-accent not-italic md:italic">studying the models.</em>
+            {HERO.titleLead} <em className="font-medium text-accent not-italic md:italic">{HERO.titleAccent}</em>
           </h1>
-          <p className="mt-4 max-w-[40ch] text-large leading-relaxed text-lead">
-            Previously Kubernetes RTX infrastructure for CI on Windows at NVIDIA and Xpresso.ai architecture at Abzooba. Now MS CS at Stony Brook.
-          </p>
           <div className="mt-7 flex flex-wrap items-center gap-3">
             <Button primary href={href('work/')} data-track="hero-work">See my work</Button>
             {RESUME && <Button href={href(RESUME)} download data-track="hero-resume"><Icon name="download" className="size-[18px]" />Resume</Button>}
@@ -175,8 +172,8 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Mobile/tablet clean borderless list */}
-        <ol className="pointer-events-auto mt-10 grid grid-cols-1 gap-4 sm:grid-cols-3 lg:hidden" aria-label="Career terrain waypoints">
+        {/* Default visible career list: shown on mobile/tablet and as the desktop fallback until WebGL2 is ready */}
+        <ol data-terrain-list className="pointer-events-auto mt-10 grid grid-cols-1 gap-4 sm:grid-cols-3" aria-label="Career terrain waypoints">
           {WAYPOINTS.map((wp) => (
             <li key={wp.id}>
               <a
@@ -190,18 +187,13 @@ export function Hero() {
                 <span className="font-mono text-caption font-semibold text-[var(--wc)]">{wp.years} · {wp.org}</span>
                 <strong className="mt-0.5 block font-display text-body font-semibold text-ink">{wp.title}</strong>
                 <span className="mt-0.5 block text-caption text-lead">{wp.sub}</span>
-                <span className="mt-2 flex flex-wrap gap-1.5">
-                  {wp.tools.map((tool, i) => (
-                    <ToolBadge key={tool.name} name={tool.name} icon={tool.icon} idx={i} />
-                  ))}
-                </span>
               </a>
             </li>
           ))}
         </ol>
 
-        {/* Dedicated normal-flow bottom dock: displays active milestone's tool-stack icons cleanly with zero overlap */}
-        <div className="pointer-events-auto mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-rule/50 pt-3 font-mono text-caption text-lead">
+        {/* Dedicated desktop bottom dock: displays active milestone's tool-stack icons cleanly with zero overlap */}
+        <div className="pointer-events-auto mt-8 hidden flex-wrap items-center justify-between gap-4 border-t border-rule/50 pt-3 font-mono text-caption text-lead lg:flex">
           <div className="flex flex-wrap items-center gap-2.5" aria-label="Active milestone stack">
             <Icon name="terminal" className="size-3.5 shrink-0 text-accent" />
             <span data-terrain-era className="font-semibold text-accent">{WAYPOINTS[2].years} · {WAYPOINTS[2].org}</span>
@@ -222,15 +214,15 @@ export function Hero() {
           <button
             type="button"
             data-terrain-replay
-            className="hidden shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-rule-strong bg-sheet/80 px-3 py-1 font-mono text-caption text-ink transition-colors hover:border-accent hover:text-accent lg:inline-flex"
+            className="terrain-replay-btn hidden shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-rule-strong bg-sheet/80 px-3 py-1 font-mono text-caption text-ink transition-colors hover:border-accent hover:text-accent"
           >
             ▶ Replay climb
           </button>
         </div>
       </div>
 
-      {/* Desktop compact floating waypoint labels (collision-free; detailed tool badges live in the bottom dock) */}
-      <div className="pointer-events-none absolute inset-0 z-30 hidden lg:block">
+      {/* Desktop compact floating waypoint labels (revealed only when WebGL2 is ready) */}
+      <div data-terrain-pins className="terrain-desktop-only pointer-events-none absolute inset-0 z-30 hidden">
         {WAYPOINTS.map((wp) => (
           <a
             key={wp.id}
@@ -247,7 +239,7 @@ export function Hero() {
                 {wp.years} · {wp.org} <span className="hero-pin-arrow" aria-hidden="true">↗</span>
               </span>
               <strong className="mt-0.5 block font-display text-large font-semibold leading-snug text-ink">{wp.title}</strong>
-              <span className="mt-0.5 block text-caption leading-snug text-lead">{wp.sub}</span>
+              <span className="hero-pin-sub mt-0.5 block text-caption leading-snug text-lead">{wp.sub}</span>
             </span>
           </a>
         ))}

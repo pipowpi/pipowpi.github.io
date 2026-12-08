@@ -66,7 +66,7 @@ export const ERAS = [
   {
     id: 'era-4',
     years: eraYears('era-4'),
-    org: 'NVIDIA',
+    org: 'Nvidia',
     title: 'Bring RTX GPUs to CI',
     switch: 'New role and team',
     role: eraRole('era-4'),
@@ -74,7 +74,7 @@ export const ERAS = [
     work: [
       'Designed and built RTX CI: on-demand Windows VMs with passthrough RTX GPUs, running in Kubernetes on bare metal.',
       'Built a pull-based job query service as an alternative to GitHub’s Actions Runner Controller.',
-      'Set up CI on NVIDIA’s unreleased Windows on ARM platform, and led a STRIDE threat analysis.',
+      'Set up CI on Nvidia’s unreleased Windows on ARM platform, and led a STRIDE threat analysis.',
     ],
     skills: ['KubeVirt', 'VFIO', 'QEMU/KVM', 'GitHub Actions', 'Prometheus', 'STRIDE'],
   },
@@ -100,7 +100,7 @@ export const YEAR_TICKS = ['2017', '2019', '2021', '2023', '2025', '2027'];
 
 export const PYTORCH_CI = {
   id: 'pytorch-ci',
-  org: 'NVIDIA',
+  org: 'Nvidia',
   role: 'Senior System Software Engineer',
   dates: 'Jan 2025 - Jun 2026',
   title: 'RTX CI for PyTorch on Windows',
@@ -125,12 +125,17 @@ export const PYTORCH_CI = {
     ['Cluster operations', 'Added monitoring and logging, and restricted traffic with Kubernetes network policies.'],
     ['End to end', 'Connected the pieces so that a GitHub workflow starts a VM, runs the job and tests the PyTorch build.'],
     ['Out-of-tree CI', 'Redesigned the core service for PyTorch’s move to out-of-tree CI, without pipeline downtime.'],
-    ['Windows on ARM', 'Brought the same CI to NVIDIA’s unreleased Windows on ARM platform, working with PyTorch core developers on cross-compilation.'],
+    ['Windows on ARM', 'Brought the same CI to Nvidia’s unreleased Windows on ARM platform, working with PyTorch core developers on cross-compilation.'],
     ['Security review', 'Led a STRIDE threat analysis and applied its findings through network policies and a pre-execution gateway.'],
   ],
   keyPiece: {
     title: 'The job query service',
     text: 'The usual way to run self-hosted GitHub runners on Kubernetes is the Actions Runner Controller (ARC). Instead, I wrote an organization-local job query service. Runners ask it for work over outbound connections, so the RTX machines never accept inbound traffic, and a gateway checks each job before it runs.',
+    points: [
+      'Organization-local alternative to GitHub’s Actions Runner Controller (ARC).',
+      'Runners pull work over outbound-only connections so bare-metal RTX hosts accept zero inbound traffic.',
+      'A pre-execution gateway screens each job before it boots inside an isolated Windows VM.',
+    ],
   },
   also: {
     title: 'Also: dashboard load time from over 10 minutes to under a second',

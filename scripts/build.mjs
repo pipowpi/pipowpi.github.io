@@ -238,6 +238,8 @@ function page({ head, body, root, data, css, jsHref }) {
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 ${head}
 <link rel="icon" href="${root}assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="${root}assets/fonts/bitter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${root}assets/fonts/fira-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <style>${inlineCss}</style>
 <script>(function(){var d=document.documentElement,t='dark',s=null;d.classList.add('js');try{if(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches){t='light';}s=localStorage.getItem('gkk-theme');if(s==='light'||s==='dark'){t=s;}if(localStorage.getItem('gkk-motion')==='off'){d.setAttribute('data-motion','off');}}catch(e){}d.setAttribute('data-theme',t);var c=t==='dark'?'#121316':'#F4F4F2';document.querySelectorAll('meta[name=theme-color]').forEach(function(m){m.setAttribute('content',c);});})();</script>
 </head>

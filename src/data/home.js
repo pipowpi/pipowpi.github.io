@@ -5,22 +5,20 @@ import { STUDY, role, eraYears, eraRole, monthLabel } from './career.js';
 
 export const HERO = {
   hello: 'Hi, I’m Gopi.',
-  title: 'I’ve built software and ML systems for eight years. Now I’m studying the models.',
-  lede: [
-    'At Abzooba I led the architecture of an MLOps platform, and at NVIDIA I designed and built RTX CI for PyTorch on Windows. I build applications and debug them across every layer, from application code and databases to the OS and cluster.',
-  ],
+  titleLead: 'I’ve built software and ML systems for eight years. Now I’m',
+  titleAccent: 'studying the models.',
 };
 
-// Four pieces of work, two from NVIDIA and two from Abzooba, kept concise for the Home overview.
+// Four pieces of work, two from Nvidia and two from Abzooba, kept concise for the Home overview.
 // `tone` is the career era the work belongs to (the same colors as the Work page's career chart).
 export const HIGHLIGHTS = [
   {
-    where: 'NVIDIA, 2025 - 2026', tone: 'lime', href: 'work/#pytorch-ci',
+    where: 'Nvidia, 2025 - 2026', tone: 'lime', href: 'work/#pytorch-ci',
     title: 'PyTorch on Windows, tested on a real GPU',
     text: 'On-demand Windows VMs on bare-metal Kubernetes with physical RTX GPUs passed through via VFIO.',
   },
   {
-    where: 'NVIDIA, 2025 - 2026', tone: 'lime', href: 'work/#pytorch-ci',
+    where: 'Nvidia, 2025 - 2026', tone: 'lime', href: 'work/#pytorch-ci',
     title: 'Outbound-only job delivery',
     text: 'Replaced Actions Runner Controller with a pull-based job service and pre-run gateway, eliminating inbound cluster access.',
   },
@@ -59,15 +57,15 @@ export const NOW_PROJECTS = [
 export const LATEST = { label: 'Most recent work', text: 'How RTX CI runs each PyTorch test job in a fresh Windows VM with its own RTX GPU.', link: 'Read the case study', href: 'work/#pytorch-ci' };
 
 
-// Eight years as a CI run. Stages pass one by one; the switch marks the move to NVIDIA
+// Eight years as a CI run. Stages pass one by one; the switch marks the move to Nvidia
 // (new company, role and team); the pivot marks the move from industry to the MS; the MS is the
 // running stage; the full-time role is the deploy job, waiting for review.
 export const CAREER_STEPS = [
   { kind: 'stage', time: eraYears('era-1'), name: 'Learn the craft on chatbots and APIs', tone: 'pink', org: 'Abzooba', role: eraRole('era-1'), sub: 'Chatbot services in Node.js, integrated with Slack, Salesforce and Facebook' },
   { kind: 'stage', time: eraYears('era-2'), name: 'Scale the data layer', tone: 'teal', org: 'Abzooba', role: eraRole('era-2'), sub: 'A data versioning service on Pachyderm and MinIO, and production Kubernetes debugging' },
   { kind: 'stage', time: eraYears('era-3'), name: 'Own the Xpresso.ai platform', tone: 'coral', org: 'Abzooba', role: eraRole('era-3'), sub: 'Core architect and technical lead of the Xpresso.ai MLOps platform; mentored four engineers' },
-  { kind: 'switch', time: monthLabel(role('nvidia').from), name: 'Switch', tone: 'ink', org: 'New role, new team', sub: 'From leading MLOps product engineering to system software at NVIDIA, in a new role and team' },
-  { kind: 'stage', time: eraYears('era-4'), name: 'Bring RTX GPUs to CI', tone: 'lime', org: 'NVIDIA', role: eraRole('era-4'), sub: 'Designed and built RTX CI for PyTorch on Windows' },
+  { kind: 'switch', time: monthLabel(role('nvidia').from), name: 'Switch', tone: 'ink', org: 'New role, new team', sub: 'From leading MLOps product engineering to system software at Nvidia, in a new role and team' },
+  { kind: 'stage', time: eraYears('era-4'), name: 'Bring RTX GPUs to CI', tone: 'lime', org: 'Nvidia', role: eraRole('era-4'), sub: 'Designed and built RTX CI for PyTorch on Windows' },
   { kind: 'pivot', time: '2026', name: 'Pivot', tone: 'accent', org: 'Industry to an MS', sub: 'From building platforms in industry to studying the models those platforms serve' },
   { kind: 'stage', time: eraYears('era-5'), name: 'Go deeper into vision and VLMs', tone: 'accent', org: 'Stony Brook', role: STUDY.title, why: 'Why: to understand the models I build infrastructure for', sub: 'Computer vision, vision-language models and computer architecture' },
   { kind: 'deploy', time: 'June 2027', name: 'Deploy: full-time role', tone: 'accent', org: 'Waiting for review', sub: 'A role in systems, infrastructure or applied AI' },

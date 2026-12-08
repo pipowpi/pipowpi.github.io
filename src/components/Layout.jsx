@@ -17,7 +17,7 @@ function Backdrop({ page }) {
 function Header({ active }) {
   const href = useHref();
   return (
-    <header className="sticky top-0 z-30 border-b pt-[env(safe-area-inset-top)] border-rule bg-[var(--header)] backdrop-blur-md">
+    <header className="sticky top-0 z-30 border-b pt-[env(safe-area-inset-top)] border-rule bg-[var(--header)] backdrop-blur-sm">
       <Wrap className="flex items-center justify-between gap-3 py-3">
         <a className="flex items-center gap-3 text-ink" href={href('')} aria-label={`${SITE.name}, home`}>
           <span className="inline-flex size-9 items-center justify-center rounded-md bg-accent text-on-accent"><PiMark className="size-6" /></span>
@@ -73,7 +73,38 @@ function FooterResume() {
   return <a className="inline-flex min-h-11 items-center gap-1.5 font-medium text-ink hover:text-accent" href={href(RESUME)} download data-track="footer-resume">Resume<Icon name="download" className="size-4" /></a>;
 }
 
-function Footer() {
+function Footer({ full = false }) {
+  if (!full) {
+    return (
+      <footer className="mt-6 border-t border-rule">
+        <Wrap className="flex flex-col gap-5 py-8">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-small">
+              <a className="inline-flex min-h-10 items-center gap-1.5 font-medium text-accent hover:underline" href={`mailto:${SITE.email}`} data-track="footer-email">
+                <Icon name="mail" className="size-4" />{SITE.email}
+              </a>
+              <a className="inline-flex min-h-10 items-center gap-1.5 font-medium text-ink hover:text-accent" href={SITE.linkedin} target="_blank" rel="noopener noreferrer">
+                LinkedIn<Icon name="external" className="size-3.5" /><span className="sr-only"> (opens in a new tab)</span>
+              </a>
+              <a className="inline-flex min-h-10 items-center gap-1.5 font-medium text-ink hover:text-accent" href={SITE.github} target="_blank" rel="noopener noreferrer">
+                GitHub<Icon name="external" className="size-3.5" /><span className="sr-only"> (opens in a new tab)</span>
+              </a>
+              {RESUME && <FooterResume />}
+            </div>
+            <div className="flex items-center gap-3">
+              <a href="#main" className="t-label inline-flex min-h-10 items-center text-lead hover:text-accent">Back to top</a>
+              <MotionToggle />
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-rule/60 pt-4">
+            <p className="text-caption text-lead">{SITE.name}, {SITE.location}</p>
+            <BuildStamp />
+          </div>
+        </Wrap>
+      </footer>
+    );
+  }
+
   return (
     <footer className="mt-6 border-t border-rule">
       <Wrap className="grid grid-cols-1 gap-x-10 gap-y-6 py-12 lg:grid-cols-[180px_minmax(0,1fr)]">
@@ -112,7 +143,7 @@ export function Layout({ active, children }) {
       <Header active={active} />
       {/* On a section's own page, links and cards take that section's color. */}
       <main id="main" style={SECTION_TONE[active] ? tone(SECTION_TONE[active]) : undefined}>{children}</main>
-      <Footer />
+      <Footer full={active === 'home' || active === 'about'} />
     </>
   );
 }

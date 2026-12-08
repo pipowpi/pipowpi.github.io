@@ -58,8 +58,9 @@ function close() { if (dialog?.open) dialog.close(); }
 
 function build() {
   const input = el('input', {
-    type: 'text', role: 'combobox', 'aria-expanded': 'true', 'aria-controls': 'palette-list', 'aria-autocomplete': 'list',
-    'aria-label': 'Jump to a page, project or post', placeholder: 'Jump to a page, project or post', autocomplete: 'off', spellcheck: 'false',
+    type: 'search', name: 'q', role: 'combobox', 'aria-expanded': 'true', 'aria-controls': 'palette-list', 'aria-autocomplete': 'list',
+    'aria-label': 'Jump to a page, project or post', placeholder: 'Jump to a page, project or post',
+    autocomplete: 'off', spellcheck: 'false', 'data-bwignore': 'true', 'data-1p-ignore': 'true', 'data-lpignore': 'true', 'data-form-type': 'other',
   });
   const list = el('ul', { id: 'palette-list', role: 'listbox', class: 'palette-list', 'aria-label': 'Results' });
   const hint = el('p', { class: 'palette-hint' }, 'Arrow keys to move, Enter to open, Esc to close');

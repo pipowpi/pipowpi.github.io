@@ -139,8 +139,27 @@ function Mlops({ s }) {
   );
 }
 
+// Compact technical glyphs (12x12 local coords) used inside architecture diagrams.
+const Glyph = ({ kind, x, y, hi }) => {
+  const cls = hi ? 'mt-line-hi' : 'mt-faint';
+  const paths = {
+    git: <><circle cx="3" cy="2.5" r="1.4" /><circle cx="3" cy="9.5" r="1.4" /><circle cx="9" cy="4" r="1.4" /><path d="M3 3.9V8.1M9 5.4C9 7.8 5.2 7.5 3 8.1" /></>,
+    shield: <><path d="M6 1L10.5 2.8V6C10.5 8.5 8.5 10.3 6 11C3.5 10.3 1.5 8.5 1.5 6V2.8Z" /><path d="M4.2 6L5.5 7.3L8 4.6" /></>,
+    k8s: <><polygon points="6,1 10.5,3.5 10.5,8.5 6,11 1.5,8.5 1.5,3.5" /><circle cx="6" cy="6" r="1.5" /></>,
+    win: <><rect x="1.5" y="1.5" width="3.8" height="3.8" rx="0.6" /><rect x="6.7" y="1.5" width="3.8" height="3.8" rx="0.6" /><rect x="1.5" y="6.7" width="3.8" height="3.8" rx="0.6" /><rect x="6.7" y="6.7" width="3.8" height="3.8" rx="0.6" /></>,
+    db: <><ellipse cx="6" cy="2.8" rx="4.5" ry="1.6" /><path d="M1.5 2.8V9.2C1.5 10.1 3.5 10.8 6 10.8S10.5 10.1 10.5 9.2V2.8M1.5 6C1.5 6.9 3.5 7.6 6 7.6S10.5 6.9 10.5 6" /></>,
+    doc: <><path d="M3 1.5H7.5L10 4V10.5H3Z" /><path d="M4.8 6H8.2M4.8 8H7.2" /></>,
+    cloud: <path d="M3.5 9.5H9A2.2 2.2 0 0 0 9.3 5.1A3 3 0 0 0 3.5 4.6A2.3 2.3 0 0 0 3.5 9.5Z" />,
+    cpu: <><rect x="3" y="3" width="6" height="6" rx="1" /><path d="M4.5 1V3M7.5 1V3M4.5 9V11M7.5 9V11M1 4.5H3M1 7.5H3M9 4.5H11M9 7.5H11" /></>,
+    eye: <><path d="M1 6S3 2.8 6 2.8S11 6 11 6S9 9.2 6 9.2S1 6 1 6Z" /><circle cx="6" cy="6" r="1.5" /></>,
+    layers: <><path d="M6 1.5L10.8 4L6 6.5L1.2 4Z" /><path d="M1.2 6.5L6 9L10.8 6.5M1.2 8.8L6 11.2L10.8 8.8" /></>,
+    bolt: <path d="M6.8 1L2.2 6.5H5.8L5.2 11L9.8 5.5H6.2Z" />,
+  };
+  return <g transform={`translate(${x} ${y})`} className={cls} strokeWidth="1.2">{paths[kind]}</g>;
+};
+
 // The DataOps layer: connectors pull from SQL, NoSQL and cloud storage into a Git-style versioned
-// dataset DAG on Pachyderm and MinIO, feeding downstream Airflow pipelines.
+// dataset DAG on Pachyderm and MinIO, feeding Airflow training & ONNX/FastAPI serving.
 const COMMITS = [
   ['v1', '7a2f'],
   ['v2', 'c91e'],
@@ -148,33 +167,30 @@ const COMMITS = [
   ['v4', 'f83d'],
 ];
 function DataOps({ s }) {
-  const SRC = ['SQL', 'NoSQL', 'Cloud'];
+  const SRC = [['SQL', 'db'], ['NoSQL', 'doc'], ['Cloud', 'cloud']];
   return (
     <svg viewBox="0 0 440 200">
-      {SRC.map((t, i) => {
+      {SRC.map(([t, glyph], i) => {
         const hi = i === s % 3;
         return (
           <g key={t}>
-            <rect x="2" y={12 + i * 44} width="94" height="32" rx="6" className={hi ? 'mt-card-hi' : 'mt-card'} />
-            <circle cx="15" cy={28 + i * 44} r="3" className={hi ? 'mt-dot' : 'mt-faint'} />
-            <T x="26" y={32 + i * 44} sm hi={hi}>{t}</T>
-            <path d={`M96 ${28 + i * 44} C116 ${28 + i * 44} 112 74 128 74`} className={hi ? 'mt-line-hi' : 'mt-faint'} />
+            <rect x="2" y={10 + i * 44} width="94" height="32" rx="6" className={hi ? 'mt-card-hi' : 'mt-card'} />
+            <Glyph kind={glyph} x={10} y={20 + i * 44} hi={hi} />
+            <T x="28" y={30 + i * 44} sm hi={hi}>{t}</T>
+            <path d={`M96 ${26 + i * 44} C116 ${26 + i * 44} 112 72 128 72`} className={hi ? 'mt-line-hi' : 'mt-faint'} />
           </g>
         );
       })}
-      <rect x="128" y="48" width="84" height="52" rx="7" className="mt-card" />
-      <rect x="129" y="49" width="82" height="16" rx="5" className="mt-head" />
-      <T x="170" y="61" anchor="middle" sm dim>ingest</T>
-      <T x="170" y="86" anchor="middle" sm>connectors</T>
-      <path d="M212 74 H238" className="mt-line-hi" /><Head x={238} y={74} hi />
-      <rect x="238" y="6" width="200" height="138" rx="8" className="mt-card" />
+      <rect x="128" y="42" width="84" height="60" rx="7" className="mt-card" />
+      <rect x="129" y="43" width="82" height="17" rx="5" className="mt-head" />
+      <T x="170" y="55" anchor="middle" sm dim>3× ingest</T>
+      <T x="170" y="77" anchor="middle" sm>connectors</T>
+      <T x="170" y="93" anchor="middle" sm dim>async WS</T>
+      <path d="M212 72 H238" className="mt-line-hi" /><Head x={238} y={72} hi />
+      <rect x="238" y="6" width="200" height="136" rx="8" className="mt-card" />
       <rect x="239" y="7" width="198" height="24" rx="7" className="mt-head-hi" />
-      <T x="250" y="23" sm hi>Pachyderm · MinIO</T>
-      <g transform="translate(406 11)">
-        <ellipse cx="10" cy="4" rx="9" ry="3" className="mt-chip" />
-        <path d="M1 4 v10 a9 3 0 0 0 18 0 v-10" className="mt-faint" />
-        <path d="M1 9 a9 3 0 0 0 18 0" className="mt-faint" />
-      </g>
+      <Glyph kind="db" x={246} y={13} hi />
+      <T x="263" y="23" sm hi>Pachyderm · MinIO</T>
       <path d="M262 66 H414" className="mt-faint" />
       <path d="M308 66 C322 66 322 106 338 106 H396" className={s >= 2 ? 'mt-line-hi' : 'mt-faint mt-dash'} />
       <T x="250" y="50" sm dim>main</T>
@@ -191,77 +207,83 @@ function DataOps({ s }) {
         );
       })}
       <circle cx="388" cy="106" r="5" className={s >= 2 ? 'mt-card-hi' : 'mt-gone'} />
-      <path d="M338 144 V160" /><Head x={338} y={160} dir="d" />
-      <rect x="238" y="160" width="200" height="34" rx="7" className={s === 3 ? 'mt-card-hi' : 'mt-card'} />
-      <T x="338" y="181" anchor="middle" sm hi={s === 3}>Airflow training pipelines</T>
-      <T x="2" y="166" sm dim>immutable dataset</T><T x="2" y="182" sm dim>hashes per run</T>
+      <path d="M292 142 V158 M384 142 V158" className={s === 3 ? 'mt-line-hi' : undefined} />
+      <Head x={292} y={158} dir="d" hi={s === 3} /><Head x={384} y={158} dir="d" hi={s === 3} />
+      <rect x="238" y="158" width="98" height="36" rx="7" className={s === 3 ? 'mt-card-hi' : 'mt-card'} />
+      <T x="287" y="175" anchor="middle" sm hi={s === 3}>Airflow</T>
+      <T x="287" y="188" anchor="middle" sm dim>MLflow · DVC</T>
+      <rect x="342" y="158" width="96" height="36" rx="7" className={s === 3 ? 'mt-card-hi' : 'mt-card'} />
+      <T x="390" y="175" anchor="middle" sm hi={s === 3}>ONNX</T>
+      <T x="390" y="188" anchor="middle" sm dim>FastAPI · 2×</T>
+      <T x="2" y="166" sm dim>SHA-hashed data</T><T x="2" y="182" sm dim>&amp; model lineage</T>
     </svg>
   );
 }
 
-// RISC-V: GTKWave-style digital timing waveform showing CLK, PC, INST and the five pipeline stages.
+// RISC-V: RV64IMA 2-wide superscalar timing waveform with Sv48 PTW, 2-way caches, and AXI4 bridge.
 const RV = [
-  ['IF', 'fetch instruction at 0x0040'],
-  ['ID', 'decode lw; read x2, imm = 8'],
-  ['EX', 'ALU computes address x2 + 8'],
-  ['MEM', 'load word from data memory'],
-  ['WB', 'write loaded word into x5'],
+  ['IF', '2-wide fetch @ 0x0040 via 2-way I$'],
+  ['ID', 'decode ld x5,8(x2) + add x6,x5,x1'],
+  ['EX', 'dual ALU: addr x2+8 & bypass forward'],
+  ['MEM', 'Sv48 PTW → 2-way D$ → AXI4 burst'],
+  ['WB', 'retire 2 insts; write 0x7F10 → x5'],
 ];
 function Riscv({ s }) {
-  const x0 = 66;
+  const x0 = 64;
   const cw = 72;
   const curX = x0 + s * cw + cw / 2;
   const clk = Array.from({ length: 5 }, (_, i) => {
     const x = x0 + i * cw;
-    return `M${x} 46 V30 H${x + cw / 2} V46 H${x + cw}`;
+    return `M${x} 44 V30 H${x + cw / 2} V44 H${x + cw}`;
   }).join(' ');
   return (
     <svg viewBox="0 0 440 200">
-      <rect x="2" y="2" width="436" height="172" rx="8" className="mt-card" />
+      <rect x="2" y="2" width="436" height="148" rx="8" className="mt-card" />
       <rect x="3" y="3" width="434" height="20" rx="7" className="mt-head" />
-      <T x="12" y="16" sm dim>SIGNAL</T>
+      <Glyph kind="cpu" x={8} y={7} hi />
+      <T x="24" y="16" sm hi>RV64IMA</T>
       {[0, 1, 2, 3, 4].map((i) => (
         <g key={i}>
-          <path d={`M${x0 + i * cw} 23 V174`} className="mt-faint" strokeDasharray="2 3" />
+          <path d={`M${x0 + i * cw} 23 V150`} className="mt-faint" strokeDasharray="2 3" />
           <T x={x0 + i * cw + cw / 2} y="16" anchor="middle" sm hi={i === s} dim={i !== s}>{`C${i + 1}`}</T>
         </g>
       ))}
-      <path d="M2 54 H438 M2 86 H438 M2 118 H438 M2 150 H438" className="mt-faint" />
-      <path d="M62 23 V174" className="mt-faint" />
-      <T x="12" y="42" sm dim>CLK</T>
-      <T x="12" y="74" sm dim>PC</T>
-      <T x="12" y="106" sm dim>INST</T>
-      <T x="12" y="138" sm dim>PIPE</T>
-      <T x="12" y="166" sm dim>x5</T>
+      <path d="M2 52 H438 M2 82 H438 M2 114 H438" className="mt-faint" />
+      <path d="M60 23 V150" className="mt-faint" />
+      <T x="10" y="41" sm dim>CLK</T>
+      <T x="10" y="71" sm dim>SLOT0</T>
+      <T x="10" y="102" sm dim>SLOT1</T>
+      <T x="10" y="136" sm dim>PIPE</T>
       <path d={clk} className="mt-wave" />
-      <path d={`M${x0} 70 L${x0 + 6} 61 H${x0 + cw - 6} L${x0 + cw} 70 L${x0 + cw - 6} 79 H${x0 + 6} Z`} className={s === 0 ? 'mt-bus-hi' : 'mt-bus'} />
-      <T x={x0 + cw / 2} y="74" anchor="middle" sm hi={s === 0}>0x0040</T>
-      <path d={`M${x0 + cw} 70 L${x0 + cw + 6} 61 H428 L434 70 L428 79 H${x0 + cw + 6} Z`} className="mt-bus" />
-      <T x={x0 + cw + 146} y="74" anchor="middle" sm dim>0x0044 · next</T>
-      <path d={`M${x0} 102 L${x0 + 6} 93 H428 L434 102 L428 111 H${x0 + 6} Z`} className={s === 1 ? 'mt-bus-hi' : 'mt-bus'} />
-      <T x={x0 + 180} y="106" anchor="middle" sm hi={s === 1}>lw x5, 8(x2)</T>
+      <path d={`M${x0} 67 L${x0 + 6} 58 H428 L434 67 L428 76 H${x0 + 6} Z`} className={s === 0 || s === 1 ? 'mt-bus-hi' : 'mt-bus'} />
+      <T x={x0 + 180} y="71" anchor="middle" sm hi={s === 0 || s === 1}>ld x5, 8(x2)  @ 0x0040</T>
+      <path d={`M${x0} 98 L${x0 + 6} 89 H428 L434 98 L428 107 H${x0 + 6} Z`} className={s === 1 || s === 2 ? 'mt-bus-hi' : 'mt-bus'} />
+      <T x={x0 + 180} y="102" anchor="middle" sm hi={s === 1 || s === 2}>add x6, x5, x1  @ 0x0044 (2-wide)</T>
       {RV.map(([stage], i) => {
         const bx = x0 + i * cw + 4;
         const active = i === s;
         return (
           <g key={stage}>
-            <rect x={bx} y="124" width={cw - 8} height="20" rx="4" className={active ? 'mt-bus-hi' : i < s ? 'mt-box' : 'mt-bus'} />
-            <T x={bx + (cw - 8) / 2} y="138" anchor="middle" sm hi={active} dim={!active}>{stage}</T>
+            <rect x={bx} y="122" width={cw - 8} height="20" rx="4" className={active ? 'mt-bus-hi' : i < s ? 'mt-box' : 'mt-bus'} />
+            <T x={bx + (cw - 8) / 2} y="136" anchor="middle" sm hi={active} dim={!active}>{stage}</T>
           </g>
         );
       })}
-      <path d={`M${x0} 162 H${x0 + 4 * cw}`} className="mt-wave" />
-      <path d={`M${x0 + 4 * cw} 162 L${x0 + 4 * cw + 6} 154 H432 V170 H${x0 + 4 * cw + 6} Z`} className={s === 4 ? 'mt-bus-hi' : 'mt-bus'} />
-      <T x={x0 + 4 * cw + 38} y="166" anchor="middle" sm hi={s === 4} dim={s !== 4}>0x7F10</T>
-      <path d={`M${curX} 23 V174`} className="mt-cursor" />
+      <path d={`M${curX} 23 V150`} className="mt-cursor" />
       <circle cx={curX} cy="23" r="3" className="mt-dot" />
-      <T x="6" y="194" sm hi>{`${s + 1}. ${RV[s][0]}:`}</T>
-      <T x="64" y="194" sm dim>{RV[s][1]}</T>
+      <rect x="2" y="156" width="138" height="22" rx="5" className={s === 3 ? 'mt-card-hi' : 'mt-card'} />
+      <T x="71" y="171" anchor="middle" sm hi={s === 3} dim={s !== 3}>Sv48 PTW</T>
+      <rect x="150" y="156" width="140" height="22" rx="5" className={s === 0 || s === 3 ? 'mt-card-hi' : 'mt-card'} />
+      <T x="220" y="171" anchor="middle" sm hi={s === 0 || s === 3} dim={s !== 0 && s !== 3}>2-way I$ / D$</T>
+      <rect x="300" y="156" width="138" height="22" rx="5" className={s === 3 ? 'mt-card-hi' : 'mt-card'} />
+      <T x="369" y="171" anchor="middle" sm hi={s === 3} dim={s !== 3}>AXI4 Bridge</T>
+      <T x="4" y="195" sm hi>{`${s + 1}. ${RV[s][0]}:`}</T>
+      <T x="62" y="195" sm dim>{RV[s][1]}</T>
     </svg>
   );
 }
 
-// A vision-language model: shaded sample scene cut into a 4x4 patch grid, encoded into colored tokens.
+// A vision-language model: sample scene cut into 4x4 patches, encoded by ViT, projected by MLP adapter into LLM tokens.
 function Vlm({ s }) {
   const grid = 'M30 14 V126 M58 14 V126 M86 14 V126 M2 42 H114 M2 70 H114 M2 98 H114';
   return (
@@ -272,34 +294,40 @@ function Vlm({ s }) {
       <path d="M2 126 L28 96 L58 118 L86 92 L114 126 Z" className="mt-scene-mtn2" />
       <rect x="2" y="14" width="112" height="112" rx="6" className={s === 0 ? 'mt-line-hi' : undefined} />
       <path d={grid} className={s === 0 ? 'mt-line-hi' : 'mt-faint'} />
-      <T x="2" y="144" sm hi={s === 0} dim={s !== 0}>4×4 image patches</T>
+      <T x="2" y="144" sm hi={s === 0} dim={s !== 0}>16 image patches</T>
       <path d="M114 70 H136" className={s === 1 ? 'mt-line-hi' : undefined} /><Head x={136} y={70} hi={s === 1} />
       <rect x="136" y="34" width="90" height="72" rx="7" className={s === 1 ? 'mt-card-hi' : 'mt-card'} />
-      <rect x="137" y="35" width="88" height="18" rx="6" className={s === 1 ? 'mt-head-hi' : 'mt-head'} />
-      <T x="181" y="47" anchor="middle" sm hi={s === 1} dim={s !== 1}>ViT</T>
-      <T x="181" y="72" anchor="middle" sm hi={s === 1}>vision</T>
-      <T x="181" y="88" anchor="middle" sm dim>encoder</T>
+      <rect x="137" y="35" width="88" height="20" rx="6" className={s === 1 ? 'mt-head-hi' : 'mt-head'} />
+      <Glyph kind="eye" x={144} y={39} hi={s === 1} />
+      <T x="188" y="49" anchor="middle" sm hi={s === 1} dim={s !== 1}>ViT</T>
+      <T x="181" y="74" anchor="middle" sm hi={s === 1}>vision</T>
+      <T x="181" y="90" anchor="middle" sm dim>patch embed</T>
       <path d="M226 70 H248" className={s === 2 ? 'mt-line-hi' : undefined} /><Head x={248} y={70} hi={s === 2} />
-      <rect x="248" y="46" width="72" height="48" rx="7" className={s === 2 ? 'mt-card-hi' : 'mt-card'} />
-      <T x="284" y="68" anchor="middle" sm hi={s === 2}>adapter</T>
-      <T x="284" y="84" anchor="middle" sm dim>MLP</T>
+      <rect x="248" y="44" width="72" height="52" rx="7" className={s === 2 ? 'mt-card-hi' : 'mt-card'} />
+      <Glyph kind="bolt" x={278} y={50} hi={s === 2} />
+      <T x="284" y="74" anchor="middle" sm hi={s === 2}>adapter</T>
+      <T x="284" y="88" anchor="middle" sm dim>MLP proj</T>
       <path d="M320 70 H342" className={s === 3 ? 'mt-line-hi' : undefined} /><Head x={342} y={70} hi={s === 3} />
       <rect x="342" y="22" width="96" height="96" rx="8" className={s === 3 ? 'mt-card-hi' : 'mt-card'} />
       <rect x="343" y="23" width="94" height="20" rx="7" className={s === 3 ? 'mt-head-hi' : 'mt-head'} />
-      <T x="390" y="37" anchor="middle" sm hi={s === 3} dim={s !== 3}>LLM</T>
-      <T x="390" y="66" anchor="middle" sm hi={s === 3}>language</T>
-      <T x="390" y="82" anchor="middle" sm dim>model</T>
+      <Glyph kind="layers" x={350} y={27} hi={s === 3} />
+      <T x="396" y="37" anchor="middle" sm hi={s === 3} dim={s !== 3}>LLM</T>
+      <T x="390" y="66" anchor="middle" sm hi={s === 3}>decoder</T>
+      <T x="390" y="82" anchor="middle" sm dim>self-attn</T>
       {[0, 1, 2].map((r) => (
         <rect key={r} x="358" y={92 + r * 7} width={64 - r * 10} height="4" rx="2" className={s === 3 ? 'mt-chip' : 'mt-faint'} />
       ))}
-      <T x="136" y="144" sm dim>unified token sequence</T>
+      <T x="136" y="144" sm dim>unified multimodal token stream</T>
       {[0, 1, 2, 3].map((k) => (
-        <rect key={k} x={136 + k * 26} y="154" width="22" height="24" rx="4" className={s >= 2 ? `mt-tok-${k}` : 'mt-faint mt-dash'} />
+        <g key={k}>
+          <rect x={136 + k * 26} y="154" width="22" height="24" rx="4" className={s >= 2 ? `mt-tok-${k}` : 'mt-faint mt-dash'} />
+          <T x={147 + k * 26} y="170" anchor="middle" sm dim>{`v${k + 1}`}</T>
+        </g>
       ))}
       {[['what', 244, 46], ['is', 294, 28], ['this?', 326, 52]].map(([t, x, w]) => (
         <g key={t}><rect x={x} y="154" width={w} height="24" rx="4" className={s === 3 ? 'mt-card-hi' : 'mt-card'} /><T x={x + w / 2} y="170" anchor="middle" sm hi={s === 3}>{t}</T></g>
       ))}
-      <T x="136" y="194" sm dim>colored image patch tokens + text prompt</T>
+      <T x="136" y="194" sm dim>projected visual embeddings + text prompt</T>
     </svg>
   );
 }
@@ -424,9 +452,11 @@ function Mesh() {
         </g>
         <path d={head} className="mt-faint" />
       </g>
-      <path d="M150 98 H214" className="mt-line-hi" /><Head x={214} y={98} hi />
-      <rect x="150" y="72" width="60" height="20" rx="10" className="mt-chip" />
-      <T x="180" y="86" anchor="middle" sm hi>3.5× denser</T>
+      <path d="M144 96 H218" className="mt-line-hi" /><Head x={218} y={96} hi />
+      <rect x="142" y="64" width="76" height="22" rx="11" className="mt-chip" />
+      <T x="180" y="79" anchor="middle" sm hi>3.5× denser</T>
+      <T x="180" y="114" anchor="middle" sm dim>253 id · 383 expr</T>
+      <T x="180" y="128" anchor="middle" sm dim>FEED · photo loss</T>
       <g transform="translate(186 0)">
         <T x="110" y="13" anchor="middle" sm hi>GNM · 17,821 verts</T>
         <path d="M96 168 V192 M124 168 V192" className="mt-outline" />
@@ -443,57 +473,75 @@ function Mesh() {
   );
 }
 
-// RTX CI at NVIDIA: layered architecture with firewall barrier and dual-fan RTX GPU card.
+// RTX CI at NVIDIA: GitHub Actions -> Pre-run STRIDE Gateway -> Job Query Service <- outbound pull
+// across K8s NetworkPolicy firewall from bare-metal KubeVirt Windows VM + VFIO physical RTX GPU.
 function JobQuery({ s }) {
   return (
     <svg viewBox="0 0 470 240">
-      <rect x="2" y="24" width="108" height="68" rx="8" className={s === 0 || s === 4 ? 'mt-card-hi' : 'mt-card'} />
-      <rect x="3" y="25" width="106" height="20" rx="7" className={s === 0 || s === 4 ? 'mt-head-hi' : 'mt-head'} />
-      <T x="14" y="39" sm hi={s === 0 || s === 4} dim={s !== 0 && s !== 4}>GitHub</T>
-      <T x="14" y="64" sm>PyTorch CI</T>
-      <T x="14" y="80" sm dim>win-rtx job</T>
+      <rect x="2" y="20" width="108" height="72" rx="8" className={s === 0 || s === 4 ? 'mt-card-hi' : 'mt-card'} />
+      <rect x="3" y="21" width="106" height="22" rx="7" className={s === 0 || s === 4 ? 'mt-head-hi' : 'mt-head'} />
+      <Glyph kind="git" x={10} y={26} hi={s === 0 || s === 4} />
+      <T x="26" y="36" sm hi={s === 0 || s === 4} dim={s !== 0 && s !== 4}>GitHub</T>
+      <T x="12" y="61" sm>PyTorch CI</T>
+      <T x="12" y="78" sm dim>win-rtx · WoA</T>
       <g className={s === 4 ? '' : 'mt-gone'}>
-        <rect x="12" y="102" width="88" height="24" rx="12" className="mt-chip" />
-        <Check x={26} y={114} />
-        <T x="62" y="118" anchor="middle" sm hi>passed</T>
+        <rect x="10" y="104" width="92" height="24" rx="12" className="mt-chip" />
+        <Check x={24} y={116} />
+        <T x="62" y="120" anchor="middle" sm hi>passed</T>
       </g>
-      <path d="M110 58 H138" className={s === 0 ? 'mt-line-hi' : undefined} /><Head x={138} y={58} hi={s === 0} />
-      <rect x="138" y="14" width="132" height="136" rx="8" className={s <= 1 ? 'mt-card-hi' : 'mt-card'} />
-      <rect x="139" y="15" width="130" height="22" rx="7" className={s <= 1 ? 'mt-head-hi' : 'mt-head'} />
-      <T x="150" y="30" sm hi={s <= 1}>job query service</T>
+      <path d="M110 56 H138" className={s === 0 ? 'mt-line-hi' : undefined} /><Head x={138} y={56} hi={s === 0} />
+
+      {/* Pre-run security gateway screens jobs before queuing */}
+      <rect x="138" y="18" width="132" height="44" rx="7" className={s === 0 ? 'mt-card-hi' : 'mt-card'} />
+      <Glyph kind="shield" x={146} y={28} hi={s === 0} />
+      <T x="163" y="37" sm hi={s === 0}>pre-run gateway</T>
+      <T x="163" y="52" sm dim>STRIDE screen</T>
+      <path d="M204 62 V80" className={s <= 1 ? 'mt-line-hi' : undefined} /><Head x={204} y={80} dir="d" hi={s <= 1} />
+
+      {/* Organization-local job query service (ARC alternative) */}
+      <rect x="138" y="80" width="132" height="122" rx="8" className={s <= 1 ? 'mt-card-hi' : 'mt-card'} />
+      <rect x="139" y="81" width="130" height="22" rx="7" className={s <= 1 ? 'mt-head-hi' : 'mt-head'} />
+      <T x="148" y="96" sm hi={s <= 1}>job query service</T>
       {[0, 1, 2].map((k) => (
-        <rect key={k} x="150" y={48 + k * 28} width="108" height="20" rx="5"
+        <rect key={k} x="148" y={112 + k * 27} width="112" height="20" rx="5"
           className={k === 0 && s <= 1 ? 'mt-box-hi' : k === 0 ? 'mt-faint mt-dash' : 'mt-box'} />
       ))}
-      <T x="158" y="62" sm hi={s <= 1}>{s <= 1 ? 'job: win-rtx' : 'dispatched'}</T>
-      <T x="158" y="90" sm dim>job: queued</T>
-      <T x="158" y="118" sm dim>job: queued</T>
-      <rect x="138" y="162" width="132" height="36" rx="7" className="mt-card" />
-      <T x="204" y="184" anchor="middle" sm>pre-run gateway</T>
+      <T x="156" y="126" sm hi={s <= 1}>{s <= 1 ? 'job: win-rtx' : 'dispatched'}</T>
+      <T x="156" y="153" sm dim>job: queued</T>
+      <T x="156" y="180" sm dim>job: queued</T>
+      <T x="204" y="220" anchor="middle" sm dim>local ARC alternative</T>
+
+      {/* Firewall / K8s NetworkPolicy barrier */}
       <path d="M292 10 V230" className="mt-wall" strokeDasharray="6 4" />
-      <rect x="275" y="112" width="34" height="20" rx="4" className="mt-chipsolid" />
-      <T x="292" y="126" anchor="middle" sm dim>FW</T>
+      <rect x="272" y="150" width="40" height="20" rx="4" className="mt-chipsolid" />
+      <T x="292" y="164" anchor="middle" sm dim>NetPol</T>
+
+      {/* Bare-metal RTX Kubernetes cluster (zero inbound) */}
       <rect x="312" y="6" width="156" height="228" rx="10" className="mt-card" />
       <rect x="313" y="7" width="154" height="24" rx="9" className="mt-head" />
-      <T x="324" y="23" sm dim>RTX K8s · no inbound</T>
+      <Glyph kind="k8s" x={319} y={13} hi={s >= 1} />
+      <T x="335" y="23" sm dim>K8s · no inbound</T>
+
       <rect x="324" y="42" width="132" height="44" rx="7" className={s === 1 || s === 2 ? 'mt-card-hi' : 'mt-box'} />
-      <T x="336" y="61" sm hi={s === 1 || s === 2}>runner pod</T>
-      <T x="336" y="77" sm dim>outbound pull</T>
-      <path d="M324 64 H270" className="mt-line-hi" /><Head x={270} y={64} dir="l" hi />
-      <circle cx={s === 1 ? 286 : 306} cy="64" r="4.5" className={`mt-dot ${s === 1 || s === 2 ? '' : 'mt-gone'}`} />
+      <T x="334" y="60" sm hi={s === 1 || s === 2}>runner pod</T>
+      <T x="334" y="76" sm dim>outbound pull</T>
+      <path d="M324 64 H298 V122 H270" className="mt-line-hi" /><Head x={270} y={122} dir="l" hi />
+      <circle cx={s === 1 ? 284 : 308} cy={s === 1 ? 122 : 64} r="4.5" className={`mt-dot ${s === 1 || s === 2 ? '' : 'mt-gone'}`} />
+
       <path d="M390 86 V108" className={s >= 2 ? 'mt-line-hi' : undefined} /><Head x={390} y={108} dir="d" hi={s >= 2} />
       <rect x="324" y="108" width="132" height="114" rx="7" className={s === 3 ? 'mt-card-hi' : 'mt-box'} />
-      <T x="336" y="127" sm hi={s === 3}>Windows VM</T>
-      <T x="336" y="142" sm dim>fresh per job</T>
-      {s === 3 ? <Spin x={436} y={128} /> : s === 4 ? <Check x={436} y={128} /> : <Wait x={436} y={128} />}
-      <g transform="translate(336 154)">
-        <rect x="0" y="0" width="108" height="44" rx="5" className={s === 3 ? 'mt-gpu-hi' : 'mt-gpu'} />
+      <Glyph kind="win" x={332} y={117} hi={s === 3} />
+      <T x="348" y="127" sm hi={s === 3}>Windows VM</T>
+      <T x="334" y="142" sm dim>KubeVirt · 1/job</T>
+      {s === 3 ? <Spin x={442} y={126} /> : s === 4 ? <Check x={442} y={126} /> : <Wait x={442} y={126} />}
+      <g transform="translate(334 154)">
+        <rect x="0" y="0" width="112" height="44" rx="5" className={s === 3 ? 'mt-gpu-hi' : 'mt-gpu'} />
         <circle cx="24" cy="22" r="13" className={s === 3 ? 'mt-line-hi' : 'mt-faint'} />
         <circle cx="24" cy="22" r="4" className={s === 3 ? 'mt-dot' : 'mt-faint'} />
         <circle cx="62" cy="22" r="13" className={s === 3 ? 'mt-line-hi' : 'mt-faint'} />
         <circle cx="62" cy="22" r="4" className={s === 3 ? 'mt-dot' : 'mt-faint'} />
-        <T x="93" y="19" anchor="middle" sm hi={s === 3}>RTX</T>
-        <T x="93" y="33" anchor="middle" sm dim>VFIO</T>
+        <T x="95" y="19" anchor="middle" sm hi={s === 3}>RTX</T>
+        <T x="95" y="33" anchor="middle" sm dim>VFIO</T>
         <path d="M12 44 v5 M18 44 v5 M24 44 v5 M30 44 v5 M42 44 v5 M48 44 v5 M54 44 v5 M60 44 v5" className={s === 3 ? 'mt-line-hi' : 'mt-faint'} />
       </g>
     </svg>

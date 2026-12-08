@@ -4,7 +4,7 @@ export const SITE = {
   short: 'Gopi',
   role: 'Software and systems engineer',
   description:
-    'Software and systems engineer with eight years of building applications, ML platforms and CI/CD infrastructure at Abzooba and NVIDIA, now completing an MS in Computer Science at Stony Brook University with a focus on computer vision and vision-language models.',
+    'Software and systems engineer with eight years of building applications, ML platforms and CI/CD infrastructure at Abzooba and Nvidia, now completing an MS in Computer Science at Stony Brook University with a focus on computer vision and vision-language models.',
   email: 'pi.kanugula@gmail.com',
   // Put the PDF at this path to turn on every resume link on the site (header, home, footer).
   resume: 'assets/files/Gopi-Krishna-Kanugula-Resume.pdf',
@@ -34,7 +34,7 @@ export const NAV = [
 
 export const PAGE_META = {
   home: { title: SITE.name, description: SITE.description },
-  work: { title: 'Work', description: 'Eight years of systems work at Abzooba and NVIDIA, from DataOps and an MLOps platform to RTX CI for PyTorch, with a career chart and two detailed case studies.' },
+  work: { title: 'Work', description: 'Eight years of systems work at Abzooba and Nvidia, from DataOps and an MLOps platform to RTX CI for PyTorch, with a career chart and two detailed case studies.' },
   projects: {
     title: 'Projects',
     description:

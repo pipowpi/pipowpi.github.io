@@ -2,7 +2,7 @@ import { HIGHLIGHTS, NOW_PROJECTS } from '../../data/home.js';
 import { HEAD } from '../../data/projects.js';
 import { PYTORCH_CI, XPRESSO } from '../../data/work.js';
 import { Diagram, DiagramSteps } from '../Diagram.jsx';
-import { Icon, Mark, Tag, cn, tone, useHref } from '../ui.jsx';
+import { Icon, Mark, cn, tone, useHref } from '../ui.jsx';
 
 // Four short stories, two by two, each linking to where the Work page tells it in full.
 // Borderless editorial rows separated by hairline rules so framed visuals stay the focal points.
@@ -39,7 +39,6 @@ const CASES = [
       ['Pull-only', 'Zero inbound cluster access'],
       ['1 VM / job', 'Destroyed after every run'],
     ],
-    tags: ['KubeVirt', 'VFIO', 'GitHub Actions', 'STRIDE'],
   },
   {
     to: 'work/#xpresso', icon: 'layers', tone: 'teal', diagram: 'dataops', aspect: 'aspect-[440/200]',
@@ -51,7 +50,6 @@ const CASES = [
       ['6x', 'Faster container builds'],
       ['3x', 'Data sources supported'],
     ],
-    tags: ['Pachyderm', 'MinIO', 'Kubernetes', 'FastAPI'],
   },
 ];
 export function SelectedWork() {
@@ -61,37 +59,39 @@ export function SelectedWork() {
       {CASES.map((c, idx) => (
         <article key={c.to} style={tone(c.tone)}
           className="glass-card grid grid-cols-1 gap-6 p-5 md:p-7 lg:grid-cols-[minmax(0,1.28fr)_minmax(0,0.92fr)] lg:items-center lg:gap-9">
-          <figure className={cn('well py-1 pl-4 md:pl-5', idx % 2 === 1 && 'lg:order-2')}>
+          <figure className={cn('well overflow-hidden border border-rule border-l-2 border-l-[color-mix(in_srgb,var(--accent)_60%,var(--rule-strong))] px-4 py-3 md:px-5 md:py-4', idx % 2 === 1 && 'lg:order-2')}>
             <div className="flex items-center justify-between border-b border-rule/70 pb-2.5">
-              <span className="inline-flex items-center gap-2 font-mono text-caption text-lead">
+              <span className="inline-flex items-center gap-2 font-mono text-caption font-semibold text-accent">
                 <span aria-hidden="true" className="inline-block size-2 rounded-full bg-accent" />
                 {c.tag}
               </span>
               <span className="font-mono text-caption text-lead">{c.dates}</span>
             </div>
-            <div className="flex min-h-[240px] items-center justify-center py-5 pr-2 md:min-h-[290px] md:py-7 md:pr-4">
+            <div className="flex min-h-[240px] items-center justify-center py-5 md:min-h-[290px] md:py-6">
               <Diagram name={c.diagram} tone={c.tone} className={`w-full max-w-[560px] ${c.aspect}`} />
             </div>
-            <div className="border-t border-rule/70 pt-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-rule/70 pt-3">
               <DiagramSteps name={c.diagram} tone={c.tone} />
+              <span className="hidden font-mono text-caption text-lead sm:inline">interactive flow</span>
             </div>
           </figure>
           <div className={cn('flex flex-col', idx % 2 === 1 && 'lg:order-1')}>
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3">
               <Mark name={c.icon} size="sm" />
-              <span className="t-label text-accent">{c.org}</span>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[color-mix(in_srgb,var(--accent)_45%,var(--rule))] px-2.5 py-0.5 font-mono text-caption font-semibold text-accent">
+                case 0{idx + 1} · {c.org}
+              </span>
             </div>
             <h3 className="mt-3 font-display text-h3 font-semibold leading-tight text-ink md:text-h2">{c.title}</h3>
             <p className="mt-3 text-body leading-relaxed text-lead">{c.text}</p>
             <dl className="mt-5 grid grid-cols-3 gap-4 border-y border-rule py-4">
               {c.facts.map(([val, label]) => (
-                <div key={label}>
-                  <dd className="t-metric text-ink">{val}</dd>
+                <div key={label} className="border-l border-rule pl-3 first:border-l-0 first:pl-0">
+                  <dd className="t-metric text-accent">{val}</dd>
                   <dt className="mt-1 text-caption leading-snug text-lead">{label}</dt>
                 </div>
               ))}
             </dl>
-            <p className="mt-4 flex flex-wrap gap-1.5">{c.tags.map((t) => <Tag key={t}>{t}</Tag>)}</p>
             <p className="mt-5">
               <a href={href(c.to)} data-track={`selected-${c.to.split('#')[1] || c.to}`}
                 className="inline-flex min-h-10 items-center gap-1.5 font-medium text-accent underline decoration-[color-mix(in_srgb,var(--accent)_40%,transparent)] underline-offset-4 hover:decoration-accent">

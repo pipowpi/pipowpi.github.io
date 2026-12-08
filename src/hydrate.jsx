@@ -1,5 +1,5 @@
 import { hydrateRoot } from 'react-dom/client';
-import { RootContext } from './components/ui.jsx';
+import { RootContext } from './components/ui-core.jsx';
 
 // Island registry. Each island's code is its own chunk, loaded only when the page has one.
 const ISLANDS = {

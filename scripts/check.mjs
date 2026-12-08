@@ -100,7 +100,11 @@ const expSection = tex.slice(tex.indexOf('\\section{Experience}'), tex.indexOf('
 const entries = [...expSection.matchAll(/\\resumeSubheading\s*\{([^}]*)\}\{([^}]*)\}\s*\{([^}]*)\}\{([^}]*)\}/g)]
   .map(([, org, dates, title]) => ({ org: org.trim(), dates: dates.trim(), titles: title.split(',').map((t) => t.trim()) }));
 const onResume = new Set();
-const sameOrg = (a, b) => a.startsWith(b) || b.startsWith(a);
+const sameOrg = (a, b) => {
+  const al = a.toLowerCase();
+  const bl = b.toLowerCase();
+  return al.startsWith(bl) || bl.startsWith(al);
+};
 entries.forEach((e) => {
   const roles = e.titles.map((t) => career.ROLES.find((r) => r.title === t && sameOrg(e.org, r.org)));
   if (roles.some((r) => !r)) { fail('resume.tex', `"${e.titles.join(', ')}" at ${e.org} is not a role in career.js`); return; }

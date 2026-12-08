@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
+import { clsx as cn } from 'clsx';
 import { PostList } from '../components/PostList.jsx';
-import { cn, tone } from '../components/ui.jsx';
+import { tone } from '../components/ui-core.jsx';
 import { topicTone } from '../data/site.js';
 
 // The post list with topic filters (an island). It gets post metadata only (no post bodies).

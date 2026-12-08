@@ -31,14 +31,17 @@ THRESHOLD = 0.002  # share of pixels that may differ (antialiasing noise)
 STAMP = 'footer p:has-text("Built and tested"), footer p:has-text("Local build"), footer p:has-text("GoatCounter")'
 
 
-def exists(url):
+def probe(url):
+    """Return ('ok', status), ('missing', 404), or ('error', reason) so outages never look like new pages."""
     try:
         with urllib.request.urlopen(urllib.request.Request(url, method='HEAD'), timeout=20) as r:
-            return r.status < 400
+            return ('ok', r.status) if r.status < 400 else ('error', f'HTTP {r.status}')
     except urllib.error.HTTPError as e:
-        return e.code < 400 and e.code != 404
-    except Exception:
-        return False
+        if e.code == 404:
+            return ('missing', 404)
+        return ('error', f'HTTP {e.code}')
+    except Exception as e:
+        return ('error', f'{type(e).__name__}: {e}')
 
 
 def shoot(ctx, url, path):
@@ -75,7 +78,8 @@ def main():
     args = ap.parse_args()
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    changed, new = [], []
+    changed, new, errors = [], [], []
+    compared = 0
     with sync_playwright() as p:
         browser = p.chromium.launch()
         for theme in ['dark', 'light']:
@@ -85,12 +89,17 @@ def main():
                 ctx.add_init_script(f"try {{ localStorage.setItem('gkk-theme', '{theme}'); localStorage.setItem('gkk-motion', 'off') }} catch (e) {{}}")
                 for path in PAGES:
                     name = f'{(path.strip("/").replace("/", "-").replace(".html", "") or "home")}-{w}-{theme}'
-                    if not exists(args.ref + path):
+                    status, detail = probe(args.ref + path)
+                    if status == 'missing':
                         new.append(name)
+                        continue
+                    if status == 'error':
+                        errors.append(f'{name}: baseline unreachable ({detail})')
                         continue
                     before, after, diff = out / f'{name}-before.png', out / f'{name}-after.png', out / f'{name}-diff.png'
                     shoot(ctx, args.ref + path, before)
                     shoot(ctx, args.base + path, after)
+                    compared += 1
                     what = compare(before, after, diff)
                     if what:
                         changed.append(f'{name}: {what}')
@@ -101,10 +110,16 @@ def main():
         browser.close()
     if new:
         print(f'New pages (not on {args.ref} yet): {", ".join(new)}')
+    if errors:
+        print(f'Baseline fetch errors ({len(errors)}):\n  ' + '\n  '.join(errors))
+        sys.exit(1)
+    if compared == 0:
+        print(f'No visual comparisons ran against {args.ref}.')
+        sys.exit(1)
     if not changed:
-        print(f'No visual changes against {args.ref}.')
+        print(f'No visual changes against {args.ref} ({compared} comparisons ran).')
         return
-    print(f'Visual changes against {args.ref} ({len(changed)}); before, after and diff images are in {out}/:\n  ' + '\n  '.join(changed))
+    print(f'Visual changes against {args.ref} ({len(changed)} of {compared} comparisons); before, after and diff images are in {out}/:\n  ' + '\n  '.join(changed))
     if args.approve:
         print('Approved (--approve): not failing.')
         return

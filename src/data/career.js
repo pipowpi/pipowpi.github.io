@@ -12,7 +12,7 @@ export const ROLES = [
   { id: 'swe', title: 'Software Engineer', org: 'Abzooba', from: '2019-01', to: '2020-11', era: 'era-1' },
   { id: 'senior', title: 'Senior Software Engineer', org: 'Abzooba', from: '2020-12', to: '2022-07', era: 'era-2' },
   { id: 'lead', title: 'Lead Product Engineer', org: 'Abzooba (UST)', from: '2022-08', to: '2024-12', era: 'era-3' },
-  { id: 'nvidia', title: 'Senior System Software Engineer', org: 'NVIDIA', from: '2025-01', to: '2026-06', era: 'era-4' },
+  { id: 'nvidia', title: 'Senior System Software Engineer', org: 'Nvidia', from: '2025-01', to: '2026-06', era: 'era-4' },
 ];
 
 /** The MS, the current phase. */

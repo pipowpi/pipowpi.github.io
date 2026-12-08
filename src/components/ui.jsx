@@ -1,23 +1,8 @@
-import { createContext, useContext } from 'react';
 import { clsx } from 'clsx';
 import { extendTailwindMerge } from 'tailwind-merge';
+import { Chip, ICON_NAMES, Icon, RootContext, StatusPill, enDash, tone, useHref } from './ui-core.jsx';
 
-// Relative path from the current page to the site root ('', '../' or '../../'),
-// so links work at https://user.github.io/ and at https://user.github.io/repo/.
-export const RootContext = createContext('');
-export function useHref() {
-  const root = useContext(RootContext);
-  return (href = '') => (root + href) || './';
-}
-
-// Class names: clsx for conditions, tailwind-merge so a later class wins over a conflicting earlier one.
-// Swap the accent inside an element for one of the site's colors (pink, teal, coral, lime, accent, ink).
-// Everything inside that uses the accent (icons, numbers, links, highlights) follows.
-export function tone(t) {
-  if (!t || t === 'accent') return undefined;
-  const c = `var(--${t})`;
-  return { '--accent': c, '--wash': `color-mix(in srgb, ${c} var(--tint-mix), var(--sheet))` };
-}
+export { Chip, ICON_NAMES, Icon, RootContext, StatusPill, enDash, tone, useHref };
 
 // tailwind-merge must know the custom type scale (text-caption ... text-display) is a font size,
 // or it would treat it as a color and drop text-lead or text-ink next to it.
@@ -26,50 +11,6 @@ const twMerge = extendTailwindMerge({
 });
 export function cn(...inputs) {
   return twMerge(clsx(inputs));
-}
-
-const ICON_PATHS = {
-  gpu: <><rect x="2" y="6" width="20" height="12" rx="2" /><circle cx="9" cy="12" r="3" /><path d="M15 10h4M15 14h4M6 18v2M10 18v2M14 18v2" /></>,
-  shield: <><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z" /><path d="M9 12l2 2 4-4" /></>,
-  layers: <><path d="M12 3l9 5-9 5-9-5z" /><path d="M3 13l9 5 9-5" /></>,
-  gauge: <><path d="M4 18a8 8 0 1 1 16 0" /><path d="M12 18l4-6" /><circle cx="12" cy="18" r="1.2" /></>,
-  database: <><ellipse cx="12" cy="5" rx="8" ry="3" /><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5" /><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" /></>,
-  convert: <path d="M4 8h14l-3-3M20 16H6l3 3" />,
-  cpu: <><rect x="6" y="6" width="12" height="12" rx="1.5" /><rect x="9.5" y="9.5" width="5" height="5" /><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" /></>,
-  face: <><path d="M12 3c-4 0-7 3-7 7.5 0 3 1.3 5.6 3.5 7.2V21h7v-3.3c2.2-1.6 3.5-4.2 3.5-7.2C19 6 16 3 12 3z" /><path d="M9.5 10.5h.01M14.5 10.5h.01" /><path d="M9.5 14.5c1.4 1 3.6 1 5 0" /></>,
-  eye: <><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z" /><circle cx="12" cy="12" r="2.6" /></>,
-  branch: <><circle cx="6" cy="5" r="2" /><circle cx="6" cy="19" r="2" /><circle cx="18" cy="7" r="2" /><path d="M6 7v10" /><path d="M18 9c0 4-4 5-10 8" /></>,
-  server: <><rect x="3" y="4" width="18" height="7" rx="1.5" /><rect x="3" y="13" width="18" height="7" rx="1.5" /><path d="M7 7.5h.01M7 16.5h.01" /></>,
-  code: <path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14" />,
-  book: <><path d="M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3z" /><path d="M21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z" /></>,
-  wrench: <path d="M14.5 5.5a4 4 0 0 0-5 5L4 16l4 4 5.5-5.5a4 4 0 0 0 5-5l-2.5 2.5-3-1-1-3z" />,
-  sparkle: <><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" /><path d="M19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z" /></>,
-  target: <><circle cx="12" cy="12" r="8" /><circle cx="12" cy="12" r="4" /><path d="M12 12h.01" /></>,
-  briefcase: <><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18" /></>,
-  pen: <><path d="M4 20h4L19 9l-4-4L4 16z" /><path d="M13.5 6.5l4 4" /></>,
-  check: <path d="M5 12.5l4.5 4.5L19 7.5" />,
-  sun: <><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></>,
-  moon: <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" />,
-  external: <path d="M7 17L17 7M9 7h8v8" />,
-  pause: <><path d="M9 5v14M15 5v14" /></>,
-  play: <><path d="M8 5.5v13l10.5-6.5z" /></>,
-  arrow: <path d="M5 12h14M13 6l6 6-6 6" />,
-  download: <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />,
-  chat: <path d="M5 6h14a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1h-9l-4 3v-3H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1z" />,
-  up: <path d="M12 19V5M6 11l6-6 6 6" />,
-  search: <><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4 4" /></>,
-  mail: <><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></>,
-};
-
-export const ICON_NAMES = Object.keys(ICON_PATHS);
-
-export function Icon({ name, className = 'size-5', strokeWidth = 1.8 }) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={strokeWidth}
-      strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
-      {ICON_PATHS[name]}
-    </svg>
-  );
 }
 
 // A line icon inside a small square frame, drawn like a symbol on a schematic.
@@ -93,6 +34,44 @@ export function Mark({ name, size = 'md', className = '' }) {
   );
 }
 
+// Framed animated action emblem for page headers (Work: laptop terminal, Projects: wrench build, Writing: pen writing).
+export function ActionIcon({ kind, className = 'size-10 md:size-11' }) {
+  const inner = kind === 'work' ? (
+    <svg viewBox="0 0 24 24" className="size-full text-accent" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {/* Laptop screen & desk base */}
+      <rect x="3.5" y="4" width="17" height="11.5" rx="1.8" />
+      <path d="M2 18.5h20" strokeWidth="2" />
+      <path d="M5 15.5l-1.5 3h17l-1.5-3" strokeWidth="1.5" />
+      {/* Live terminal prompt & typing code lines */}
+      <path d="M6.8 8.2l2 1.6-2 1.6" strokeWidth="1.7" />
+      <path d="M11 8.5h6" className="act-code" strokeWidth="1.7" />
+      <path d="M11 11.4h4" className="act-code act-code-2" strokeWidth="1.7" />
+      <rect x="15.8" y="10.5" width="1.6" height="1.9" rx="0.4" fill="currentColor" stroke="none" className="act-pulse" />
+    </svg>
+  ) : kind === 'projects' ? (
+    <svg viewBox="0 0 24 24" className="size-full text-accent" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <g className="act-wrench">
+        <path d="M14.7 6.3a4 4 0 0 0-5.1 5.1L4.5 16.5l3 3 5.1-5.1a4 4 0 0 0 5.1-5.1l-2.3 2.3-2.2-.8-.8-2.2z" />
+      </g>
+      <path d="M18.5 3.2l.7 1.7 1.7.7-1.7.7-.7 1.7-.7-1.7-1.7-.7 1.7-.7z" fill="currentColor" stroke="none" className="act-pulse" />
+    </svg>
+  ) : (
+    <svg viewBox="0 0 24 24" className="size-full text-accent" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <g className="act-pen">
+        <path d="M4.5 17h3.6L19 6.2 15.4 2.6 4.5 13.4z" />
+        <path d="M12.8 5.2l3.6 3.6" />
+      </g>
+      <path d="M3.5 20.5h16.5" className="act-ink" strokeWidth="2" />
+    </svg>
+  );
+
+  return (
+    <span className={cn('inline-flex shrink-0 items-center justify-center rounded-lg border border-[color-mix(in_srgb,var(--accent)_42%,var(--rule-strong))] bg-[color-mix(in_srgb,var(--accent)_10%,var(--sheet))] p-2', className)}>
+      {inner}
+    </span>
+  );
+}
+
 // A sheet is the one card surface: for things that are objects (case studies, projects, posts).
 export function Sheet({ as: Tag = 'div', interactive = false, className = '', children, ...rest }) {
   return (
@@ -103,40 +82,8 @@ export function Sheet({ as: Tag = 'div', interactive = false, className = '', ch
   );
 }
 
-// Chip: the one small label shape. Variants: tag (a tool or skill), accent (a topic, in the current
-// accent color), ink (a neutral marker such as "New role and team"), dashed (something pending).
-const CHIP = {
-  tag: 'border-rule font-normal text-lead',
-  accent: 'border-[color-mix(in_srgb,var(--accent)_45%,transparent)] bg-wash text-accent',
-  ink: 'border-ink text-ink',
-  dashed: 'rounded-md border-dashed border-accent text-accent',
-};
-export function Chip({ variant = 'tag', icon, className = '', children, ...rest }) {
-  return (
-    <span className={cn('t-chip inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-0.5', CHIP[variant], className)} {...rest}>
-      {icon && <Icon name={icon} className="size-3.5" />}
-      {children}
-    </span>
-  );
-}
-
 export function Tag({ children, className = '' }) {
   return <Chip translate="no" className={className}>{children}</Chip>;
-}
-
-const STATUS = {
-  passed: { label: 'Passed', dot: 'bg-pass', text: 'text-pass' },
-  running: { label: 'In progress', dot: 'bg-run animate-[blink_1.4s_ease-in-out_infinite]', text: 'text-run' },
-  planned: { label: 'Planned', dot: 'border-[1.5px] border-dashed border-queue', text: 'text-lead' },
-};
-export function StatusPill({ status, children }) {
-  const s = STATUS[status];
-  return (
-    <Chip className={cn('gap-2 font-medium', s.text)}>
-      <span aria-hidden="true" className={cn('inline-block size-2 rounded-full', s.dot)} />
-      {children || s.label}
-    </Chip>
-  );
 }
 
 // A number with its label: a plain column with a thin rule on its left, and a small dot in its color
@@ -199,13 +146,16 @@ export function Wrap({ className = '', children }) {
 
 // A document section: its name sits in the left margin on wide screens and above the content on phones.
 // `wide` puts the name above the content at every size, for content that needs the full width.
-export function Section({ id, label, note, wide = false, tight = false, className = '', children }) {
+export function Section({ id, label, note, aside, wide = false, tight = false, className = '', children }) {
   const titleId = id ? `${id}-title` : undefined;
   return (
     <section id={id} aria-labelledby={titleId} className={cn('grid grid-cols-1 gap-x-10 gap-y-5 border-t border-rule', tight ? 'py-6' : 'py-8 lg:py-10', !wide && 'lg:grid-cols-[180px_minmax(0,1fr)]', className)}>
-      <div>
-        <h2 id={titleId} className="font-display text-h4 font-semibold leading-tight text-ink">{label}</h2>
-        {note && <p className="mt-1.5 text-caption leading-snug text-lead">{note}</p>}
+      <div className={cn(aside && 'flex flex-wrap items-center justify-between gap-4')}>
+        <div>
+          <h2 id={titleId} className="font-display text-h4 font-semibold leading-tight text-ink">{label}</h2>
+          {note && <p className="mt-1.5 text-caption leading-snug text-lead">{note}</p>}
+        </div>
+        {aside}
       </div>
       <div className="min-w-0">{children}</div>
     </section>
@@ -216,11 +166,11 @@ export function Section({ id, label, note, wide = false, tight = false, classNam
 // narrower screens. `aside` sits under the text when there is art, and on the right when there is not.
 export function PageHead({ title, children, aside, art }) {
   return (
-    <header className={cn('grid grid-cols-1 gap-6 pt-10 pb-8 md:pt-12', art ? 'lg:grid-cols-[minmax(0,1fr)_minmax(0,320px)] lg:items-center lg:gap-12' : 'lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end')}>
+    <header className={cn('grid grid-cols-1 gap-5 pt-7 pb-6 md:pt-9', art ? 'lg:grid-cols-[minmax(0,1fr)_minmax(0,320px)] lg:items-center lg:gap-12' : 'lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end')}>
       <div>
-        <h1 className="font-display text-h1 font-semibold leading-[1.08] md:text-display">{title}</h1>
-        {children && <div className="mt-4 max-w-[66ch] text-large leading-relaxed text-lead">{children}</div>}
-        {art && aside && <div className="mt-5">{aside}</div>}
+        <h1 className="font-display text-h2 font-semibold leading-[1.12] md:text-h1">{title}</h1>
+        {children && <div className="mt-2.5 max-w-[66ch] text-body leading-relaxed text-lead">{children}</div>}
+        {art && aside && <div className="mt-4">{aside}</div>}
       </div>
       {art ? <div className="order-first lg:order-none">{art}</div> : aside}
     </header>
@@ -241,10 +191,7 @@ export function Glance({ items, className = '' }) {
   );
 }
 
-// Date ranges are shown as written ("2017 - 2020"): house style avoids en and em dashes.
-export function enDash(s) {
-  return String(s);
-}
+
 
 // Pause or play every animation on the site. Plain markup: the click handler lives in
 // entry-client.jsx, and the saved choice is applied before first paint by the boot script.

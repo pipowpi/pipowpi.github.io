@@ -85,8 +85,7 @@ export function render(route) {
 function searchIndex(posts) {
   const items = [
     ...NAV_ITEMS,
-    { title: 'Career', kind: 'Section', href: 'work/#career', keys: 'experience roles timeline promotions resume' },
-    { title: 'Stages', kind: 'Section', href: 'work/#stages', keys: 'eras skills work' },
+    { title: 'Career', kind: 'Section', href: 'work/#career', keys: 'experience roles timeline promotions resume stages eras skills' },
     { title: PYTORCH_CI.title, kind: 'Case study', href: 'work/#nvidia', keys: 'nvidia rtx ci pytorch windows kubevirt vfio job query service' },
     { title: XPRESSO.title, kind: 'Case study', href: 'work/#abzooba', keys: 'abzooba xpresso mlops dataops' },
     { title: HEAD.title, kind: 'Project', href: `projects/#${HEAD.id}`, keys: 'smirk gnm flame 3d face' },

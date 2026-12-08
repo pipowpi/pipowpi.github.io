@@ -2,7 +2,7 @@ import { POSTS as posts, UPCOMING } from '../data/posts.js';
 import { Motif } from '../components/Diagrams.jsx';
 import { topicTone } from '../data/site.js';
 import { Layout } from '../components/Layout.jsx';
-import { Chip, Island, PageHead, Section, Wrap, tone } from '../components/ui.jsx';
+import { ActionIcon, Chip, Island, PageHead, Section, Wrap, tone } from '../components/ui.jsx';
 import PostFilter from '../islands/PostFilter.jsx';
 
 function WhyIWrite() {
@@ -54,7 +54,7 @@ export default function Writing() {
   return (
     <Layout active="writing">
       <Wrap>
-        <PageHead title="Notes and explainers">
+        <PageHead title={(<span className="inline-flex items-center gap-3"><ActionIcon kind="writing" className="size-10 md:size-11" /><span>Notes and explainers</span></span>)}>
           Technical notes on systems I’ve built or studied, written in plain language for engineers who want the reasoning as well as the result.
         </PageHead>
         <Section id="why" label="Why this page" note="A way of learning"><WhyIWrite /></Section>
