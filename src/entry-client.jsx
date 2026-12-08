@@ -939,7 +939,9 @@ function initCareerTerrain() {
   }
   requestAnimationFrame(render);
 }
-requestAnimationFrame(() => setTimeout(initCareerTerrain, 0));
+const startTerrain = () => requestAnimationFrame(() => setTimeout(initCareerTerrain, 0));
+if (document.readyState === 'complete') startTerrain();
+else window.addEventListener('load', startTerrain, { once: true });
 
 // ---- Per-page uniform Canvas2D backdrop (cross-fades smoothly on Home as Hero scrolls out).
 function initVectorField() {
@@ -1097,7 +1099,7 @@ function initVectorField() {
   }
   requestAnimationFrame(render);
 }
-initVectorField();
+requestAnimationFrame(() => setTimeout(initVectorField, 0));
 
 // ---- Subtle opacity-only scroll-reveal for below-the-fold sections (zero vertical jump).
 if ('IntersectionObserver' in window && !still()) {

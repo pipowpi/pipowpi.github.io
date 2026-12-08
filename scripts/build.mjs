@@ -226,10 +226,11 @@ async function loadServer() {
 }
 
 // ------------------------------------------------------------------ html
-function page({ head, body, root, data, cssHref, jsHref }) {
+function page({ head, body, root, data, css, jsHref }) {
   // The boot script runs before first paint: it applies the saved theme (or the system setting when
   // nothing is saved) and motion choice, and adds
   // the "js" class that lets phone panels start folded (without JavaScript they stay open).
+  const inlineCss = css.replace(/url\((['"]?)fonts\//g, `url($1${root}assets/fonts/`);
   return `<!doctype html>
 <html lang="en" data-theme="dark">
 <head>
@@ -237,7 +238,7 @@ function page({ head, body, root, data, cssHref, jsHref }) {
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 ${head}
 <link rel="icon" href="${root}assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="${root}${cssHref}">
+<style>${inlineCss}</style>
 <script>(function(){var d=document.documentElement,t='dark',s=null;d.classList.add('js');try{if(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches){t='light';}s=localStorage.getItem('gkk-theme');if(s==='light'||s==='dark'){t=s;}if(localStorage.getItem('gkk-motion')==='off'){d.setAttribute('data-motion','off');}}catch(e){}d.setAttribute('data-theme',t);var c=t==='dark'?'#121316':'#F4F4F2';document.querySelectorAll('meta[name=theme-color]').forEach(function(m){m.setAttribute('content',c);});})();</script>
 </head>
 <body>
@@ -276,15 +277,13 @@ async function build() {
   const hash = (s) => crypto.createHash('sha256').update(s).digest('hex').slice(0, 10);
   resetOut();
   // File names carry a content hash, so browsers can cache them for as long as they like.
-  const cssHref = `assets/app-${hash(css)}.css`;
-  writeOut(cssHref, css);
   for (const f of js) writeOut(f.file, f.text);
   const jsHref = js.find((f) => /assets\/js\/app-[^/]+\.js$/.test(f.file)).file;
 
   const routes = server.routes(posts);
   for (const r of routes) {
     const { html, head } = server.render(r);
-    writeOut(r.file, page({ head, body: html, root: r.root, data: { page: r.page, root: r.root, slug: r.slug || null }, cssHref, jsHref }));
+    writeOut(r.file, page({ head, body: html, root: r.root, data: { page: r.page, root: r.root, slug: r.slug || null }, css, jsHref }));
   }
   for (const [file, text] of Object.entries(server.extras(routes, posts))) writeOut(file, text);
   // Share cards: the default image under every page's name, plus the list scripts/og.py draws from.

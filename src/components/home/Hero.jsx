@@ -34,7 +34,7 @@ function ToolBadge({ name, icon, idx }) {
   return (
     <span className="hero-tool" style={{ '--ti': idx }}>
       <svg viewBox="0 0 24 24" className="hero-tool-ico" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        {TOOL_GLYPHS[icon]}
+        <use href={`#hg-${icon}`} />
       </svg>
       <span>{name}</span>
     </span>
@@ -94,6 +94,13 @@ export function Hero() {
   const href = useHref();
   return (
     <section className="hero-stage relative isolate flex min-h-[calc(100svh-68px)] flex-col justify-between overflow-hidden" data-terrain-hero>
+      <svg className="pointer-events-none absolute size-0 overflow-hidden" aria-hidden="true">
+        <defs>
+          {Object.entries(TOOL_GLYPHS).map(([id, paths]) => (
+            <g key={id} id={`hg-${id}`}>{paths}</g>
+          ))}
+        </defs>
+      </svg>
       <canvas
         data-terrain-canvas
         className="pointer-events-none absolute inset-0 h-full w-full"
