@@ -12,8 +12,8 @@ function WhyIWrite() {
         Writing is how I check whether I understand something. When I can’t explain an idea simply, I go back to the source material and work through it again. The posts here are the result of that process.
       </p>
       <ol className="grid grid-cols-1 gap-x-6 sm:grid-cols-3" aria-label="How a post gets written">
-        {[['Learn', 'Work with it or study it', 'pink'], ['Explain', 'Write it in plain words', 'teal'], ['Find the gaps', 'Fix what I couldn’t explain', 'lime']].map(([t, s, c], i) => (
-          <li key={t} style={tone(c)} className="border-t-2 border-accent py-3">
+        {[['Learn', 'Work with it or study it'], ['Explain', 'Write it in plain words'], ['Find the gaps', 'Fix what I couldn’t explain']].map(([t, s], i) => (
+          <li key={t} className="border-t-2 border-accent py-3">
             <span className="t-chip font-semibold text-accent">{i + 1}</span>
             <p className="text-body font-semibold text-ink">{t}</p>
             <p className="text-small leading-snug text-lead">{s}</p>
@@ -31,7 +31,7 @@ function Upcoming() {
       {UPCOMING.map((p) => (
         <li key={p.slug} className="grid grid-cols-1 gap-x-6 gap-y-1.5 border-t border-rule py-5 md:grid-cols-[200px_minmax(0,1fr)_auto]" style={tone(topicTone(p.tags[0]))}>
           {p.diagram ? (
-            <span className="hidden h-[112px] items-center justify-center rounded-md border border-rule well p-2.5 md:flex">
+            <span className="hidden h-[112px] items-center justify-center well py-2.5 pl-3 pr-2 md:flex">
               <Motif name={p.diagram} tone={topicTone(p.tags[0])} className="h-full w-full" />
             </span>
           ) : <span className="hidden md:block" />}

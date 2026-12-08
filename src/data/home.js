@@ -5,56 +5,54 @@ import { STUDY, role, eraYears, eraRole, monthLabel } from './career.js';
 
 export const HERO = {
   hello: 'Hi, I’m Gopi.',
-  title: 'I’ve spent eight years building software and ML systems, and now I’m going deeper into the intelligence behind them.',
+  title: 'I’ve built software and ML systems for eight years. Now I’m studying the models.',
   lede: [
-    'At Abzooba I led the architecture of an MLOps platform, and at NVIDIA I designed and built RTX CI for PyTorch on Windows. At Stony Brook, I’m studying vision-language models and building LLM agents on the side.',
-    'I design and build applications and the platforms behind them. When something breaks, I trace the fault through every layer, from the application code and the database to the operating system and the cluster. Underneath all of it is hands-on DevOps and MLOps experience.',
+    'At Abzooba I led the architecture of an MLOps platform, and at NVIDIA I designed and built RTX CI for PyTorch on Windows. I build applications and debug them across every layer, from application code and databases to the OS and cluster.',
   ],
 };
 
-// Four pieces of work, two from NVIDIA and two from Abzooba, each told as the problem and what I did.
+// Four pieces of work, two from NVIDIA and two from Abzooba, kept concise for the Home overview.
 // `tone` is the career era the work belongs to (the same colors as the Work page's career chart).
 export const HIGHLIGHTS = [
   {
     where: 'NVIDIA, 2025 - 2026', tone: 'lime', href: 'work/#pytorch-ci',
     title: 'PyTorch on Windows, tested on a real GPU',
-    text: 'PyTorch’s CI had no way to test its Windows builds on RTX GPUs. RTX CI fills that gap. A GitHub Actions workflow starts a Windows virtual machine on demand inside a Kubernetes pod on our own bare-metal machines, hands it a physical RTX GPU through VFIO, and tests the PyTorch build there.',
+    text: 'On-demand Windows VMs on bare-metal Kubernetes with physical RTX GPUs passed through via VFIO.',
   },
   {
     where: 'NVIDIA, 2025 - 2026', tone: 'lime', href: 'work/#pytorch-ci',
     title: 'Outbound-only job delivery',
-    text: 'Self-hosted GitHub runners on Kubernetes are usually managed by the Actions Runner Controller. I wrote a job query service to replace it. Runners pull their jobs over outbound connections, so the GPU cluster never accepts inbound traffic, and a gateway screens every job before it runs.',
+    text: 'Replaced Actions Runner Controller with a pull-based job service and pre-run gateway, eliminating inbound cluster access.',
   },
   {
     where: 'Abzooba, 2020 - 2022', tone: 'teal', href: 'work/#xpresso',
     title: 'A local drive for datasets and models',
-    text: 'Training and inference runs on Xpresso.ai needed a dependable record of the datasets and models they used. I built a data versioning system from scratch that served as a local drive for both. It hashed each dataset, tracked model artifacts, and kept their metadata consistent across cloud storage.',
+    text: 'Built a dataset and model versioning layer on Pachyderm and MinIO, tracking hashes and metadata through training and inference.',
   },
   {
     where: 'Abzooba, 2020 - 2022', tone: 'teal', href: 'work/#era-2',
     title: 'A framework migration on a tight schedule',
-    text: 'The platform’s backend services ran on Flask. I migrated them to FastAPI within a short delivery window, and the move doubled API throughput and reduced tail latency.',
+    text: 'Migrated Xpresso.ai backend services from Flask to FastAPI under a short deadline, doubling throughput and cutting tail latency.',
   },
 ];
 
-// The strongest recent work, linked from the top of the home page.
-// The Home "Now" section: this semester's projects at Stony Brook, each with its diagram.
+// The Home "Now" section: this semester's projects at Stony Brook, each with its visual stage.
 export const NOW_PROJECTS = [
   {
-    id: 'head-reconstruction', diagram: 'mesh', aspect: 'aspect-[2/1]', tone: 'pink', context: 'Computer Vision',
+    id: 'head-reconstruction', diagram: 'mesh', aspect: 'aspect-[2/1]', tone: 'accent', context: 'Computer Vision',
     title: '3D head reconstruction with GNM',
-    text: 'SMIRK reconstructs a 3D face from a single photograph using the FLAME head model. I’m replacing FLAME with GNM, a denser head model whose 383 expression controls are grouped by face region, then fine-tuning on the FEED dataset and comparing the results against the original SMIRK.',
+    text: 'Swapping FLAME for the denser GNM head model in SMIRK and fine-tuning on FEED.',
     progress: true,
   },
   {
-    id: 'vlm', diagram: 'vlm', aspect: 'aspect-[440/200]', tone: 'coral', context: 'Vision-language models',
+    id: 'vlm', diagram: 'vlm', aspect: 'aspect-[440/200]', tone: 'accent', context: 'Vision-language models',
     title: 'VLM course project',
-    text: 'An applied project for the graduate vision-language models course, built on the standard pipeline: the image is cut into patches, a vision encoder embeds them, an adapter maps them into the language model, and the model reads image and text tokens together.',
+    text: 'An applied vision-language project built on patch embeddings, a vision encoder, an adapter and an LLM.',
   },
   {
-    id: 'riscv', diagram: 'riscv', aspect: 'aspect-[440/200]', tone: 'teal', context: 'Computer Architecture',
+    id: 'riscv', diagram: 'riscv', aspect: 'aspect-[440/200]', tone: 'accent', context: 'Computer Architecture',
     title: 'RISC-V CPU',
-    text: 'A RISC-V processor I’m designing in SystemVerilog for the graduate computer architecture course, covering the five steps every instruction passes through: fetch, decode, execute, memory access and write-back.',
+    text: 'Built an RV64IMA 2-wide superscalar RISC-V processor in SystemVerilog with Sv48 virtual memory, 2-way caches and an AXI4 bridge.',
   },
 ];
 

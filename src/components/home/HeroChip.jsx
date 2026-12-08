@@ -63,7 +63,15 @@ export function HeroChip({ className = '' }) {
     <div className={`hero-chip ${className}`} aria-hidden="true">
       <svg viewBox={`0 0 ${W} ${H}`} className="block h-auto w-full overflow-visible">
         <defs>
-          <clipPath id="chip-ticker-clip"><rect x={inner.x + 6} y={inner.y + 70} width={inner.s - 12} height="20" /></clipPath>
+          <linearGradient id="chip-ticker-fade" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="white" stopOpacity="0" />
+            <stop offset="14%" stopColor="white" stopOpacity="1" />
+            <stop offset="86%" stopColor="white" stopOpacity="1" />
+            <stop offset="100%" stopColor="white" stopOpacity="0" />
+          </linearGradient>
+          <mask id="chip-ticker-mask">
+            <rect x={inner.x + 6} y={inner.y + 70} width={inner.s - 12} height="20" fill="url(#chip-ticker-fade)" />
+          </mask>
         </defs>
         {SIDES.map((s) => <Label key={s.side} {...s} />)}
         {TRACES.map(({ side, tone, i, pts }) => {
@@ -101,7 +109,7 @@ export function HeroChip({ className = '' }) {
         <g transform={`translate(${inner.x + inner.s / 2 - 27} ${inner.y + 12}) scale(2.25)`}>
           <path d={PI_PATH} className="chip-pi" />
         </g>
-        <g clipPath="url(#chip-ticker-clip)">
+        <g mask="url(#chip-ticker-mask)">
           <g className="chip-ticker">
             {[0, 1].map((k) => (
               <text key={k} x={inner.x + 6 + k * 420} y={inner.y + 84} textLength="420" lengthAdjust="spacing" className="chip-digits">{DIGITS}</text>

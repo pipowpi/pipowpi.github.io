@@ -3,13 +3,13 @@ import { RESUME } from '../data/assets.js';
 import BUILD from '../generated/build.json';
 import { Button, Icon, MotionToggle, PiMark, ThemeToggle, Wrap, cn, tone, useHref } from './ui.jsx';
 
-// The page background: a blueprint grid with a soft wash of the page's two colors along the top,
-// both fading out within the first screen (styles in styles.css, .backdrop).
+// Single cohesive background: an interactive 60fps Attention Vector Field (entry-client.jsx)
+// whose micro-vectors align toward the cursor or the active Hero stack layer.
 function Backdrop({ page }) {
   return (
     <>
-      <div className="grid-ticks" aria-hidden="true" />
-      <div className="backdrop" data-page={page} aria-hidden="true" />
+      <canvas className="vector-bg" data-vector-bg data-page={page} aria-hidden="true" />
+      <div className="backdrop-fallback" data-page={page} aria-hidden="true" />
     </>
   );
 }

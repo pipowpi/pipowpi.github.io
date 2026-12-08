@@ -119,7 +119,7 @@
   --text-h3: 23px;
   --text-h2: 28px;
   --text-h1: 34px;
-  --text-display: 40px;
+  --text-display: 56px;
   --font-display: 'Bitter', 'Bitter Fallback', Georgia, serif;
   --font-sans: 'Fira Sans', 'Fira Sans Fallback', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'Anonymous Pro', ui-monospace, 'SFMono-Regular', Menlo, monospace;
@@ -226,32 +226,81 @@
   [data-motion=off] .replay { display: none; }
 
   .read-progress { position: fixed; top: env(safe-area-inset-top, 0px); left: 0; right: 0; height: 3px; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); z-index: 40; }
-  /* Page background (Backdrop in Backdrop.jsx): a blueprint grid plus a soft wash of the page's two
-     colors along the top. It scrolls with the page and fades out within the first screen or so. */
-  .backdrop { position: absolute; top: 0; left: 0; right: 0; height: 1100px; z-index: -1; overflow: hidden; pointer-events: none;
-    background-image: radial-gradient(110% 70% at 30% -25%, color-mix(in srgb, var(--w1) var(--wash-o), transparent), transparent 62%), radial-gradient(60% 55% at 95% -10%, color-mix(in srgb, var(--w2) var(--wash-o), transparent), transparent 70%); }
-  .backdrop::before { content: ''; position: absolute; inset: 0;
-    background-image: linear-gradient(color-mix(in srgb, var(--ink) 7%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--ink) 7%, transparent) 1px, transparent 1px), linear-gradient(color-mix(in srgb, var(--ink) 3.5%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--ink) 3.5%, transparent) 1px, transparent 1px);
-    background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px; background-position: center top;
-    mask-image: linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 0.6) 45%, transparent 100%); }
-  /* Small + ticks where the 120px grid lines cross, down the whole page: the grid itself fades out
-     after the first screen, the ticks keep the drafted-sheet feel below it. Drawn with a mask so the
-     color follows the theme. */
+  /* Single cohesive background: 60fps Attention Vector Field (Layout.jsx, entry-client.jsx). */
   body { position: relative; }
-  .grid-ticks { position: absolute; inset: 0; z-index: -1; pointer-events: none;
-    background: color-mix(in srgb, var(--ink) 11%, transparent);
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M60 56v8M56 60h8' stroke='black' stroke-width='1'/%3E%3C/svg%3E") center -60px / 120px 120px repeat;
-    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M60 56v8M56 60h8' stroke='black' stroke-width='1'/%3E%3C/svg%3E") center -60px / 120px 120px repeat; }
-  /* Diagram frames: recessed a step below the page, with a faint dot matrix and an inner shadow, so
-     the schematics read as instruments set into the page rather than more cards. */
-  .well { background-color: var(--well);
-    background-image: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--ink) 9%, transparent) 1px, transparent 1.4px);
-    background-size: 16px 16px; box-shadow: inset 0 1px 4px var(--well-shade); }
-  .backdrop, .backdrop[data-page=home] { --w1: var(--accent); --w2: var(--teal); }
-  .backdrop[data-page=work] { --w1: var(--lime); --w2: var(--coral); }
-  .backdrop[data-page=projects] { --w1: var(--pink); --w2: var(--teal); }
-  .backdrop[data-page=writing] { --w1: var(--teal); --w2: var(--accent); }
-  .backdrop[data-page=about] { --w1: var(--coral); --w2: var(--accent); }
+  .vector-bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; display: block; }
+  .backdrop-fallback { position: fixed; inset: 0; z-index: -2; pointer-events: none;
+    background-image: radial-gradient(90% 65% at 75% 15%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 65%), radial-gradient(65% 55% at 15% 85%, color-mix(in srgb, var(--lime) 7%, transparent), transparent 68%); }
+  /* True 3D WebGL2 Career Terrain Hero (Hero.jsx, entry-client.jsx): floats over vector-bg + backdrop-fallback. */
+  .hero-stage { background: transparent; contain: layout paint; }
+  .hero-fade { background: linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--paper) 38%, transparent) 100%); }
+  .terrain-trail-glow { fill: none; stroke: url(#terrain-trail-grad); stroke-width: 9; stroke-linecap: round; opacity: 0.24; }
+  .terrain-trail-core { fill: none; stroke: url(#terrain-trail-grad); stroke-width: 2.6; stroke-linecap: round; opacity: 0.96; }
+  .terrain-trail-comet { fill: none; stroke: var(--ink); stroke-width: 3.2; stroke-linecap: round; stroke-dasharray: 18 900; animation: trailComet 5.4s linear infinite; opacity: 0.9; }
+  .terrain-trail-flight { fill: none; stroke: var(--accent); stroke-width: 1.9; stroke-dasharray: 4 5; opacity: 0.78; }
+  .terrain-trail-future { fill: none; stroke: var(--ink); stroke-width: 1.3; stroke-dasharray: 2 6; opacity: 0.25; }
+  @keyframes trailComet { from { stroke-dashoffset: 918; } to { stroke-dashoffset: 0; } }
+  .hero-pin { left: 0; top: 0; max-width: 280px; text-decoration: none; text-shadow: 0 2px 12px var(--paper), 0 0 22px var(--paper); transition: opacity .45s var(--ease-out); }
+  .hero-pin-inner-right { display: block; transform: translate(14px, 12px); padding: 8px 12px; border-left: 2px solid transparent; border-radius: 7px; transition: background-color .4s var(--ease-out), border-color .4s var(--ease-out), transform .4s var(--ease-out), box-shadow .4s var(--ease-out); }
+  .hero-pin-inner-left { display: block; transform: translate(calc(-100% - 36px), -92%); text-align: right; padding: 8px 12px; border-right: 2px solid transparent; border-radius: 7px; transition: background-color .4s var(--ease-out), border-color .4s var(--ease-out), transform .4s var(--ease-out), box-shadow .4s var(--ease-out); }
+  .hero-pin[data-state="active"] .hero-pin-inner-right { border-left-color: var(--wc); background: color-mix(in srgb, var(--wc) 11%, color-mix(in srgb, var(--paper) 92%, transparent)); box-shadow: 0 10px 28px color-mix(in srgb, var(--wc) 16%, transparent); transform: translate(14px, 8px); }
+  .hero-pin[data-state="active"] .hero-pin-inner-left { border-right-color: var(--wc); background: color-mix(in srgb, var(--wc) 11%, color-mix(in srgb, var(--paper) 92%, transparent)); box-shadow: 0 10px 28px color-mix(in srgb, var(--wc) 16%, transparent); transform: translate(calc(-100% - 36px), -96%); }
+  .hero-pin[data-state="active"] strong { color: var(--wc); }
+  .hero-pin-arrow { display: inline-block; opacity: 0.45; transition: transform .2s var(--ease-out), opacity .2s var(--ease-out); }
+  .hero-pin:hover, .hero-pin:focus-visible { opacity: 1 !important; }
+  .hero-pin:hover strong, .hero-pin:focus-visible strong { color: var(--wc); }
+  .hero-pin:hover .hero-pin-arrow, .hero-pin:focus-visible .hero-pin-arrow { opacity: 1; transform: translate(2px, -2px); }
+  .hero-tool { display: inline-flex; align-items: center; gap: 4.5px; padding: 2px 7px; border-radius: 5px; border: 1px solid color-mix(in srgb, var(--wc) 42%, var(--rule)); background: color-mix(in srgb, var(--wc) 10%, var(--paper)); font-family: var(--font-mono); font-size: 11px; line-height: 1.45; color: var(--ink); text-shadow: none; }
+  .hero-tool-ico { width: 12.5px; height: 12.5px; flex-shrink: 0; color: var(--wc); }
+  .dock-badges { animation: pageIn .28s var(--ease-out) both; }
+  /* Milestone SVG scene highlight & pulsing beacon ring when the climber arrives. */
+  .wp-scene { transition: opacity .45s var(--ease-out); }
+  .wp-scene[data-state="queued"] { opacity: 0.36; }
+  .wp-scene[data-state="done"] { opacity: 0.94; }
+  .wp-scene[data-state="active"] { opacity: 1; }
+  .wp-art { transform-box: fill-box; transform-origin: center bottom; transition: transform .45s var(--ease-out), filter .45s var(--ease-out); }
+  .wp-scene[data-state="active"] .wp-art { transform: translateY(-4px) scale(1.08); }
+  .wp-beacon { fill: none; stroke: var(--wc); stroke-width: 1.8; opacity: 0; transform-box: fill-box; transform-origin: center; }
+  .wp-scene[data-state="active"] .wp-beacon { animation: wpBeacon 1.6s ease-out infinite; }
+  @keyframes wpBeacon { 0% { transform: scale(0.8); opacity: 0.9; } 100% { transform: scale(2.8); opacity: 0; } }
+  /* Articulated hero climber gait (mirrors CareerWalk below: only swings while moving between stops). */
+  .climber .climber-leg { transform-origin: 0px -8px; }
+  .climber .climber-arm { transform-origin: 0px -15px; }
+  .climber[data-walking="true"] .climber-leg-a,
+  .climber[data-walking="true"] .climber-arm-b { animation: swing .19s ease-in-out infinite alternate; }
+  .climber[data-walking="true"] .climber-leg-b,
+  .climber[data-walking="true"] .climber-arm-a { animation: swing .19s ease-in-out infinite alternate-reverse; }
+  .climber[data-walking="true"] .climber-body { animation: bob .19s ease-in-out infinite alternate; }
+  /* Hero SVG stop visuals are driven by rAF in entry-client.jsx; only the active stop bobs. */
+  .tr-bob { animation: float 2s ease-in-out infinite alternate; }
+  .wp-scene:not([data-state="active"]) .tr-bob { animation: none; }
+  /* Subtle opacity-only scroll reveal (no translateY jump/zag while scrolling past the hero). */
+  @media (prefers-reduced-motion: no-preference) {
+    html.js:not([data-motion=off]) main section[data-reveal] { opacity: 0; transition: opacity .48s var(--ease-out); }
+    html.js:not([data-motion=off]) main section[data-reveal="in"] { opacity: 1; }
+  }
+  /* Option F: Signal Spine + Soft Left Wash (ties Home cards to Work's vertical spine, keeps backdrop open). */
+  .glass-card { position: relative; overflow: visible; border-left: 2px solid color-mix(in srgb, var(--accent) 72%, var(--rule-strong)); padding-left: 1.5rem; background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 8%, color-mix(in srgb, var(--sheet) 82%, transparent)) 0%, color-mix(in srgb, var(--sheet) 38%, transparent) 68%, transparent 100%); transition: border-color var(--duration-base) var(--ease-out); }
+  .glass-card::before { content: ''; position: absolute; left: -6px; top: 26px; width: 10px; height: 10px; border-radius: 9999px; border: 2px solid var(--accent); background: var(--paper); box-shadow: 0 0 0 3px var(--paper); transition: transform .25s var(--ease-out), background-color .25s var(--ease-out); }
+  .glass-card:hover::before { transform: scale(1.25); background: var(--accent); }
+  [data-theme=light] .glass-card { border-left-color: var(--accent); background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 9%, var(--sheet)) 0%, color-mix(in srgb, var(--sheet) 86%, transparent) 62%, transparent 100%); }
+  /* Open-flow terminal rail: left signal line + rightward fade, zero 4-sided box. */
+  .term-window { border-left: 2px solid color-mix(in srgb, var(--accent) 65%, var(--rule-strong)); padding-left: 1.25rem; background: linear-gradient(90deg, color-mix(in srgb, var(--term-bg) 84%, transparent) 0%, color-mix(in srgb, var(--term-bg) 42%, transparent) 72%, transparent 100%); color: var(--term-ink); }
+  [data-theme=light] .term-window { --term-ink: var(--ink); --term-dim: var(--lead); --term-run: var(--accent); border-left-color: var(--accent); border-top: 1px solid color-mix(in srgb, var(--ink) 10%, transparent); background: linear-gradient(90deg, color-mix(in srgb, var(--ink) 7%, var(--well)) 0%, color-mix(in srgb, var(--well) 65%, transparent) 72%, transparent 100%); }
+  .term-bar { display: flex; align-items: center; justify-content: space-between; padding: 6px 0 10px; border-bottom: 1px solid color-mix(in srgb, var(--term-ink) 12%, transparent); font-family: var(--font-mono); font-size: var(--text-caption); color: var(--term-dim); }
+  .term-dots { display: inline-flex; gap: 5px; }
+  .term-dots i { display: block; width: 9px; height: 9px; border-radius: 50%; background: color-mix(in srgb, var(--term-ink) 24%, transparent); }
+  .term-row:hover { background: color-mix(in srgb, var(--term-ink) 7%, transparent); }
+  /* Open-flow diagram stage: left rail + subtle dot-grid wash fading cleanly into the backdrop. */
+  .well { border-left: 2px solid color-mix(in srgb, var(--accent) 52%, var(--rule-strong));
+    background-image:
+      radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--ink) 7%, transparent) 1px, transparent 1.4px),
+      linear-gradient(90deg, color-mix(in srgb, var(--well) 72%, transparent) 0%, color-mix(in srgb, var(--well) 28%, transparent) 74%, transparent 100%);
+    background-size: 16px 16px, 100% 100%; }
+  [data-theme=light] .well { border-left-color: color-mix(in srgb, var(--accent) 72%, var(--rule-strong));
+    background-image:
+      radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--ink) 13%, transparent) 1px, transparent 1.4px),
+      linear-gradient(90deg, color-mix(in srgb, var(--ink) 6%, var(--well)) 0%, color-mix(in srgb, var(--well) 55%, transparent) 74%, transparent 100%); }
 
   /* Motifs (Backdrop.jsx): labelled diagrams placed in the layout. Lines in ink, one highlight in --hi. */
   .motif { color: color-mix(in srgb, var(--ink) 50%, transparent); }
@@ -295,6 +344,142 @@
   .mt-outline { stroke: color-mix(in srgb, var(--ink) 75%, transparent); stroke-width: 1.8; }
   .mt-wall { stroke: color-mix(in srgb, var(--ink) 62%, transparent); stroke-width: 3.5; }
   .mt-chipsolid { fill: var(--paper); stroke: color-mix(in srgb, var(--ink) 55%, transparent); }
+  /* Elevated schematic cards, hardware details, waveforms and VLM scene fills inside diagrams. */
+  .mt-card { fill: var(--sheet); stroke: var(--rule-strong); stroke-width: 1.4; }
+  .mt-card-hi { fill: color-mix(in srgb, var(--hi) 12%, var(--sheet)); stroke: var(--hi); stroke-width: 1.8; }
+  .mt-head { fill: color-mix(in srgb, var(--ink) 6%, var(--sheet)); stroke: none; }
+  .mt-head-hi { fill: color-mix(in srgb, var(--hi) 18%, var(--sheet)); stroke: none; }
+  .mt-gpu { fill: color-mix(in srgb, var(--ink) 8%, var(--paper)); stroke: var(--rule-strong); stroke-width: 1.4; }
+  .mt-gpu-hi { fill: color-mix(in srgb, var(--hi) 14%, var(--paper)); stroke: var(--hi); stroke-width: 1.6; }
+  .mt-wave { stroke: color-mix(in srgb, var(--ink) 42%, transparent); stroke-width: 1.5; fill: none; }
+  .mt-wave-hi { stroke: var(--hi); stroke-width: 2; fill: none; }
+  .mt-bus { fill: color-mix(in srgb, var(--ink) 7%, var(--sheet)); stroke: var(--rule-strong); stroke-width: 1.2; }
+  .mt-bus-hi { fill: color-mix(in srgb, var(--hi) 22%, var(--sheet)); stroke: var(--hi); stroke-width: 1.6; }
+  .mt-cursor { stroke: var(--hi); stroke-width: 1.5; stroke-dasharray: 3 3; }
+  .mt-scene-sky { fill: color-mix(in srgb, var(--teal) 18%, var(--sheet)); stroke: none; }
+  .mt-scene-sun { fill: color-mix(in srgb, var(--accent) 75%, var(--sheet)); stroke: none; }
+  .mt-scene-mtn { fill: color-mix(in srgb, var(--coral) 34%, var(--sheet)); stroke: none; }
+  .mt-scene-mtn2 { fill: color-mix(in srgb, var(--ink) 22%, var(--sheet)); stroke: none; }
+  .mt-tok-0 { fill: color-mix(in srgb, var(--teal) 26%, var(--sheet)); stroke: var(--teal); stroke-width: 1.2; }
+  .mt-tok-1 { fill: color-mix(in srgb, var(--accent) 28%, var(--sheet)); stroke: var(--accent); stroke-width: 1.2; }
+  .mt-tok-2 { fill: color-mix(in srgb, var(--coral) 26%, var(--sheet)); stroke: var(--coral); stroke-width: 1.2; }
+  .mt-tok-3 { fill: color-mix(in srgb, var(--lime) 24%, var(--sheet)); stroke: var(--lime); stroke-width: 1.2; }
+  .mt-head-shade { fill: color-mix(in srgb, var(--hi) 10%, var(--sheet)); stroke: none; }
+  .mt-wire-dense { stroke: color-mix(in srgb, var(--hi) 42%, var(--ink)); stroke-width: 0.7; }
+  .mt-lm { fill: var(--hi); stroke: none; }
+  /* Interactive step pills below stepped diagrams (Diagrams.jsx, MotifSteps). */
+  .mt-steps { display: flex; flex-wrap: wrap; gap: 6px; }
+  .mt-step-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 3px 10px; border-radius: 9999px; border: 1px solid var(--rule-strong); background: var(--sheet); color: var(--lead); font-family: var(--font-sans); font-size: var(--text-caption); font-weight: 500; cursor: pointer; transition: border-color var(--duration-fast), color var(--duration-fast), background-color var(--duration-fast); }
+  .mt-step-btn:hover { border-color: var(--hi, var(--accent)); color: var(--ink); }
+  .mt-step-btn[aria-pressed="true"] { border-color: var(--hi, var(--accent)); background: color-mix(in srgb, var(--hi, var(--accent)) var(--tint-mix), var(--sheet)); color: var(--hi, var(--accent)); }
+  .mt-step-num { font-family: var(--font-mono); font-size: 0.9em; opacity: 0.75; }
+  /* Hero Option A: Exploded 4-Layer Live Full-Stack Trace (components/home/StackTrace.jsx). */
+  .st-wire { stroke: color-mix(in srgb, var(--ink) 18%, transparent); stroke-width: 1; stroke-dasharray: 3 4; }
+  .st-pulse { fill: var(--accent); animation: stRise 3.2s cubic-bezier(.45,0,.3,1) infinite; }
+  .st-pulse-1 { fill: var(--lime); animation-delay: -1.1s; }
+  .st-pulse-2 { fill: var(--coral); animation-delay: -2.2s; }
+  @keyframes stRise { 0% { transform: translateY(0); opacity: 0; } 12% { opacity: 1; } 88% { opacity: 1; } 100% { transform: translateY(-270px); opacity: 0; } }
+  .st-slab { cursor: pointer; transition: transform .42s var(--ease-out), opacity .32s var(--ease-out); }
+  .st-top { fill: color-mix(in srgb, var(--lc) 10%, var(--sheet)); stroke: color-mix(in srgb, var(--lc) 68%, var(--rule-strong)); stroke-width: 1.5; transition: fill .28s, stroke .28s, stroke-width .28s; }
+  .st-side-l { fill: color-mix(in srgb, var(--lc) 14%, var(--paper)); stroke: color-mix(in srgb, var(--lc) 50%, var(--rule-strong)); stroke-width: 1.2; }
+  .st-side-r { fill: color-mix(in srgb, var(--lc) 8%, var(--well)); stroke: color-mix(in srgb, var(--lc) 42%, var(--rule-strong)); stroke-width: 1.2; }
+  .st-inner-hi { fill: color-mix(in srgb, var(--lc) 22%, transparent); stroke: var(--lc); stroke-width: 1.4; }
+  .st-inner-line { stroke: color-mix(in srgb, var(--lc) 70%, var(--ink)); stroke-width: 1.3; fill: none; stroke-linecap: round; }
+  .st-wall-iso { stroke: var(--ink); stroke-width: 2.5; stroke-dasharray: 4 3; opacity: 0.7; }
+  .st-node { fill: var(--sheet); stroke: var(--lc); stroke-width: 1.6; }
+  .st-node-hi { fill: var(--lc); stroke: none; }
+  .st-lattice { stroke: color-mix(in srgb, var(--lc) 45%, transparent); stroke-width: 0.9; }
+  .st-core-ring { fill: color-mix(in srgb, var(--lc) 18%, transparent); stroke: var(--lc); stroke-width: 1.5; }
+  .st-edge-lbl, .st-edge-lbl-r { fill: color-mix(in srgb, var(--ink) 78%, transparent); font: 500 9.5px var(--font-mono); pointer-events: none; }
+  /* Explode & isolate the active layer while subtly separating layers above and below it. */
+  .stack-trace[data-active="0"] .st-slab[data-slab="0"],
+  .stack-trace[data-active="1"] .st-slab[data-slab="1"],
+  .stack-trace[data-active="2"] .st-slab[data-slab="2"],
+  .stack-trace[data-active="3"] .st-slab[data-slab="3"] { opacity: 1; }
+  .stack-trace[data-active="0"] .st-slab[data-slab="0"] .st-top,
+  .stack-trace[data-active="1"] .st-slab[data-slab="1"] .st-top,
+  .stack-trace[data-active="2"] .st-slab[data-slab="2"] .st-top,
+  .stack-trace[data-active="3"] .st-slab[data-slab="3"] .st-top { fill: color-mix(in srgb, var(--lc) 19%, var(--sheet)); stroke: var(--lc); stroke-width: 2.1; }
+  .stack-trace[data-active="0"] .st-slab:not([data-slab="0"]),
+  .stack-trace[data-active="1"] .st-slab:not([data-slab="1"]),
+  .stack-trace[data-active="2"] .st-slab:not([data-slab="2"]),
+  .stack-trace[data-active="3"] .st-slab:not([data-slab="3"]) { opacity: 0.58; }
+  .stack-trace[data-active="0"] .st-slab[data-slab="1"],
+  .stack-trace[data-active="0"] .st-slab[data-slab="2"],
+  .stack-trace[data-active="0"] .st-slab[data-slab="3"] { transform: translateY(-20px); }
+  .stack-trace[data-active="1"] .st-slab[data-slab="2"],
+  .stack-trace[data-active="1"] .st-slab[data-slab="3"] { transform: translateY(-16px); }
+  .stack-trace[data-active="1"] .st-slab[data-slab="0"] { transform: translateY(10px); }
+  .stack-trace[data-active="2"] .st-slab[data-slab="3"] { transform: translateY(-14px); }
+  .stack-trace[data-active="2"] .st-slab[data-slab="0"],
+  .stack-trace[data-active="2"] .st-slab[data-slab="1"] { transform: translateY(10px); }
+  .stack-trace[data-active="3"] .st-slab[data-slab="3"] { transform: translateY(-10px); }
+  /* Work page Career Option B: horizontal glowing SVG git log --graph (CareerChart.jsx). */
+  .git-grid { stroke: color-mix(in srgb, var(--ink) 7%, transparent); stroke-width: 1; }
+  .git-axis { stroke: var(--rule-strong); stroke-width: 1; }
+  .git-year { fill: var(--lead); font: 500 11px var(--font-mono); }
+  .git-rail { fill: none; stroke: var(--gc, var(--accent)); stroke-width: 2.8; stroke-linecap: round; filter: drop-shadow(0 0 6px color-mix(in srgb, var(--gc, var(--accent)) 45%, transparent)); }
+  .git-rail-dash { stroke-dasharray: 6 5; stroke-width: 2; opacity: 0.78; filter: none; }
+  .git-pill { fill: color-mix(in srgb, var(--gc, var(--accent)) 14%, var(--sheet)); stroke: color-mix(in srgb, var(--gc, var(--accent)) 55%, var(--rule)); stroke-width: 1; }
+  .git-pill-txt { fill: var(--gc, var(--accent)); font: 500 10.5px var(--font-mono); }
+  .git-hit { fill: transparent; }
+  .git-dot { fill: var(--sheet); stroke: var(--gc, var(--accent)); stroke-width: 3; transition: transform .18s var(--ease-out), fill .18s; transform-box: fill-box; transform-origin: center; }
+  .git-dot-pr { fill: var(--paper); stroke: var(--gc, var(--accent)); stroke-width: 2.2; stroke-dasharray: 3 2.5; transition: transform .18s var(--ease-out); transform-box: fill-box; transform-origin: center; }
+  .git-node-link:hover .git-dot, .git-node-link:focus-visible .git-dot { fill: var(--gc, var(--accent)); transform: scale(1.22); }
+  .git-node-link:hover .git-dot-pr, .git-node-link:focus-visible .git-dot-pr { transform: scale(1.18); }
+  .git-lbl-yr { fill: var(--gc, var(--accent)); font: 600 10.5px var(--font-mono); }
+  .git-lbl-t { fill: var(--ink); font: 500 12px var(--font-sans); }
+  /* Work page Stages: unbroken vertical signal-spine & narrative continuity (Stages.jsx). */
+  .stage-list { position: relative; }
+  .stage-chapter { position: relative; }
+  .stage-row { position: relative; display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 16px 20px; padding-block: 24px; }
+  @media (min-width: 1024px) {
+    .stage-row { grid-template-columns: 44px minmax(0, 1.12fr) minmax(0, 0.88fr); gap: 0 36px; align-items: center; padding-block: 30px; }
+  }
+  .stage-rail { position: relative; display: flex; flex-direction: column; align-items: center; align-self: stretch; }
+  .stage-rail::before { content: ''; position: absolute; top: -24px; bottom: -24px; left: 50%; width: 2px; transform: translateX(-50%); background: color-mix(in srgb, var(--accent) 48%, var(--rule-strong)); }
+  .stage-chapter:first-child .stage-rail::before { top: 14px; }
+  .stage-chapter:last-child .stage-rail::before { bottom: auto; height: 22px; }
+  .stage-bridge { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 0 20px; align-items: center; padding-block: 8px 14px; }
+  @media (min-width: 1024px) { .stage-bridge { grid-template-columns: 44px minmax(0, 1fr); gap: 0 36px; padding-block: 10px 18px; } }
+  .stage-bridge-rail { position: relative; display: flex; align-items: center; justify-content: center; align-self: stretch; }
+  .stage-bridge-rail::before { content: ''; position: absolute; top: -12px; bottom: -16px; left: 50%; width: 2px; transform: translateX(-50%); background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 48%, var(--rule-strong)), color-mix(in srgb, var(--rule-strong) 55%, transparent)); }
+  .stage-bridge-dot { position: relative; z-index: 1; width: 6px; height: 6px; border-radius: 9999px; background: color-mix(in srgb, var(--accent) 75%, var(--lead)); box-shadow: 0 0 0 4px var(--paper); }
+  .stage-bridge-text { max-width: 62ch; font-size: var(--text-small); font-style: italic; line-height: 1.5; color: var(--lead); }
+  .stage-node { position: relative; z-index: 1; margin-top: 6px; width: 16px; height: 16px; border-radius: 9999px; border: 2.5px solid var(--accent); background: var(--paper); box-shadow: 0 0 0 4px var(--paper), 0 0 14px color-mix(in srgb, var(--accent) 50%, transparent); transition: transform .25s var(--ease-out), background-color .25s; }
+  .stage-row:hover .stage-node { transform: scale(1.22); background: var(--accent); }
+  .stage-node-now { background: var(--accent); }
+  .stage-node-now::after { content: ''; position: absolute; inset: -6px; border-radius: 9999px; border: 1.5px solid var(--accent); animation: ping 2.4s ease-out infinite; }
+  .stage-idx { margin-top: 10px; font-family: var(--font-mono); font-size: 11px; color: color-mix(in srgb, var(--accent) 85%, var(--lead)); letter-spacing: 0.04em; }
+  .stage-depth { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 12px; color: var(--lead); }
+  .stage-pips { display: inline-flex; gap: 3px; }
+  .stage-pip { width: 10px; height: 4px; border-radius: 2px; background: color-mix(in srgb, var(--ink) 14%, transparent); }
+  .stage-pip-on { background: var(--accent); box-shadow: 0 0 6px color-mix(in srgb, var(--accent) 55%, transparent); }
+  .stage-art { position: relative; grid-column: 2; padding: 8px 0; }
+  @media (min-width: 1024px) { .stage-art { grid-column: 3; padding: 0; } }
+  .stage-art::before { content: ''; position: absolute; inset: 12% 10%; border-radius: 9999px; background: radial-gradient(circle, color-mix(in srgb, var(--accent) 16%, transparent), transparent 72%); filter: blur(18px); pointer-events: none; transition: opacity .35s var(--ease-out); opacity: 0.72; }
+  .stage-row:hover .stage-art::before { opacity: 1; }
+  .stage-svg { position: relative; z-index: 1; display: block; width: 100%; height: auto; overflow: visible; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .st-g-faint { stroke: color-mix(in srgb, var(--ink) 16%, transparent); stroke-width: 1.2; }
+  .st-g-line { stroke: color-mix(in srgb, var(--accent) 55%, var(--ink)); stroke-width: 1.6; }
+  .st-g-hi { stroke: var(--accent); stroke-width: 2; }
+  .st-g-glow { stroke: var(--accent); stroke-width: 2.2; filter: drop-shadow(0 0 5px color-mix(in srgb, var(--accent) 55%, transparent)); }
+  .st-g-fill { fill: color-mix(in srgb, var(--accent) 16%, transparent); stroke: var(--accent); stroke-width: 1.5; }
+  .st-g-dot { fill: var(--accent); stroke: none; }
+  .st-g-txt { fill: color-mix(in srgb, var(--ink) 86%, transparent); stroke: none; font: 500 11px var(--font-mono); }
+  .st-g-dim { fill: color-mix(in srgb, var(--ink) 56%, transparent); stroke: none; font: 500 10.5px var(--font-mono); }
+  .st-g-big { fill: var(--accent); stroke: none; font: 600 18px var(--font-sans); }
+  .st-g-pulse { stroke: var(--accent); stroke-width: 2.4; stroke-dasharray: 14 140; animation: stPulse 2.8s linear infinite; }
+  .st-g-pulse-2 { animation-delay: -0.95s; }
+  .st-g-pulse-3 { animation-delay: -1.9s; }
+  .st-g-ripple { stroke: var(--accent); stroke-width: 1.4; transform-box: fill-box; transform-origin: center; animation: stRipple 2.8s ease-out infinite; }
+  .st-g-orbit { stroke: color-mix(in srgb, var(--accent) 42%, transparent); stroke-width: 1.2; stroke-dasharray: 4 5; transform-box: fill-box; transform-origin: center; animation: mtSpin 28s linear infinite; }
+  .st-g-fan { transform-box: fill-box; transform-origin: center; animation: mtSpin 5.5s linear infinite; }
+  .stage-row:hover .st-g-fan { animation-duration: 2s; }
+  .st-g-pull { stroke: var(--accent); stroke-width: 2.6; stroke-dasharray: 10 90; animation: stPull 2s linear infinite; }
+  @keyframes stPulse { from { stroke-dashoffset: 154; } to { stroke-dashoffset: 0; } }
+  @keyframes stPull { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 100; } }
+  @keyframes stRipple { 0% { transform: scale(0.75); opacity: 0.85; } 100% { transform: scale(1.65); opacity: 0; } }
   /* Stage color helpers for SVG: set --sc on a group, then fill or stroke with it. */
   .sc-fill { fill: var(--sc, var(--accent)); }
   .sc-stroke { stroke: var(--sc, var(--accent)); }

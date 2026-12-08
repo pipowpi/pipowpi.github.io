@@ -1,7 +1,8 @@
 import { BIO, PRINCIPLES, NOW, TOOLBOX, EDUCATION, FACTS } from '../data/about.js';
 import { Layout } from '../components/Layout.jsx';
-import { Mark, PageHead, Section, Stat, Tag, TextLink, Wrap, cn, tone, useHref } from '../components/ui.jsx';
+import { Island, Mark, PageHead, Section, Stat, Tag, TextLink, Wrap, cn, tone, useHref } from '../components/ui.jsx';
 import { topicTone } from '../data/site.js';
+import CareerRun from '../islands/CareerRun.jsx';
 
 export default function About() {
   const href = useHref();
@@ -29,6 +30,10 @@ export default function About() {
           <dl className="grid grid-cols-2 gap-x-8 gap-y-6 md:grid-cols-4">
             {FACTS.map((f) => <Stat key={f.label} value={f.n} label={f.label} tone={f.tone} size="stat" />)}
           </dl>
+        </Section>
+
+        <Section id="journey" wide label="Career" note="2017 to now">
+          <Island name="CareerRun" component={CareerRun} />
         </Section>
 
         <Section id="how" label="How I work" note="The habits behind the work">
@@ -82,6 +87,27 @@ export default function About() {
               </li>
             ))}
           </ol>
+        </Section>
+
+        <Section id="off-the-clock" label="Off the clock" note="Beyond the stack">
+          <div className="term-window max-w-[68ch]">
+            <div className="term-bar">
+              <span className="term-dots" aria-hidden="true"><i /><i /><i /></span>
+              <span>gopi@pipowpi: ~/.gopi</span>
+              <span>cat</span>
+            </div>
+            <div className="py-3 pr-2 font-mono text-small leading-relaxed md:py-4">
+              <p className="text-[var(--term-dim)]"><span className="font-semibold text-[var(--term-run)]">$</span> cat ~/.gopi/off-the-clock</p>
+              <dl className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-[112px_minmax(0,1fr)] sm:gap-y-2.5">
+                <dt className="text-pass">music</dt>
+                <dd className="text-[var(--term-ink)]">Headphones on while coding or on a long walk (usually where tricky architecture bugs untangle).</dd>
+                <dt className="text-pass">recharge</dt>
+                <dd className="text-[var(--term-ink)]">Quiet beaches and long walks by the water.</dd>
+                <dt className="text-pass">favorites</dt>
+                <dd className="text-[var(--term-ink)]">Capeta and Haikyu!!: grinding from bare metal and building systems where the whole team scores.</dd>
+              </dl>
+            </div>
+          </div>
         </Section>
       </Wrap>
     </Layout>

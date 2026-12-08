@@ -88,7 +88,7 @@ export const ERAS = [
     metric: { value: '3', label: 'projects in progress' },
     work: [
       'Adapting the SMIRK 3D face reconstruction model to the GNM head model.',
-      'Designing a RISC-V processor in SystemVerilog for computer architecture.',
+      'Built an RV64IMA 2-wide superscalar RISC-V processor in SystemVerilog with Sv48 virtual memory and an AXI4 bridge.',
       'Building an applied project for the vision-language models course.',
     ],
     skills: ['PyTorch', 'Computer vision', 'VLMs', 'SystemVerilog', 'C++'],

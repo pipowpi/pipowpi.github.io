@@ -17,7 +17,7 @@
 
 /**
  * A project card (src/data/projects.js). The rest of a project's fields are optional extras for its page.
- * @typedef {{ id: string, icon: string, tone?: Tone, context: string, status: 'live' | 'planned', title: string,
+ * @typedef {{ id: string, icon: string, tone?: Tone, context: string, status: 'live' | 'planned' | 'done', title: string,
  *   short?: string, diagram?: string, [extra: string]: unknown }} Project
  */
 

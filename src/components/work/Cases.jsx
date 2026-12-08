@@ -1,8 +1,8 @@
 import { PYTORCH_CI, XPRESSO } from '../../data/work.js';
 import { isLive } from '../../data/posts.js';
 import { Flow } from '../Flow.jsx';
-import { Diagram } from '../Diagram.jsx';
-import { Collapsible, Glance, Mark, Sheet, Tag, TextLink, enDash, tone, useHref } from '../ui.jsx';
+import { Diagram, DiagramSteps } from '../Diagram.jsx';
+import { Collapsible, Glance, Mark, Tag, TextLink, enDash, tone, useHref } from '../ui.jsx';
 
 // The two case studies. Inside each, the accent becomes that era's color (NVIDIA lime, Abzooba coral).
 function CaseHead({ icon, c }) {
@@ -21,17 +21,18 @@ export function PytorchCase() {
   const href = useHref();
   const c = PYTORCH_CI;
   return (
-    <Sheet as="article" id={c.id} style={tone('lime')} className="tint-soft border-t-[3px] border-t-accent p-5 md:p-6">
+    <article id={c.id} style={tone('lime')} className="glass-card py-6 pr-2 md:py-7 md:pr-4">
       <CaseHead icon="gpu" c={c} />
       <Glance className="mt-6" items={c.glance} />
-      <figure className="mt-7 rounded-md border border-rule well p-4 md:p-6">
+      <figure className="mt-7 well py-4 pl-4 pr-2 md:py-5 md:pl-6 md:pr-4">
         {/* Below 520px the labels would be too small to read, so the diagram keeps its size and scrolls sideways. */}
         <div className="-mx-4 overflow-x-auto px-4 md:mx-0 md:px-0" tabIndex={0} role="region" aria-label="Job flow diagram (scrolls sideways on small screens)">
           <Diagram name="jobquery" tone="lime" className="mx-auto aspect-[470/240] w-full min-w-[500px] max-w-[640px]" />
         </div>
+        <DiagramSteps name="jobquery" tone="lime" className="mt-4 justify-center" />
         <figcaption className="mt-3 text-caption text-lead"><span className="t-label mb-1 block text-accent md:hidden" aria-hidden="true">Swipe to see the whole flow →</span>An RTX test run: GitHub asks for it, the job waits in the job query service, a runner inside the cluster pulls it, and a fresh Windows VM with an RTX GPU runs it.</figcaption>
       </figure>
-      <div className="mt-6 flex items-start gap-3.5 rounded-md border border-[color-mix(in_srgb,var(--accent)_40%,transparent)] bg-wash p-4 md:p-5">
+      <div className="mt-6 flex items-start gap-3.5 border-l-2 border-accent bg-[linear-gradient(90deg,var(--wash)_0%,transparent_100%)] py-3 pl-4 pr-2 md:py-3.5 md:pl-5">
         <Mark name="server" size="sm" />
         <div className="min-w-0">
           <p className="text-large font-semibold text-ink">{c.keyPiece.title}</p>
@@ -67,14 +68,14 @@ export function PytorchCase() {
         </>
       )}
       </Collapsible>
-    </Sheet>
+    </article>
   );
 }
 
 export function XpressoCase() {
   const c = XPRESSO;
   return (
-    <Sheet as="article" style={tone('coral')} id={c.id} className="tint-soft border-t-[3px] border-t-accent p-5 md:p-6">
+    <article style={tone('coral')} id={c.id} className="glass-card py-6 pr-2 md:py-7 md:pr-4">
       <CaseHead icon="layers" c={c} />
       <Glance className="mt-6" items={c.glance} />
       <Flow className="mt-7" nodes={c.flow} label="Xpresso.ai platform lifecycle" />
@@ -107,6 +108,6 @@ export function XpressoCase() {
         {c.also.map((a) => <li key={a}><Tag>{a}</Tag></li>)}
       </ul>
       </Collapsible>
-    </Sheet>
+    </article>
   );
 }

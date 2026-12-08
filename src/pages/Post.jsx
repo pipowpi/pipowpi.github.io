@@ -29,7 +29,7 @@ export default function Post({ slug }) {
             <p className="mt-5 rounded-md border border-dashed border-run px-4 py-3 text-small text-ink">Draft. This post is still being written and reviewed.</p>
           )}
           {p.diagram && (
-            <figure className="mt-8 rounded-md border border-rule well p-4 md:p-5">
+            <figure className="mt-8 well py-4 pl-4 pr-2 md:py-5 md:pl-5">
               <Diagram name={p.diagram} tone={topicTone(p.tags[0])} className="mx-auto aspect-[2/1] w-full max-w-[560px]" />
               {p.caption && <figcaption className="mt-3 text-caption text-lead">{p.caption}</figcaption>}
             </figure>

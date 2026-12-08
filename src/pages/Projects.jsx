@@ -1,13 +1,14 @@
 import { HEAD, COURSE, PERSONAL } from '../data/projects.js';
 import { Layout } from '../components/Layout.jsx';
 import { Flow, Stages } from '../components/Flow.jsx';
-import { Diagram } from '../components/Diagram.jsx';
+import { Diagram, DiagramSteps } from '../components/Diagram.jsx';
 import { isLive } from '../data/posts.js';
-import { Glance, Mark, PageHead, Section, Sheet, StatusPill, TextLink, Wrap, cn, tone, useHref } from '../components/ui.jsx';
+import { Glance, Mark, PageHead, Section, StatusPill, TextLink, Wrap, cn, tone, useHref } from '../components/ui.jsx';
 
 
 const NUM = new Intl.NumberFormat('en-US');
-const toStatus = (s) => (s === 'live' ? 'running' : 'planned');
+const toStatus = (s) => (s === 'done' ? 'passed' : s === 'live' ? 'running' : 'planned');
+const statusLabel = (s) => (s === 'done' ? 'Completed' : undefined);
 
 function Checklist({ items, done }) {
   return (
@@ -52,7 +53,7 @@ function HeadProject() {
   const p = HEAD;
   const pct = Math.round((p.milestones.done / p.milestones.total) * 100);
   return (
-    <Sheet as="article" id={p.id} style={tone(p.tone)} className="tint-soft border-t-[3px] border-t-accent p-5 md:p-6">
+    <article id={p.id} style={tone(p.tone)} className="glass-card py-6 pr-2 md:py-7 md:pr-4">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
         <div className="flex items-start justify-between gap-3 sm:contents">
           <Mark name={p.icon} size="lg" />
@@ -68,8 +69,8 @@ function HeadProject() {
       </div>
       <div className="mt-6 grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,400px)] xl:items-center">
         <Glance items={p.glance} className="xl:grid-cols-2" />
-        <figure className="rounded-md border border-rule well p-4">
-          <Diagram name="mesh" tone="pink" className="mx-auto aspect-[2/1] w-full max-w-[400px]" />
+        <figure className="well py-3 pl-4 pr-2">
+          <Diagram name="mesh" tone={p.tone} className="mx-auto aspect-[2/1] w-full max-w-[400px]" />
           <figcaption className="mt-2 text-caption text-lead">From a single face photograph, the model reconstructs a 3D head mesh that includes its expression.</figcaption>
         </figure>
       </div>
@@ -105,7 +106,7 @@ function HeadProject() {
         <div><h4 className="font-display text-title font-semibold">Done</h4><Checklist items={p.done} done /></div>
         <div><h4 className="font-display text-title font-semibold">Next</h4><Checklist items={p.next} /></div>
       </div>
-    </Sheet>
+    </article>
   );
 }
 
@@ -113,12 +114,12 @@ function SmallProject({ p }) {
   const href = useHref();
   const hasDiagram = p.stages || p.loop;
   return (
-    <Sheet as="article" id={p.id} style={tone(p.tone)} className={cn('tint-soft grid grid-cols-1 gap-y-6 border-t-[3px] border-t-accent p-5 md:p-6', hasDiagram && 'md:gap-y-7',
+    <article id={p.id} style={tone(p.tone)} className={cn('glass-card grid grid-cols-1 gap-y-6 py-6 pr-2 md:py-7 md:pr-4', hasDiagram && 'md:gap-y-7',
       p.diagram && 'lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] lg:gap-x-8')}>
       <div className="flex flex-col">
         <div className="flex items-start justify-between gap-3">
           <Mark name={p.icon} />
-          <StatusPill status={toStatus(p.status)} />
+          <StatusPill status={toStatus(p.status)}>{statusLabel(p.status)}</StatusPill>
         </div>
         <h3 className="mt-4 font-display text-h4 font-semibold leading-snug">{p.title}</h3>
         <p className="t-meta mt-1 text-lead">{p.context}</p>
@@ -126,9 +127,10 @@ function SmallProject({ p }) {
         {p.link && isLive(p.link[1]) && <p className="mt-auto pt-5"><TextLink href={href(p.link[1])}>{p.link[0]}</TextLink></p>}
       </div>
       {p.diagram && (
-        <figure className="rounded-md border border-rule well p-4">
+        <figure className="well py-3 pl-4 pr-2">
           <Diagram name={p.diagram} tone={p.tone} className="mx-auto aspect-[440/200] w-full max-w-[440px]" />
-          <figcaption className="mt-2 text-caption text-lead">{p.diagramTitle}</figcaption>
+          <DiagramSteps name={p.diagram} tone={p.tone} className="mt-3" />
+          <figcaption className="mt-2.5 text-caption text-lead">{p.diagramTitle}</figcaption>
           {/* The drawing is decorative; the same steps as text for screen readers. */}
           <ol className="sr-only">{(p.stages || p.loop.map((x) => [x, ''])).map(([a, b]) => <li key={a}>{a}{b && `: ${b}`}</li>)}</ol>
         </figure>
@@ -144,14 +146,14 @@ function SmallProject({ p }) {
           <p className="text-small font-medium text-ink">The pull loop</p>
           <ol className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2" aria-label="The pull loop">
             {p.loop.map((step, i) => (
-              <li key={step} className="flex items-center gap-2.5 rounded-md border border-rule-strong bg-sheet px-3 py-3 text-small text-ink">
+              <li key={step} className="flex items-center gap-2.5 border-l-2 border-accent/60 bg-sheet/40 px-3 py-2.5 text-small text-ink">
                 <span className="t-chip font-semibold text-accent">{i + 1}</span>{step}
               </li>
             ))}
           </ol>
         </div>
       )}
-    </Sheet>
+    </article>
   );
 }
 
@@ -161,7 +163,8 @@ export default function Projects() {
       <Wrap>
         <PageHead title="Things I’m building"
           aside={(
-            <ul className="flex gap-3" aria-label="Legend">
+            <ul className="flex flex-wrap gap-3" aria-label="Legend">
+              <li><StatusPill status="passed">Completed</StatusPill></li>
               <li><StatusPill status="running" /></li>
               <li><StatusPill status="planned" /></li>
             </ul>
@@ -171,13 +174,13 @@ export default function Projects() {
 
         <Section id="fall-2026" label="Fall 2026" note="Stony Brook University">
           <HeadProject />
-          <div className="mt-4 grid grid-cols-1 gap-4">
+          <div className="mt-8 grid grid-cols-1 gap-8">
             {COURSE.map((p) => <SmallProject key={p.id} p={p} />)}
           </div>
         </Section>
 
         <Section id="personal" label="Personal" note="Built on my own time">
-          <div className="grid grid-cols-1 gap-4">
+          <div className="grid grid-cols-1 gap-8">
             {PERSONAL.map((p) => <SmallProject key={p.id} p={p} />)}
           </div>
         </Section>

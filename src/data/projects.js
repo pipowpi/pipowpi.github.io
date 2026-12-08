@@ -3,7 +3,7 @@
 export const HEAD = {
   id: 'head-reconstruction',
   icon: 'face',
-  tone: 'pink',
+  tone: 'accent',
   context: 'CSE 527 Computer Vision, course project',
   status: 'live',
   title: '3D head reconstruction: swapping FLAME for GNM in SMIRK',
@@ -48,11 +48,11 @@ export const COURSE = [
   {
     id: 'riscv',
     icon: 'cpu',
-  tone: 'teal',
-    context: 'Computer Architecture',
-    status: 'live',
+    tone: 'accent',
+    context: 'CSE 502 Computer Architecture',
+    status: 'done',
     title: 'RISC-V CPU',
-    text: 'A RISC-V processor I’m designing and building in SystemVerilog for the graduate computer architecture course. The design and its results will be published here once the course project is complete.',
+    text: 'Designed and built an RV64IMA 2-wide superscalar RISC-V processor in SystemVerilog, complete with an Sv48 page-table walker, 2-way set-associative caches and an AXI4 memory bridge.',
     diagram: 'riscv',
     diagramTitle: 'One load instruction going through the five steps every RISC-V core performs.',
     stages: [
@@ -66,7 +66,7 @@ export const COURSE = [
   {
     id: 'vlm',
     icon: 'eye',
-  tone: 'coral',
+    tone: 'accent',
     context: 'Vision-language models',
     status: 'live',
     title: 'VLM course project',

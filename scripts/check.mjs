@@ -74,7 +74,7 @@ const projectIds = new Set();
   if (projectIds.has(p.id)) fail(at, 'duplicate id');
   projectIds.add(p.id);
   for (const k of ['id', 'title', 'status', 'icon']) if (!p[k]) fail(at, `missing ${k}`);
-  if (!['live', 'planned'].includes(p.status)) fail(at, `status must be live or planned, not ${p.status}`);
+  if (!['live', 'planned', 'done'].includes(p.status)) fail(at, `status must be live, planned or done, not ${p.status}`);
   if (p.tone && !TONES.includes(p.tone)) fail(at, `unknown color ${p.tone}`);
   if (!ICON_NAMES.includes(p.icon)) fail(at, `unknown icon ${p.icon}`);
   if (p.diagram && !DIAGRAM_NAMES.includes(p.diagram)) fail(at, `unknown diagram ${p.diagram}`);

@@ -103,6 +103,10 @@ function Character({ prop, walking, done, hop }) {
           </>
         )}
         <circle cx="0" cy="-50" r="10" className="fill-sheet stroke-ink" strokeWidth="3" />
+        {/* Subtle headphones: a nod to walking with music */}
+        <path d="M-11 -51 A11.5 11.5 0 0 1 11 -51" className="stroke-accent" strokeWidth="2.2" fill="none" strokeLinecap="round" />
+        <rect x="-12.5" y="-53" width="3" height="6" rx="1.2" className="fill-accent" />
+        <rect x="9.5" y="-53" width="3" height="6" rx="1.2" className="fill-accent" />
         <circle cx="3" cy="-52" r="1.4" className="fill-ink" />
         <circle cx="7.5" cy="-52" r="1.4" className="fill-ink" />
         <path d="M3 -46.5 q2.5 2 5 0" className="stroke-ink" strokeWidth="1.6" fill="none" strokeLinecap="round" />
