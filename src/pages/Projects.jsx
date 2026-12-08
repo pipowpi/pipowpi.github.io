@@ -3,21 +3,25 @@ import { Layout } from '../components/Layout.jsx';
 import { Flow } from '../components/Flow.jsx';
 import { Diagram, DiagramSteps } from '../components/Diagram.jsx';
 import { isLive } from '../data/posts.js';
-import { ActionIcon, Chip, Collapsible, Glance, Mark, PageHead, Section, StatusPill, Tag, TextLink, Wrap, cn, tone, useHref } from '../components/ui.jsx';
+import { ActionIcon, Chip, Collapsible, Glance, Icon, Mark, PageHead, Section, StatusPill, Tag, TextLink, Wrap, cn, tone, useHref } from '../components/ui.jsx';
 
 const NUM = new Intl.NumberFormat('en-US');
 const toStatus = (s) => (s === 'done' ? 'passed' : s === 'live' ? 'running' : 'planned');
 const statusLabel = (s) => (s === 'done' ? 'Completed' : undefined);
 
-function ProjectBadge({ badge }) {
-  if (!badge) return null;
+function RepoLink({ href }) {
+  if (!href) return null;
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full border border-[color-mix(in_srgb,var(--accent)_45%,var(--rule))] px-2.5 py-0.5 font-mono text-caption font-semibold text-accent">
-      <span aria-hidden="true" className="inline-block size-1.5 rounded-full bg-accent" />
-      {badge}
-    </span>
+    <a href={href} target="_blank" rel="noopener noreferrer"
+      className="inline-flex min-h-10 items-center gap-1.5 font-mono text-caption font-medium text-accent underline decoration-[color-mix(in_srgb,var(--accent)_40%,transparent)] decoration-1 underline-offset-4 hover:decoration-accent">
+      <span>View on GitHub</span>
+      <Icon name="external" className="size-3.5" />
+      <span className="sr-only"> (opens in a new tab)</span>
+    </a>
   );
 }
+
+
 
 function Checklist({ items, done }) {
   return (
@@ -69,12 +73,11 @@ function HeadProject() {
           <div className="flex items-start gap-4">
             <Mark name={p.icon} size="lg" />
             <div className="min-w-0 flex-1">
-              <div className="flex flex-wrap items-center gap-2.5">
-                <ProjectBadge badge={p.badge} />
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="t-meta text-lead">{p.context}</p>
                 <StatusPill status={toStatus(p.status)} />
               </div>
-              <h3 className="mt-2 font-display text-h3 font-semibold leading-tight text-ink md:text-h2">{p.title}</h3>
-              <p className="t-meta mt-1.5 text-lead">{p.context}</p>
+              <h3 className="mt-1.5 font-display text-h3 font-semibold leading-tight text-ink md:text-h2">{p.title}</h3>
             </div>
           </div>
 
@@ -98,18 +101,11 @@ function HeadProject() {
           </details>
         </div>
 
-        <figure className="well overflow-hidden px-4 py-3.5 md:px-5 md:py-4">
-          <div className="flex items-center justify-between border-b border-rule/70 pb-2.5 font-mono text-caption">
-            <span className="inline-flex items-center gap-2 font-semibold text-accent">
-              <span aria-hidden="true" className="inline-block size-2 rounded-full bg-accent" />
-              {p.diagramHeader}
-            </span>
-            <span className="hidden text-lead sm:inline">single-photo 3D fit</span>
-          </div>
-          <div className="py-5">
+        <figure className="well overflow-hidden px-4 py-4 md:px-5 md:py-5">
+          <div className="py-3">
             <Diagram name="mesh" tone={p.tone} className="mx-auto aspect-[2/1] w-full max-w-[440px]" />
           </div>
-          <figcaption className="border-t border-rule/70 pt-3 text-caption text-lead">From a single face photograph, the model reconstructs a 3D head mesh that includes its expression.</figcaption>
+          <figcaption className="mt-3 border-t border-rule/70 pt-3 text-caption text-lead">From a single face photograph, the model reconstructs a 3D head mesh that includes its expression.</figcaption>
         </figure>
       </div>
 
@@ -136,10 +132,15 @@ function HeadProject() {
           <div><h4 className="font-display text-title font-semibold text-ink">Done</h4><Checklist items={p.done} done /></div>
           <div><h4 className="font-display text-title font-semibold text-ink">Next</h4><Checklist items={p.next} /></div>
         </div>
-        {p.tags && (
-          <ul className="mt-6 flex flex-wrap gap-2 border-t border-rule pt-4" aria-label="Technologies">
-            {p.tags.map((t) => <li key={t}><Tag>{t}</Tag></li>)}
-          </ul>
+        {(p.tags || p.repo) && (
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-rule pt-4">
+            {p.tags && (
+              <ul className="flex flex-wrap gap-2" aria-label="Technologies">
+                {p.tags.map((t) => <li key={t}><Tag>{t}</Tag></li>)}
+              </ul>
+            )}
+            <RepoLink href={p.repo} />
+          </div>
         )}
       </Collapsible>
     </article>
@@ -155,12 +156,11 @@ function FeaturedPersonalProject({ p }) {
           <div className="flex items-start gap-4">
             <Mark name={p.icon} size="lg" />
             <div className="min-w-0 flex-1">
-              <div className="flex flex-wrap items-center gap-2.5">
-                <ProjectBadge badge={p.badge} />
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="t-meta text-lead">{p.context}</p>
                 <StatusPill status={toStatus(p.status)}>{statusLabel(p.status)}</StatusPill>
               </div>
-              <h3 className="mt-2 font-display text-h3 font-semibold leading-tight text-ink md:text-h2">{p.title}</h3>
-              <p className="t-meta mt-1.5 text-lead">{p.context}</p>
+              <h3 className="mt-1.5 font-display text-h3 font-semibold leading-tight text-ink md:text-h2">{p.title}</h3>
             </div>
           </div>
 
@@ -169,20 +169,14 @@ function FeaturedPersonalProject({ p }) {
           <Glance items={p.glance} className="mt-5 lg:grid-cols-2" />
 
           <div className="mt-4 border-l-2 border-accent bg-[linear-gradient(90deg,var(--wash)_0%,transparent_100%)] py-3 pl-4 pr-2">
-            <p className="font-mono text-caption font-semibold text-accent uppercase">Why build this</p>
+            <p className="font-mono text-caption font-semibold text-accent uppercase">Problem</p>
             <p className="mt-1 text-small leading-relaxed text-lead">{p.problem}</p>
           </div>
         </div>
 
-        <figure className="well overflow-hidden px-4 py-3.5 md:px-5 md:py-4">
-          <div className="flex items-center justify-between border-b border-rule/70 pb-2.5 font-mono text-caption">
-            <span className="inline-flex items-center gap-2 font-semibold text-accent">
-              <span aria-hidden="true" className="inline-block size-2 rounded-full bg-accent" />
-              {p.diagramHeader}
-            </span>
-            <span className="hidden text-lead sm:inline">checkpoint · unload</span>
-          </div>
-          <ol className="my-4 flex flex-col gap-2.5" aria-label="Stage-isolated execution stages">
+        <figure className="well overflow-hidden px-4 py-4 md:px-5 md:py-5">
+          <p className="font-mono text-caption text-lead">Stage-isolated execution · 32 GB unified memory</p>
+          <ol className="my-3.5 flex flex-col gap-2.5" aria-label="Stage-isolated execution stages">
             {p.pipeline.map((st, idx) => (
               <li key={st.step} className={cn('rounded-md border px-3.5 py-2.5 font-mono text-caption',
                 idx === p.pipeline.length - 1
@@ -198,8 +192,8 @@ function FeaturedPersonalProject({ p }) {
               </li>
             ))}
           </ol>
-          <figcaption className="border-t border-rule/70 pt-3 font-mono text-caption text-lead">
-            Stage-isolated execution: disk checkpoints between phases + explicit model unload to stay inside 32 GB unified memory.
+          <figcaption className="border-t border-rule/70 pt-3 text-caption text-lead">
+            Disk checkpoints between phases with explicit model unloading between Whisper, VLM and 27B synthesis stages.
           </figcaption>
         </figure>
       </div>
@@ -220,19 +214,12 @@ function FeaturedPersonalProject({ p }) {
 
       {/* Band 3: Architecture Breakdown + Stack + Upcoming Links */}
       <Collapsible label="architecture details" className="border-t border-rule pt-6">
-        <div className="flex items-baseline justify-between gap-4">
-          <h4 className="font-display text-title font-semibold text-ink">Approach &amp; architecture</h4>
-          <span className="font-mono text-caption text-lead">05 components</span>
-        </div>
+        <h4 className="font-display text-title font-semibold text-ink">Approach &amp; architecture</h4>
         <ol className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
           {p.architecture.map(([t, s], i) => (
             <li key={t} className="rounded-md border border-rule bg-sheet/65 p-4">
-              <div className="flex items-center justify-between font-mono text-caption">
-                <span className="font-semibold text-accent">0{i + 1}</span>
-                <span className="inline-block size-1.5 rounded-full bg-accent" aria-hidden="true" />
-              </div>
-              <p className="mt-2 text-body font-semibold text-ink">{t}</p>
-              <p className="mt-1 text-small leading-snug text-lead">{s}</p>
+              <p className="text-body font-semibold text-ink"><span className="mr-2 font-mono text-caption text-accent">0{i + 1}</span>{t}</p>
+              <p className="mt-1.5 text-small leading-snug text-lead">{s}</p>
             </li>
           ))}
         </ol>
@@ -261,12 +248,11 @@ function SmallProject({ p }) {
         <div className="flex items-start gap-3.5">
           <Mark name={p.icon} />
           <div className="min-w-0 flex-1">
-            <div className="flex flex-wrap items-center gap-2">
-              <ProjectBadge badge={p.badge} />
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="t-meta text-lead">{p.context}</p>
               <StatusPill status={toStatus(p.status)}>{statusLabel(p.status)}</StatusPill>
             </div>
-            <h3 className="mt-2 font-display text-h3 font-semibold leading-snug text-ink">{p.title}</h3>
-            <p className="t-meta mt-1 text-lead">{p.context}</p>
+            <h3 className="mt-1.5 font-display text-h3 font-semibold leading-snug text-ink">{p.title}</h3>
           </div>
         </div>
         <p className="mt-3.5 max-w-[66ch] text-body leading-relaxed text-lead">{p.text}</p>
@@ -275,43 +261,28 @@ function SmallProject({ p }) {
             {p.tags.map((t) => <li key={t}><Tag>{t}</Tag></li>)}
           </ul>
         )}
-        {p.link && isLive(p.link[1]) && (
-          <p className="mt-4"><TextLink href={href(p.link[1])}>{p.link[0]}</TextLink></p>
+        {(p.repo || (p.link && isLive(p.link[1]))) && (
+          <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2">
+            <RepoLink href={p.repo} />
+            {p.link && isLive(p.link[1]) && <TextLink href={href(p.link[1])}>{p.link[0]}</TextLink>}
+          </div>
         )}
       </div>
 
       {p.diagram ? (
-        <figure className="well overflow-hidden px-4 py-3.5">
-          {p.diagramHeader && (
-            <div className="flex items-center justify-between border-b border-rule/70 pb-2 font-mono text-caption">
-              <span className="inline-flex items-center gap-2 font-semibold text-accent">
-                <span aria-hidden="true" className="inline-block size-1.5 rounded-full bg-accent" />
-                {p.diagramHeader}
-              </span>
-              <span className="hidden text-lead sm:inline">interactive</span>
-            </div>
-          )}
-          <div className="py-4">
+        <figure className="well overflow-hidden px-4 py-4">
+          <div className="py-2">
             <Diagram name={p.diagram} tone={p.tone} className="mx-auto aspect-[440/200] w-full max-w-[440px]" />
           </div>
-          <div className="border-t border-rule/70 pt-3">
+          <div className="mt-3 border-t border-rule/70 pt-3">
             <DiagramSteps name={p.diagram} tone={p.tone} className="justify-center" />
             <figcaption className="mt-2 text-caption text-lead">{p.diagramTitle}</figcaption>
           </div>
           <ol className="sr-only">{(p.stages || p.loop.map((x) => [x, ''])).map(([a, b]) => <li key={a}>{a}{b && `: ${b}`}</li>)}</ol>
         </figure>
       ) : p.stages ? (
-        <figure className="well overflow-hidden px-4 py-3.5">
-          {p.diagramHeader && (
-            <div className="flex items-center justify-between border-b border-rule/70 pb-2 font-mono text-caption">
-              <span className="inline-flex items-center gap-2 font-semibold text-accent">
-                <span aria-hidden="true" className="inline-block size-1.5 rounded-full bg-accent" />
-                {p.diagramHeader}
-              </span>
-              <span className="hidden text-lead sm:inline">4 stages</span>
-            </div>
-          )}
-          <ol className="my-3.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2" aria-label={`${p.title}: build stages`}>
+        <figure className="well overflow-hidden px-4 py-4">
+          <ol className="grid grid-cols-1 gap-2.5 sm:grid-cols-2" aria-label={`${p.title}: build stages`}>
             {p.stages.map(([stage, desc], i) => (
               <li key={stage} className="rounded-md border border-rule bg-sheet/70 p-3">
                 <p className="font-mono text-caption font-semibold text-accent">0{i + 1} · {stage}</p>
@@ -319,7 +290,7 @@ function SmallProject({ p }) {
               </li>
             ))}
           </ol>
-          <figcaption className="border-t border-rule/70 pt-2.5 text-caption text-lead">Static build pipeline: pre-rendered HTML with selective React island hydration.</figcaption>
+          <figcaption className="mt-3 border-t border-rule/70 pt-2.5 text-caption text-lead">Static build pipeline: pre-rendered HTML with selective React island hydration.</figcaption>
         </figure>
       ) : null}
     </article>

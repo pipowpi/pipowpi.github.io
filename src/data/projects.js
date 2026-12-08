@@ -44,6 +44,7 @@ export const HEAD = {
     'Fine-tune on FEED and evaluate against SMIRK on held-out images.',
   ],
   tags: ['PyTorch', 'CUDA', 'GNM', 'SMIRK', 'Python', '3D Vision'],
+  repo: 'https://github.com/pipowpi/smirk-gnm-adaptation',
 };
 
 /** @type {import('./types.js').Project[]} */
@@ -68,6 +69,7 @@ export const COURSE = [
       ['Write back', 'Result into the register file'],
     ],
     tags: ['SystemVerilog', 'RV64IMA', 'Sv48 PTW', 'AXI4'],
+    repo: 'https://github.com/pipowpi/computer_architecture_sbu',
   },
   {
     id: 'vlm',
@@ -89,6 +91,7 @@ export const COURSE = [
     ],
     link: ['How a VLM sees an image', 'writing/how-a-vlm-sees-an-image/'],
     tags: ['PyTorch', 'Vision-Language', 'Multimodal'],
+    repo: 'https://github.com/ismailahmedansari/showmebench',
   },
 ];
 
@@ -172,5 +175,6 @@ export const PERSONAL = [
       ['Browser', 'Hydrates for the interactive parts'],
     ],
     tags: ['React', 'Tailwind CSS', 'WebGL2', 'GitHub Actions'],
+    repo: 'https://github.com/pipowpi/pipowpi.github.io',
   },
 ];
