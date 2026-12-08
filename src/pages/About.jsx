@@ -12,17 +12,14 @@ function DomainSimulation({ kind }) {
       { s: 3, n: '04', name: 'Deploy', sub: 'rollout · verify', status: 'live ✓', icon: 'kubernetes' },
     ];
     const matrix = [
-      { s: 0, target: 'linux-x86', job: 'unit & lint', time: '0m 42s', icon: 'linux' },
-      { s: 1, target: 'rtx-gpu-04', job: 'cuda & perf suite', time: '2m 18s', icon: 'nvidia' },
-      { s: 2, target: 'win-vm-02', job: 'driver smoke test', time: '1m 54s', icon: 'win' },
+      { s: 0, target: 'linux-x86', job: 'unit & lint', scope: 'container', icon: 'linux' },
+      { s: 1, target: 'rtx-gpu', job: 'cuda & perf suite', scope: 'bare-metal', icon: 'nvidia' },
+      { s: 2, target: 'win-vm', job: 'driver smoke test', scope: 'kubevirt', icon: 'win' },
     ];
     return (
       <div className="flex h-full flex-col justify-between gap-3.5 rounded-md border border-rule bg-paper/85 p-4">
         <div className="flex items-center justify-between font-mono text-caption text-lead">
-          <span className="inline-flex items-center gap-2 text-ink">
-            <span className="st-pulse-dot" aria-hidden="true" />
-            pipeline: build-and-deploy
-          </span>
+          <span className="text-ink">pipeline: build-and-deploy</span>
           <span className="text-accent">automated release</span>
         </div>
         <div className="grid grid-cols-2 gap-2.5 lg:grid-cols-4">
@@ -33,7 +30,7 @@ function DomainSimulation({ kind }) {
                   <BrandIcon name={st.icon} className="size-3.5 shrink-0" />
                   <span>{st.n}</span>
                 </span>
-                <span className="text-pass">{st.status}</span>
+                <span className="text-lead">{st.status.replace(' ✓', '')}</span>
               </div>
               <p className="mt-1.5 font-semibold text-ink">{st.name}</p>
               <p className="text-lead">{st.sub}</p>
@@ -45,7 +42,7 @@ function DomainSimulation({ kind }) {
           <div className="rounded-md border border-rule bg-sheet/75 p-3 font-mono text-caption">
             <div className="mb-2 flex items-center justify-between text-lead">
               <span className="text-ink">parallel runner matrix</span>
-              <span className="text-accent">3 / 3 active</span>
+              <span className="text-accent">3 targets</span>
             </div>
             <div className="flex flex-col gap-1.5">
               {matrix.map((m) => (
@@ -54,7 +51,7 @@ function DomainSimulation({ kind }) {
                     <BrandIcon name={m.icon} className="size-3.5 shrink-0 text-accent" />
                     <span className="text-accent">{m.target}</span> · {m.job}
                   </span>
-                  <span className="shrink-0 text-pass">{m.time} ✓</span>
+                  <span className="shrink-0 text-lead">{m.scope}</span>
                 </div>
               ))}
             </div>
@@ -62,15 +59,15 @@ function DomainSimulation({ kind }) {
           <div className="flex flex-col justify-between gap-2 rounded-md border border-rule bg-sheet/75 p-3 font-mono text-caption">
             <div className="flex items-center justify-between text-lead">
               <span className="text-ink">release &amp; artifact gate</span>
-              <span className="text-pass">signed ✓</span>
+              <span className="text-accent">immutable</span>
             </div>
             <div className="rounded border border-rule bg-paper/80 px-2.5 py-1.5 text-lead">
-              image: <span className="text-ink">sha256:9f4a...c2</span> · verified
+              artifact: <span className="text-ink">pinned OCI digest</span> · provenance check
             </div>
             <div className="rounded border border-rule bg-paper/80 px-2.5 py-2">
               <div className="mb-1.5 flex items-center justify-between text-lead">
-                <span>canary rollout</span>
-                <span className="text-accent">10% → 50% → 100%</span>
+                <span>staged rollout</span>
+                <span className="text-accent">canary → full</span>
               </div>
               <svg viewBox="0 0 240 8" className="block h-2 w-full" aria-hidden="true">
                 <rect x="0" y="0" width="240" height="8" rx="4" className="sim-box" />
@@ -78,8 +75,8 @@ function DomainSimulation({ kind }) {
               </svg>
             </div>
             <div className="flex items-center justify-between text-lead">
-              <span>guard: auto-rollback on p99 / 5xx</span>
-              <span className="text-pass">armed ✓</span>
+              <span>guard: health-check rollback</span>
+              <span className="text-pass">enabled</span>
             </div>
           </div>
         </div>
@@ -100,10 +97,10 @@ function DomainSimulation({ kind }) {
 
   if (kind === 'sandbox') {
     const events = [
-      { s: 0, ts: '00s', msg: 'bind VFIO PCI 01:00.0 (RTX GPU)', state: 'claim', icon: 'vfio' },
-      { s: 1, ts: '04s', msg: 'boot KubeVirt Win / Linux VM', state: 'boot', icon: 'kubevirt' },
-      { s: 2, ts: '48s', msg: 'job exit 0 · detach GPU device', state: 'done ✓', icon: 'nvidia' },
-      { s: 3, ts: '50s', msg: 'pod deleted · 0 residual state', state: 'clean ✓', icon: 'kubernetes' },
+      { s: 0, ts: '01', msg: 'bind VFIO PCI device (RTX GPU)', state: 'claim', icon: 'vfio' },
+      { s: 1, ts: '02', msg: 'boot KubeVirt Win / Linux VM', state: 'boot', icon: 'kubevirt' },
+      { s: 2, ts: '03', msg: 'run isolated job · detach GPU', state: 'run', icon: 'nvidia' },
+      { s: 3, ts: '04', msg: 'delete pod · clean host state', state: 'destroy', icon: 'kubernetes' },
     ];
     return (
       <div className="flex h-full flex-col justify-between gap-3 rounded-md border border-rule bg-paper/85 p-4">
@@ -213,8 +210,8 @@ function DomainSimulation({ kind }) {
                 </div>
               ))}
             </div>
-            <div className="border-t border-rule/70 pt-2 text-pass">
-              Plan: 6 to add, 1 to change, 0 to destroy ✓
+            <div className="border-t border-rule/70 pt-2 text-lead">
+              declarative plan · remote state lock
             </div>
           </div>
 
@@ -222,13 +219,13 @@ function DomainSimulation({ kind }) {
           <div className="flex flex-col justify-between rounded-md border border-rule bg-sheet/75 p-3">
             <div className="mb-1 flex items-center justify-between font-mono text-caption text-lead">
               <span className="text-ink">fleet: multi-cloud &amp; bare-metal</span>
-              <span className="text-pass">4 / 4 READY</span>
+              <span className="text-accent">reproducible</span>
             </div>
             <svg viewBox="0 0 340 164" className="sim-canvas my-auto" aria-hidden="true">
               <rect x="4" y="48" width="82" height="68" rx="6" className="sim-box" />
               <text x="45" y="76" textAnchor="middle" className="sim-lbl-hi">Control</text>
               <text x="45" y="90" textAnchor="middle" className="sim-sub">SSH · API</text>
-              <text x="45" y="104" textAnchor="middle" className="sim-pass">apply ✓</text>
+              <text x="45" y="104" textAnchor="middle" className="sim-pass">apply</text>
 
               <path d="M86 64 C118 64, 122 22, 152 22" className="cue-dim" strokeWidth="1.3" />
               <path d="M86 76 C116 76, 122 62, 152 62" className="cue-dim" strokeWidth="1.3" />
@@ -241,23 +238,23 @@ function DomainSimulation({ kind }) {
 
               <g className="sim-vm" style={{ '--s': 0 }}>
                 <rect x="152" y="6" width="184" height="32" rx="5" className="sim-box-hi" />
-                <text x="162" y="25" className="sim-lbl">AWS · us-east-1</text>
-                <text x="328" y="25" textAnchor="end" className="sim-pass">READY ✓</text>
+                <text x="162" y="25" className="sim-lbl">AWS · VPC / EKS</text>
+                <text x="328" y="25" textAnchor="end" className="sim-sub">IaC</text>
               </g>
               <g className="sim-vm" style={{ '--s': 1 }}>
                 <rect x="152" y="46" width="184" height="32" rx="5" className="sim-box-hi" />
-                <text x="162" y="65" className="sim-lbl">Azure · eastus</text>
-                <text x="328" y="65" textAnchor="end" className="sim-pass">READY ✓</text>
+                <text x="162" y="65" className="sim-lbl">Azure · AKS / VMs</text>
+                <text x="328" y="65" textAnchor="end" className="sim-sub">IaC</text>
               </g>
               <g className="sim-vm" style={{ '--s': 2 }}>
                 <rect x="152" y="86" width="184" height="32" rx="5" className="sim-box-hi" />
-                <text x="162" y="105" className="sim-lbl">GCP · us-central1</text>
-                <text x="328" y="105" textAnchor="end" className="sim-pass">READY ✓</text>
+                <text x="162" y="105" className="sim-lbl">GCP · Compute</text>
+                <text x="328" y="105" textAnchor="end" className="sim-sub">IaC</text>
               </g>
               <g className="sim-vm" style={{ '--s': 3 }}>
                 <rect x="152" y="126" width="184" height="32" rx="5" className="sim-box-hi" />
                 <text x="162" y="145" className="sim-lbl">Bare-Metal · RTX</text>
-                <text x="328" y="145" textAnchor="end" className="sim-pass">READY ✓</text>
+                <text x="328" y="145" textAnchor="end" className="sim-sub">Ansible</text>
               </g>
             </svg>
           </div>
@@ -286,14 +283,14 @@ function DomainSimulation({ kind }) {
       { s: 4, name: 'Qwen', icon: 'qwen', col: 'var(--lime)', role: 'code' },
     ];
     const trace = [
-      { s: 0, role: 'PLANNER', icon: 'claude', col: 'var(--run)', cmd: 'route(task) → [mcp.shell, rag.search]', tag: 'reason' },
-      { s: 1, role: 'HARNESS GATE', icon: 'stride', col: 'var(--coral)', cmd: 'validate_schema(tool_call) → ALLOW ✓', tag: 'policy' },
-      { s: 2, role: 'MCP SANDBOX', icon: 'mcp', col: 'var(--teal)', cmd: 'exec("pytest -q") → 24 passed (0.8s)', tag: 'tool' },
-      { s: 3, role: 'EVAL & STATE', icon: 'eval', col: 'var(--pass)', cmd: 'grounded(0.96) → commit_memory ✓', tag: 'verify' },
+      { s: 0, role: 'PLANNER', icon: 'claude', col: 'var(--run)', cmd: 'route(task) → [mcp.tool, rag.retrieve]', tag: 'reason' },
+      { s: 1, role: 'HARNESS GATE', icon: 'stride', col: 'var(--coral)', cmd: 'validate_schema(tool_call) → policy check', tag: 'policy' },
+      { s: 2, role: 'MCP SANDBOX', icon: 'mcp', col: 'var(--teal)', cmd: 'exec(tool_call) → structured stdout + exit', tag: 'tool' },
+      { s: 3, role: 'EVAL & STATE', icon: 'eval', col: 'var(--pass)', cmd: 'verify_grounding → update_state', tag: 'verify' },
     ];
     return (
       <div className="flex flex-col gap-3">
-        {/* Top Bar: Live Multi-Model Router with Official AI Brand Icons */}
+        {/* Top Bar: Multi-Model Router with Official AI Brand Icons */}
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-rule bg-paper/85 px-3.5 py-2.5 font-mono text-caption">
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-lead">router:</span>
@@ -309,11 +306,7 @@ function DomainSimulation({ kind }) {
               </span>
             ))}
           </div>
-          <div className="inline-flex items-center gap-2 text-lead">
-            <span className="st-bars" aria-hidden="true"><i className="st-bar" /><i className="st-bar" /><i className="st-bar" /><i className="st-bar" /></span>
-            <span className="text-pass">48 tok/s</span>
-            <span>· ctx 12.4k/32k</span>
-          </div>
+          <span className="text-lead">local &amp; API endpoints</span>
         </div>
 
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)]">
@@ -393,7 +386,7 @@ function DomainSimulation({ kind }) {
               {/* Bottom-Right: RAG Memory + Critic Eval (Lime/Pass) */}
               <rect x="194" y="146" width="114" height="44" rx="6" className="sim-box" style={{ stroke: 'var(--lime)' }} />
               <text x="251" y="165" textAnchor="middle" className="sim-lbl" style={{ fill: 'var(--lime)' }}>RAG &amp; Critic</text>
-              <text x="251" y="180" textAnchor="middle" className="sim-pass">score 0.96 ✓</text>
+              <text x="251" y="180" textAnchor="middle" className="sim-sub">grounding &amp; state</text>
             </svg>
           </div>
         </div>
@@ -475,24 +468,21 @@ function DomainSimulation({ kind }) {
           <div className="rounded-md border border-rule bg-sheet/75 p-2.5 font-mono text-caption">
             <div className="mb-1.5 flex items-center justify-between text-lead">
               <span className="text-ink">training · PyTorch AMP fp16</span>
-              <span className="text-pass">loss 0.84 → 0.12 ↓</span>
+              <span className="text-accent">AdamW · cosine</span>
             </div>
             <div className="flex items-center justify-between gap-3 text-lead">
-              <span>epoch 12 / 20 · AdamW</span>
-              <svg viewBox="0 0 120 6" className="block h-1.5 w-28 shrink-0" aria-hidden="true">
-                <rect x="0" y="0" width="120" height="6" rx="3" className="sim-box" />
-                <rect x="0" y="0" width="96" height="6" rx="3" className="cue-solid cue-scan-bar" />
-              </svg>
+              <span>mixed precision · grad scaling</span>
+              <span className="text-lead">checkpointed</span>
             </div>
           </div>
           <div className="rounded-md border border-rule bg-sheet/75 p-2.5 font-mono text-caption">
             <div className="mb-1.5 flex items-center justify-between text-lead">
               <span className="text-ink">inference · ONNX Runtime CUDA</span>
-              <span className="text-pass">12 ms p95 ✓</span>
+              <span className="text-accent">fp16 fused graph</span>
             </div>
             <div className="flex items-center justify-between text-lead">
-              <span>ViT / 3D mesh · batch=16</span>
-              <span className="text-accent">fp16 fused graph</span>
+              <span>ViT &amp; 3D head mesh pipelines</span>
+              <span className="text-lead">CUDA EP</span>
             </div>
           </div>
         </div>
@@ -515,7 +505,7 @@ function DomainSimulation({ kind }) {
           <text x="98" y="65" textAnchor="middle" className="sim-lbl-hi">DVC · Pachyderm</text>
           <text x="98" y="96" textAnchor="middle" className="sim-sub">Airflow DAGs · lineage</text>
           <text x="98" y="114" textAnchor="middle" className="sim-sub">MinIO artifact store</text>
-          <text x="98" y="134" textAnchor="middle" className="sim-pass">dataset v4.2 ✓</text>
+          <text x="98" y="134" textAnchor="middle" className="sim-sub">content-addressed</text>
 
           <path d="M188 80 H224" className="cue-dim" strokeWidth="1.5" />
           <path d="M188 80 H224" className="sim-pkt" style={{ '--s': 0 }} />
@@ -528,7 +518,7 @@ function DomainSimulation({ kind }) {
           <rect x="242" y="84" width="156" height="6" rx="3" className="sim-box" />
           <rect x="242" y="84" width="132" height="6" rx="3" className="cue-solid cue-scan-bar" />
           <text x="320" y="110" textAnchor="middle" className="sim-sub">params · metrics · seeds</text>
-          <text x="320" y="134" textAnchor="middle" className="sim-pass">run #42 best acc ✓</text>
+          <text x="320" y="134" textAnchor="middle" className="sim-sub">reproducible runs</text>
 
           <path d="M416 80 H452" className="cue-dim" strokeWidth="1.5" />
           <path d="M416 80 H452" className="sim-pkt" style={{ '--s': 1 }} />
@@ -540,37 +530,37 @@ function DomainSimulation({ kind }) {
           <text x="542" y="65" textAnchor="middle" className="sim-lbl-hi">Model Registry</text>
           <text x="542" y="96" textAnchor="middle" className="sim-sub">staging → canary → prod</text>
           <text x="542" y="114" textAnchor="middle" className="sim-sub">drift checks · rollback</text>
-          <text x="542" y="134" textAnchor="middle" className="sim-pass">model v2.1 live ✓</text>
+          <text x="542" y="134" textAnchor="middle" className="sim-sub">staged promotion</text>
         </svg>
         <div className="mt-3 grid grid-cols-1 gap-3 lg:grid-cols-2">
           <div className="rounded-md border border-rule bg-sheet/75 p-2.5 font-mono text-caption">
             <div className="mb-1.5 flex items-center justify-between text-lead">
-              <span className="text-ink">mlflow · experiment runs</span>
-              <span className="text-accent">best promoted</span>
+              <span className="text-ink">mlflow · experiment tracking</span>
+              <span className="text-accent">reproducible</span>
             </div>
             <div className="flex flex-col gap-1">
               <div style={{ '--s': 0 }} className="st-step-3 flex items-center justify-between rounded border border-rule bg-paper/80 px-2 py-1 text-lead">
-                <span>run #40 · lr=1e-3</span><span>acc 0.89</span>
+                <span>params · config &amp; git sha</span><span>logged</span>
               </div>
               <div style={{ '--s': 1 }} className="st-step-3 flex items-center justify-between rounded border border-rule bg-paper/80 px-2 py-1 text-lead">
-                <span>run #41 · lr=3e-4</span><span>acc 0.93</span>
+                <span>metrics · eval curves</span><span>compared</span>
               </div>
               <div style={{ '--s': 2 }} className="st-step-3 flex items-center justify-between rounded border border-rule bg-paper/80 px-2 py-1 text-ink">
-                <span>run #42 · cosine</span><span className="text-pass">acc 0.96 ★</span>
+                <span>checkpoint · best model</span><span className="text-accent">registered</span>
               </div>
             </div>
           </div>
           <div className="flex flex-col justify-between gap-2 rounded-md border border-rule bg-sheet/75 p-2.5 font-mono text-caption">
             <div className="flex items-center justify-between text-lead">
               <span className="text-ink">dvc · pachyderm lineage</span>
-              <span className="text-pass">PSI 0.03 ✓</span>
+              <span className="text-accent">SHA-hashed</span>
             </div>
             <div className="rounded border border-rule bg-paper/80 px-2.5 py-1.5 text-ink">
-              raw-v4.2 → <span className="text-accent">feat:8b2e</span> → model-v2.1
+              raw data → <span className="text-accent">feature snapshot</span> → model
             </div>
             <div className="flex items-center justify-between text-lead">
-              <span>store: MinIO · drift monitor</span>
-              <span className="text-pass">healthy ✓</span>
+              <span>store: MinIO · drift checks</span>
+              <span className="text-lead">versioned</span>
             </div>
           </div>
         </div>
@@ -643,23 +633,23 @@ function DomainSimulation({ kind }) {
             <div style={{ '--s': 0 }} className="st-step-3 rounded-md border border-rule bg-sheet/80 px-3 py-2">
               <div className="flex items-center justify-between text-lead">
                 <span className="inline-flex items-center gap-1.5 font-semibold text-accent"><BrandIcon name="sql" className="size-3.5 shrink-0" />PostgreSQL / MySQL</span>
-                <span className="text-pass">1.2 ms</span>
+                <span>relational</span>
               </div>
-              <p className="mt-0.5 truncate text-ink">SELECT job_id, status FROM runs ORDER BY ts DESC;</p>
+              <p className="mt-0.5 truncate text-ink">indexed schemas · transactional state &amp; job queues</p>
             </div>
             <div style={{ '--s': 1 }} className="st-step-3 rounded-md border border-rule bg-sheet/80 px-3 py-2">
               <div className="flex items-center justify-between text-lead">
                 <span className="inline-flex items-center gap-1.5 font-semibold text-accent"><BrandIcon name="mongodb" className="size-3.5 shrink-0" />MongoDB</span>
-                <span className="text-pass">2.1 ms</span>
+                <span>document</span>
               </div>
-              <p className="mt-0.5 truncate text-ink">db.artifacts.aggregate([&#123; $match: &#123; active: true &#125; &#125;])</p>
+              <p className="mt-0.5 truncate text-ink">flexible metadata · artifact &amp; pipeline catalogs</p>
             </div>
             <div style={{ '--s': 2 }} className="st-step-3 rounded-md border border-rule bg-sheet/80 px-3 py-2">
               <div className="flex items-center justify-between text-lead">
                 <span className="inline-flex items-center gap-1.5 font-semibold text-accent"><BrandIcon name="redis" className="size-3.5 shrink-0" />Redis</span>
-                <span className="text-pass">HIT 0.3 ms</span>
+                <span>in-memory</span>
               </div>
-              <p className="mt-0.5 truncate text-ink">GET session:runner:42 → &quot;ready&quot;</p>
+              <p className="mt-0.5 truncate text-ink">session state · pub/sub · rate limiting</p>
             </div>
           </div>
         </div>
@@ -727,7 +717,7 @@ function DomainSimulation({ kind }) {
         <rect x="404" y="100" width="212" height="60" rx="5" className="sim-box" />
         <text x="416" y="118" className="sim-lbl">Prometheus · Grafana · ELK</text>
         <polyline points="416,144 446,138 474,142 504,129 536,135 568,126 604,130" className="cue-svg cue-wave" strokeWidth="1.6" />
-        <text x="416" y="154" className="sim-pass">p99 4ms · audit logs streaming ✓</text>
+        <text x="416" y="154" className="sim-sub">metrics · alerts · structured logs</text>
       </svg>
       <div className="mt-3 grid grid-cols-1 gap-2 border-t border-rule/70 pt-3 font-mono text-caption sm:grid-cols-3">
         <div className="rounded border border-rule bg-sheet/75 px-2.5 py-1.5">

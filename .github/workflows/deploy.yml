@@ -31,7 +31,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       # The resume is LaTeX source (resume/resume.tex). Compile it on every run, so the site always
       # serves a PDF that matches the source, even if the committed PDF is out of date.
@@ -44,7 +44,7 @@ jobs:
       - name: Use the compiled resume
         run: mkdir -p assets/files && cp resume/resume.pdf assets/files/Gopi-Krishna-Kanugula-Resume.pdf
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: 22
           cache: npm
@@ -68,7 +68,7 @@ jobs:
           npm run build
           npm run build:preview
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
 
@@ -112,11 +112,12 @@ jobs:
         if: github.event_name == 'pull_request'
         run: python tests/visual_diff.py --base http://localhost:8000/ --ref https://pipowpi.github.io/ --out .screens/visual ${{ contains(github.event.pull_request.labels.*.name, 'visual change ok') && '--approve' || '' }}
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: screens
           path: .screens
+          if-no-files-found: ignore
           retention-days: 7
 
       - uses: actions/upload-pages-artifact@v3

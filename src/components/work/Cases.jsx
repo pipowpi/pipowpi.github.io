@@ -10,14 +10,8 @@ function CaseHead({ icon, badge, c }) {
     <div className="flex items-start gap-4">
       <Mark name={icon} size="lg" />
       <div className="min-w-0 flex-1">
-        <div className="flex flex-wrap items-center gap-2.5">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[color-mix(in_srgb,var(--accent)_45%,var(--rule))] px-2.5 py-0.5 font-mono text-caption font-semibold text-accent">
-            <span aria-hidden="true" className="inline-block size-1.5 rounded-full bg-accent" />
-            {badge}
-          </span>
-          <span className="font-mono text-caption text-lead">{enDash(c.dates)}</span>
-        </div>
-        <h3 className="mt-2 font-display text-h3 font-semibold leading-tight md:text-h2">{c.title}</h3>
+        <p className="font-mono text-caption text-lead"><span className="font-semibold text-accent">{badge}</span> · {enDash(c.dates)}</p>
+        <h3 className="mt-1.5 font-display text-h3 font-semibold leading-tight md:text-h2">{c.title}</h3>
         <p className="t-meta mt-1.5 text-lead"><span className="font-semibold text-ink">{c.org}</span> · {c.role}</p>
       </div>
     </div>
@@ -50,19 +44,12 @@ export function PytorchCase() {
           </div>
         </div>
 
-        <figure className="well overflow-hidden px-4 py-3.5 md:px-5 md:py-4">
-          <div className="flex items-center justify-between border-b border-rule/70 pb-2.5 font-mono text-caption">
-            <span className="inline-flex items-center gap-2 font-semibold text-accent">
-              <span aria-hidden="true" className="inline-block size-2 rounded-full bg-accent" />
-              rtx-ci · k8s windows · pull architecture
-            </span>
-            <span className="hidden text-lead sm:inline">interactive flow</span>
-          </div>
+        <figure className="well overflow-hidden px-4 py-4 md:px-5 md:py-5">
           {/* Below 520px the labels would be too small to read, so the diagram keeps its size and scrolls sideways. */}
-          <div className="-mx-4 overflow-x-auto px-4 py-5 md:mx-0 md:px-0 md:py-6" tabIndex={0} role="region" aria-label="Job flow diagram (scrolls sideways on small screens)">
+          <div className="-mx-4 overflow-x-auto px-4 py-2 md:mx-0 md:px-0 md:py-3" tabIndex={0} role="region" aria-label="Job flow diagram (scrolls sideways on small screens)">
             <Diagram name="jobquery" tone="lime" className="mx-auto aspect-[470/240] w-full min-w-[460px] max-w-[600px]" />
           </div>
-          <div className="border-t border-rule/70 pt-3">
+          <div className="mt-3 border-t border-rule/70 pt-3">
             <DiagramSteps name="jobquery" tone="lime" className="justify-center" />
             <figcaption className="mt-2.5 text-caption text-lead"><span className="t-label mb-1 block text-accent md:hidden" aria-hidden="true">Swipe to see the whole flow →</span>An RTX test run: GitHub asks for it, the pre-run gateway screens it, a runner inside the cluster pulls it over an outbound connection, and a fresh Windows VM with a VFIO RTX GPU runs it.</figcaption>
           </div>
@@ -71,19 +58,12 @@ export function PytorchCase() {
 
       {/* Band 2 & 3: Numbered Build Phases + Supporting Highlights */}
       <Collapsible label="how it came together" className="border-t border-rule pt-6">
-        <div className="flex items-baseline justify-between gap-4">
-          <h4 className="font-display text-title font-semibold text-ink">How it came together</h4>
-          <span className="font-mono text-caption text-lead">03 phases</span>
-        </div>
+        <h4 className="font-display text-title font-semibold text-ink">How it came together</h4>
         <ol className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
           {c.phases.map(([t, s], i) => (
-            <li key={t} className="rounded-md border border-rule bg-sheet/75 p-4">
-              <div className="flex items-center justify-between font-mono text-caption">
-                <span className="font-semibold text-accent">0{i + 1}</span>
-                <span className="inline-block size-1.5 rounded-full bg-accent" aria-hidden="true" />
-              </div>
-              <p className="mt-2 text-body font-semibold text-ink">{t}</p>
-              <p className="mt-1 text-small leading-snug text-lead">{s}</p>
+            <li key={t} className="rounded-md border border-rule bg-sheet/65 p-4">
+              <p className="text-body font-semibold text-ink"><span className="mr-2 font-mono text-caption text-accent">{String(i + 1).padStart(2, '0')}</span>{t}</p>
+              <p className="mt-1.5 text-small leading-snug text-lead">{s}</p>
             </li>
           ))}
         </ol>
@@ -129,18 +109,11 @@ export function XpressoCase() {
           </dl>
         </div>
 
-        <figure className="well overflow-hidden px-4 py-3.5 md:px-5 md:py-4">
-          <div className="flex items-center justify-between border-b border-rule/70 pb-2.5 font-mono text-caption">
-            <span className="inline-flex items-center gap-2 font-semibold text-accent">
-              <span aria-hidden="true" className="inline-block size-2 rounded-full bg-accent" />
-              xpresso.ai · dataops · pachyderm + minio
-            </span>
-            <span className="hidden text-lead sm:inline">interactive flow</span>
-          </div>
-          <div className="-mx-4 overflow-x-auto px-4 py-5 md:mx-0 md:px-0 md:py-6" tabIndex={0} role="region" aria-label="Xpresso DataOps diagram (scrolls sideways on small screens)">
+        <figure className="well overflow-hidden px-4 py-4 md:px-5 md:py-5">
+          <div className="-mx-4 overflow-x-auto px-4 py-2 md:mx-0 md:px-0 md:py-3" tabIndex={0} role="region" aria-label="Xpresso DataOps diagram (scrolls sideways on small screens)">
             <Diagram name="dataops" tone="teal" className="mx-auto aspect-[440/200] w-full min-w-[440px] max-w-[580px]" />
           </div>
-          <div className="border-t border-rule/70 pt-3">
+          <div className="mt-3 border-t border-rule/70 pt-3">
             <DiagramSteps name="dataops" tone="teal" className="justify-center" />
             <figcaption className="mt-2.5 text-caption text-lead">DataOps layer: extensible SQL, NoSQL and cloud connectors stream into SHA-hashed Pachyderm and MinIO branches, feeding Airflow training pipelines and ONNX + FastAPI serving.</figcaption>
           </div>
@@ -155,10 +128,7 @@ export function XpressoCase() {
 
       {/* Band 3: 3-Column Highlights Grid + Stack Tags */}
       <Collapsible label="what I built" className="border-t border-rule pt-6">
-        <div className="flex items-baseline justify-between gap-4">
-          <h4 className="font-display text-title font-semibold text-ink">What I built</h4>
-          <span className="font-mono text-caption text-lead">core platform</span>
-        </div>
+        <h4 className="font-display text-title font-semibold text-ink">What I built</h4>
         <ul className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
           {c.highlights.map((h) => (
             <li key={h.title} className="flex items-start gap-3 rounded-md border border-rule bg-sheet/75 p-4">
