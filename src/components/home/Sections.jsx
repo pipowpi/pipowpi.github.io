@@ -131,7 +131,7 @@ export function NowProjects() {
           </figure>
           <span className="t-label mt-4 text-accent">{p.context}</span>
           <h3 className="mt-1 font-display text-title font-semibold leading-snug text-ink">
-            <a href={href(`projects/#${p.id}`)} data-track={`now-${p.id}`} className="hover:text-accent">{p.title}</a>
+            <a href={href(`projects/#${p.id}`)} data-track={`now-${p.id}`} className="block hover:text-accent">{p.title}</a>
           </h3>
           <p className="mt-1.5 text-small leading-relaxed text-lead">{p.text}</p>
         </article>

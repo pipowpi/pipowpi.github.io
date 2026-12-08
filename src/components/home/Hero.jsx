@@ -146,8 +146,8 @@ export function Hero() {
       <div className="hero-fade pointer-events-none absolute inset-x-0 bottom-0 h-36" aria-hidden="true" />
 
       {/* Full-width stage anchors text cleanly to the left, giving the 3D topography ~65% of the viewport */}
-      <div className="relative z-20 mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-between px-6 pt-12 pb-6 md:px-10 md:pt-16 lg:px-14">
-        <div className="max-w-[440px]">
+      <div className="pointer-events-none relative z-20 mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-between px-6 pt-12 pb-6 md:px-10 md:pt-16 lg:px-14">
+        <div className="pointer-events-auto max-w-[440px]">
           <div className="flex flex-wrap items-center gap-3">
             <p className="text-title font-medium text-lead">{HERO.hello}</p>
             <p className="inline-flex items-center gap-2 rounded-full border border-rule-strong bg-sheet/75 px-3 py-1 text-caption font-medium text-run backdrop-blur-md">
@@ -169,7 +169,7 @@ export function Hero() {
         </div>
 
         {/* Mobile/tablet clean borderless list */}
-        <ol className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-3 lg:hidden" aria-label="Career terrain waypoints">
+        <ol className="pointer-events-auto mt-10 grid grid-cols-1 gap-4 sm:grid-cols-3 lg:hidden" aria-label="Career terrain waypoints">
           {WAYPOINTS.map((wp) => (
             <li key={wp.id}>
               <a
@@ -194,7 +194,7 @@ export function Hero() {
         </ol>
 
         {/* Dedicated normal-flow bottom dock: displays active milestone's tool-stack icons cleanly with zero overlap */}
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-rule/50 pt-3 font-mono text-caption text-lead">
+        <div className="pointer-events-auto mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-rule/50 pt-3 font-mono text-caption text-lead">
           <div className="flex flex-wrap items-center gap-2.5" aria-label="Active milestone stack">
             <Icon name="terminal" className="size-3.5 shrink-0 text-accent" />
             <span data-terrain-era className="font-semibold text-accent">{WAYPOINTS[2].years} · {WAYPOINTS[2].org}</span>
@@ -223,7 +223,7 @@ export function Hero() {
       </div>
 
       {/* Desktop compact floating waypoint labels (collision-free; detailed tool badges live in the bottom dock) */}
-      <div className="pointer-events-none absolute inset-0 z-10 hidden lg:block">
+      <div className="pointer-events-none absolute inset-0 z-30 hidden lg:block">
         {WAYPOINTS.map((wp) => (
           <a
             key={wp.id}
