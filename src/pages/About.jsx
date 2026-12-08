@@ -48,20 +48,20 @@ export default function About() {
         </Section>
 
         <Section id="now" label="Right now">
-          <dl className="grid grid-cols-1 gap-x-10 md:grid-cols-2">
+          <ul className="grid grid-cols-1 gap-x-10 md:grid-cols-2">
             {NOW.map((n) => (
-              <div key={n.k} style={tone(n.tone)} className="flex gap-3.5 border-t border-rule py-4">
+              <li key={n.k} style={tone(n.tone)} className="flex gap-3.5 border-t border-rule py-4">
                 <Mark name={n.icon} size="sm" />
                 <div className="min-w-0">
-                  <dt className="t-label text-lead">{n.k}</dt>
-                  <dd className="text-body leading-snug text-ink">
+                  <p className="t-label text-lead">{n.k}</p>
+                  <p className="text-body leading-snug text-ink">
                     {n.v}
                     {n.link && <span className="mt-1 block"><TextLink href={href(n.link[1])}>{n.link[0]}</TextLink></span>}
-                  </dd>
+                  </p>
                 </div>
-              </div>
+              </li>
             ))}
-          </dl>
+          </ul>
         </Section>
 
         <Section id="toolbox" label="Toolbox">

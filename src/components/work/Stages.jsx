@@ -207,7 +207,7 @@ export function Stages() {
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
                   <span className="font-mono text-caption font-semibold text-accent">{enDash(e.years)}</span>
                   <span className="text-caption text-lead">· {e.org}</span>
-                  <span className="font-mono text-caption text-lead opacity-75">#{meta.hash}</span>
+                  <span className="font-mono text-caption text-lead">#{meta.hash}</span>
                   {e.switch && <Chip variant="ink" icon="convert"><span className="sr-only">Switch: </span>{e.switch}</Chip>}
                   {e.pivot && <Chip variant="accent" icon="book" className="bg-transparent">{e.pivot}</Chip>}
                 </div>

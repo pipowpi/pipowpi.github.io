@@ -245,6 +245,8 @@
   .hero-pin-inner-left { display: block; transform: translate(calc(-100% - 36px), -92%); text-align: right; padding: 8px 12px; border-right: 2px solid transparent; border-radius: 7px; transition: background-color .4s var(--ease-out), border-color .4s var(--ease-out), transform .4s var(--ease-out), box-shadow .4s var(--ease-out); }
   .hero-pin[data-state="active"] .hero-pin-inner-right { border-left-color: var(--wc); background: color-mix(in srgb, var(--wc) 11%, color-mix(in srgb, var(--paper) 92%, transparent)); box-shadow: 0 10px 28px color-mix(in srgb, var(--wc) 16%, transparent); transform: translate(14px, 8px); }
   .hero-pin[data-state="active"] .hero-pin-inner-left { border-right-color: var(--wc); background: color-mix(in srgb, var(--wc) 11%, color-mix(in srgb, var(--paper) 92%, transparent)); box-shadow: 0 10px 28px color-mix(in srgb, var(--wc) 16%, transparent); transform: translate(calc(-100% - 36px), -96%); }
+  [data-theme="light"] .hero-pin[data-state="active"] .hero-pin-inner-right,
+  [data-theme="light"] .hero-pin[data-state="active"] .hero-pin-inner-left { background: color-mix(in srgb, var(--wc) 5%, color-mix(in srgb, var(--sheet) 94%, transparent)); }
   .hero-pin[data-state="active"] strong { color: var(--wc); }
   .hero-pin-arrow { display: inline-block; opacity: 0.45; transition: transform .2s var(--ease-out), opacity .2s var(--ease-out); }
   .hero-pin:hover, .hero-pin:focus-visible { opacity: 1 !important; }
