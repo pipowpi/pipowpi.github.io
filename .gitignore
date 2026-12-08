@@ -5,6 +5,7 @@ node_modules/
 .screens/
 .skills/
 src/generated/
+.python-version
 
 # Built site: GitHub Actions builds and deploys it, so it is never committed.
 dist/
