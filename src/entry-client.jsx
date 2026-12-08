@@ -939,7 +939,7 @@ function initCareerTerrain() {
   }
   requestAnimationFrame(render);
 }
-initCareerTerrain();
+requestAnimationFrame(() => setTimeout(initCareerTerrain, 0));
 
 // ---- Per-page uniform Canvas2D backdrop (cross-fades smoothly on Home as Hero scrolls out).
 function initVectorField() {
@@ -969,27 +969,17 @@ function initVectorField() {
 
   let w = 0, h = 0, t = 0;
   let mx = 0, my = 0, tx = 0, ty = 0, hasMouse = false;
-  let accent = '#FFB224', teal = '#38C9B0', lime = '#C3E26B', pink = '#FF8FB1', ink = '#EEEDEA';
+  let accent = '#FFB224', teal = '#38C9B0', lime = '#C3E26B', ink = '#EEEDEA';
   const syncCols = () => {
     const cs = getComputedStyle(html);
     accent = cs.getPropertyValue('--accent').trim() || '#FFB224';
     teal = cs.getPropertyValue('--teal').trim() || '#38C9B0';
     lime = cs.getPropertyValue('--lime').trim() || '#C3E26B';
-    pink = cs.getPropertyValue('--pink').trim() || '#FF8FB1';
     ink = cs.getPropertyValue('--ink').trim() || '#EEEDEA';
   };
   syncCols();
   new MutationObserver(syncCols).observe(html, { attributes: true, attributeFilter: ['data-theme'] });
 
-  // Deterministic pseudo-random stars/particles for Projects & Writing
-  const points = Array.from({ length: 110 }, (_, i) => ({
-    x: ((Math.sin(i * 12.9898) * 43758.5453) % 1 + 1) % 1,
-    y: ((Math.sin(i * 78.233) * 24634.6345) % 1 + 1) % 1,
-    z: 0.35 + (((i * 37) % 10) / 10) * 0.65,
-    c: i % 5 === 0 ? 'accent' : i % 3 === 0 ? 'teal' : 'ink',
-  }));
-
-  let latentEdges = [];
   function resize() {
     const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
     w = window.innerWidth;
@@ -998,15 +988,6 @@ function initVectorField() {
     canvas.height = Math.max(1, Math.round(h * dpr));
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     if (!hasMouse) { mx = tx = w * 0.72; my = ty = h * 0.42; }
-    if (page === 'projects') {
-      latentEdges = [];
-      for (let i = 0; i < points.length; i++) {
-        for (let j = i + 1; j < points.length; j++) {
-          const d = Math.hypot((points[i].x - points[j].x) * w, (points[i].y - points[j].y) * h);
-          if (d < 115) latentEdges.push([i, j, 1 - d / 115]);
-        }
-      }
-    }
   }
   resize();
   window.addEventListener('resize', resize, { passive: true });
@@ -1052,115 +1033,6 @@ function initVectorField() {
         if (r === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
       }
       ctx.stroke();
-    }
-  }
-
-  function drawBusTraces() {
-    const lanes = [
-      { pts: [[0, 0.12], [0.22, 0.12], [0.28, 0.07], [1, 0.07]], col: teal, speed: 0.14 },
-      { pts: [[0, 0.15], [0.20, 0.15], [0.26, 0.10], [1, 0.10]], col: teal, speed: 0.11 },
-      { pts: [[0, 0.34], [0.10, 0.34], [0.15, 0.28], [0.15, 1]], col: lime, speed: 0.09 },
-      { pts: [[0, 0.37], [0.08, 0.37], [0.13, 0.31], [0.13, 1]], col: teal, speed: 0.12 },
-      { pts: [[0.84, 0], [0.84, 0.32], [0.89, 0.38], [0.89, 1]], col: accent, speed: 0.13 },
-      { pts: [[0.87, 0], [0.87, 0.30], [0.92, 0.36], [0.92, 1]], col: lime, speed: 0.10 },
-      { pts: [[0, 0.62], [0.44, 0.62], [0.50, 0.56], [1, 0.56]], col: ink, speed: 0.08 },
-      { pts: [[0, 0.82], [0.52, 0.82], [0.58, 0.76], [1, 0.76]], col: lime, speed: 0.11 },
-      { pts: [[0, 0.85], [0.50, 0.85], [0.56, 0.79], [1, 0.79]], col: accent, speed: 0.15 },
-      { pts: [[0.35, 0], [0.35, 0.45], [0.40, 0.50], [1, 0.50]], col: teal, speed: 0.10 },
-    ];
-    ctx.lineCap = 'round';
-    ctx.lineJoin = 'round';
-    for (let i = 0; i < lanes.length; i++) {
-      const ln = lanes[i];
-      ctx.strokeStyle = ln.col;
-      ctx.lineWidth = 1.25;
-      ctx.globalAlpha = ln.col === ink ? 0.08 : 0.16;
-      ctx.beginPath();
-      ln.pts.forEach(([px, py], idx) => {
-        if (idx === 0) ctx.moveTo(px * w, py * h);
-        else ctx.lineTo(px * w, py * h);
-      });
-      ctx.stroke();
-
-      const ex = ln.pts[2][0] * w;
-      const ey = ln.pts[2][1] * h;
-      ctx.globalAlpha = 0.28;
-      ctx.beginPath();
-      ctx.arc(ex, ey, 3.2, 0, Math.PI * 2);
-      ctx.stroke();
-
-      const p = ((t * ln.speed + i * 0.19) % 1);
-      const segIdx = Math.min(ln.pts.length - 2, Math.floor(p * (ln.pts.length - 1)));
-      const localK = (p * (ln.pts.length - 1)) - segIdx;
-      const [ax, ay] = ln.pts[segIdx];
-      const [bx, by] = ln.pts[segIdx + 1];
-      const px = (ax + (bx - ax) * localK) * w;
-      const py = (ay + (by - ay) * localK) * h;
-      ctx.fillStyle = ln.col === ink ? accent : ln.col;
-      ctx.globalAlpha = 0.55 * Math.sin(p * Math.PI);
-      ctx.beginPath();
-      ctx.arc(px, py, 2.8, 0, Math.PI * 2);
-      ctx.fill();
-    }
-  }
-
-  function drawLatentCloud() {
-    const ox = (mx - w * 0.5) * 0.045;
-    const oy = (my - h * 0.5) * 0.045;
-    const palette = { accent, teal, ink };
-    const screenPts = points.map((pt, i) => ({
-      px: ((pt.x * w + ox * pt.z + Math.sin(t * 0.3 + i) * 7) + w) % w,
-      py: ((pt.y * h + oy * pt.z + Math.cos(t * 0.25 + i) * 7) + h) % h,
-      z: pt.z,
-      c: pt.c,
-    }));
-
-    // Draw precomputed neighbor edges without per-frame O(n^2) checks
-    ctx.lineWidth = 0.85;
-    for (let e = 0; e < latentEdges.length; e++) {
-      const [i, j, weight] = latentEdges[e];
-      const a = screenPts[i], b = screenPts[j];
-      const near = Math.max(0, 1 - Math.hypot(mx - a.px, my - a.py) / (Math.min(w, h) * 0.34));
-      ctx.strokeStyle = near > 0.35 ? accent : ink;
-      ctx.globalAlpha = weight * (0.09 + near * 0.18);
-      ctx.beginPath();
-      ctx.moveTo(a.px, a.py);
-      ctx.lineTo(b.px, b.py);
-      ctx.stroke();
-    }
-
-    for (let i = 0; i < screenPts.length; i++) {
-      const { px, py, z, c } = screenPts[i];
-      const dist = Math.hypot(mx - px, my - py);
-      const near = Math.max(0, 1 - dist / (Math.min(w, h) * 0.36));
-      ctx.fillStyle = near > 0.35 ? accent : palette[c];
-      ctx.globalAlpha = (c === 'ink' ? 0.14 : 0.22) + near * 0.32;
-      ctx.beginPath();
-      ctx.arc(px, py, 1.3 + z * 1.4 + near * 1.2, 0, Math.PI * 2);
-      ctx.fill();
-    }
-  }
-
-  function drawStudioWash() {
-    const washes = [
-      { cx: 0.22 + Math.sin(t * 0.18) * 0.05, cy: 0.28 + Math.cos(t * 0.14) * 0.05, r: 0.52, col: teal, a: 0.095 },
-      { cx: 0.78 + Math.cos(t * 0.15) * 0.05, cy: 0.72 + Math.sin(t * 0.17) * 0.05, r: 0.50, col: accent, a: 0.085 },
-      { cx: 0.55 + Math.sin(t * 0.12) * 0.06, cy: 0.18 + Math.cos(t * 0.16) * 0.04, r: 0.42, col: pink, a: 0.075 },
-    ];
-    for (const ws of washes) {
-      const x = w * ws.cx, y = h * ws.cy;
-      const g = ctx.createRadialGradient(x, y, 0, x, y, Math.max(w, h) * ws.r);
-      g.addColorStop(0, ws.col);
-      g.addColorStop(1, 'transparent');
-      ctx.globalAlpha = ws.a;
-      ctx.fillStyle = g;
-      ctx.fillRect(0, 0, w, h);
-    }
-
-    ctx.fillStyle = ink;
-    for (let i = 0; i < points.length; i++) {
-      ctx.globalAlpha = 0.075;
-      ctx.fillRect(points[i].x * w, points[i].y * h, 1.3, 1.3);
     }
   }
 
