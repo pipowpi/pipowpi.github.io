@@ -1,0 +1,28 @@
+.DS_Store
+__pycache__/
+node_modules/
+.build/
+.screens/
+.skills/
+src/generated/
+.python-version
+
+# Built site: GitHub Actions builds and deploys it, so it is never committed.
+dist/
+# Output of the old setup, where the build wrote into the repo root.
+/index.html
+/404.html
+/work/
+/projects/
+/writing/
+/about/
+/assets/app.css
+/assets/app.js
+.preview/
+# LaTeX build files for the resume (npm run resume)
+.resume-build/
+resume/*.aux
+resume/*.log
+resume/*.out
+resume/*.fls
+resume/*.fdb_latexmk

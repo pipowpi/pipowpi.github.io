@@ -1,0 +1,847 @@
+@import "tailwindcss";
+
+/* Theme: <html data-theme="dark|light">, set before first paint. Follows the system setting until the visitor picks one with the toggle. See design-system/gopi-portfolio/MASTER.md for tokens, roles and rules. */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+@custom-variant light (&:where([data-theme=light], [data-theme=light] *));
+
+@font-face { font-family: 'Plus Jakarta Sans'; src: url('fonts/plus-jakarta-sans-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url('fonts/plus-jakarta-sans-500.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url('fonts/plus-jakarta-sans-600.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'IBM Plex Mono'; src: url('fonts/ibm-plex-mono-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'IBM Plex Mono'; src: url('fonts/ibm-plex-mono-500.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+/* Baumans draws V like a U (RISC-V read as RISC-U), so V falls through to the next font in the stack. */
+@font-face { font-family: 'Baumans'; src: url('fonts/baumans-400.woff2') format('woff2'); font-weight: 400 700; font-display: swap; unicode-range: U+0000-0055, U+0057-FFFF; }
+@font-face { font-family: 'Story Script'; src: url('fonts/story-script-400.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: 'Kaushan Script'; src: url('fonts/kaushan-script-400.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
+
+/* "Graphite" palette: cool charcoal with amber as the one action color, plus four stage colors
+   (pink, teal, coral, lime) that tell career stages and projects apart. Dark is the default;
+   light is opt-in from the toggle. See design-system/gopi-portfolio/MASTER.md. */
+:root,
+[data-theme="dark"] {
+  --paper: #0A0A0B;      /* Deep Obsidian */
+  --sheet: #131417;      /* Quiet Card Surface */
+  --ink: #F5F5F4;
+  --lead: #9B9CA1;
+  --rule: #222328;
+  --rule-strong: #32343C;
+  --accent: #F5A623;     /* Studio Amber: actions, links, focus */
+  --on-accent: #140E02;
+  --wash: #231D13;
+  --pass: #8BD17C;       /* Build passed */
+  --run: #F5A623;
+  --queue: #8A8C91;
+  --pink: #FF8FB1;       /* Stage colors (timeline & stack only) */
+  --teal: #38C9B0;
+  --coral: #FF6B57;
+  --lime: #C3E26B;
+  --term-bg: #08090B;
+  --term-ink: #F5F5F4;
+  --term-dim: #9B9CA1;
+  --term-run: #F5A623;
+  --header: rgba(10, 10, 11, 0.82);
+  --wash-o: 14%;
+  --tint-mix: 14%;
+  --well: #0E0F12;
+  --well-shade: rgb(0 0 0 / 0.42);
+  --mt-dim: 68%;
+  /* Project scenes: teal, lime and coral at one OKLCH lightness and chroma (bg L 0.215), so no scene outweighs another. */
+  --scene-teal-bg: #081E19; --scene-teal-ink: #E5F2EE; --scene-teal-lead: #A4BEB7; --scene-teal-kicker: #69DCC5; --scene-teal-rule: #213833; --scene-teal-panel: #112823;
+  --scene-coral-bg: #261411; --scene-coral-ink: #F8EBE9; --scene-coral-lead: #CAB1AC; --scene-coral-kicker: #FFA99A; --scene-coral-rule: #412D2A; --scene-coral-panel: #301D1A;
+  --scene-lime-bg: #171C0B; --scene-lime-ink: #EDF0E5; --scene-lime-lead: #B4BBA6; --scene-lime-kicker: #B8D07D; --scene-lime-rule: #303524; --scene-lime-panel: #202515;
+  --scene-link: #F5A623;
+  color-scheme: dark;
+}
+[data-theme="light"] {
+  --paper: #F7F6F3;      /* Warm Alabaster */
+  --sheet: #FFFFFF;
+  --ink: #141413;
+  --lead: #575652;
+  --rule: #E5E3DD;
+  --rule-strong: #CFCBC2;
+  --accent: #9A4306;     /* Rich Burnt Amber (WCAG AA >= 4.8:1 on paper, well, and wash) */
+  --on-accent: #FFFFFF;
+  --wash: #F6ECE0;
+  --pass: #2F7A2B;
+  --run: #9A4306;
+  --queue: #66686D;
+  --pink: #B8285F;
+  --teal: #0B7A6A;
+  --coral: #B3321E;
+  --lime: #4E680C;
+  --term-bg: #141413;
+  --term-ink: #F5F5F4;
+  --term-dim: #A2A3A0;
+  --term-run: #F5A623;
+  --header: rgba(247, 246, 243, 0.84);
+  --wash-o: 11%;
+  --tint-mix: 8%;
+  --well: #EFECE6;
+  --well-shade: rgb(20 20 19 / 0.06);
+  --mt-dim: 62%;
+  /* Project scenes: teal, lime and coral at one OKLCH lightness and chroma (bg L 0.955), so no scene outweighs another. */
+  --scene-teal-bg: #E4F4F0; --scene-teal-ink: #0C2722; --scene-teal-lead: #435F58; --scene-teal-kicker: #006C5B; --scene-teal-rule: #C4DED7; --scene-teal-panel: #F3FCFA;
+  --scene-coral-bg: #FCECE9; --scene-coral-ink: #301B17; --scene-coral-lead: #6A514C; --scene-coral-kicker: #8A4338; --scene-coral-rule: #EBD1CC; --scene-coral-panel: #FFF8F6;
+  --scene-lime-bg: #EEF2E5; --scene-lime-ink: #1F2411; --scene-lime-lead: #555B46; --scene-lime-kicker: #526318; --scene-lime-rule: #D4DBC5; --scene-lime-panel: #F9FBF4;
+  --scene-link: #9C4508;
+  color-scheme: light;
+}
+
+/* Motion tokens: durations and easing shared by every transition and animation (same in both themes). */
+:root {
+  --ease-out: cubic-bezier(.2, .7, .3, 1);
+  --ease-in-out: cubic-bezier(.45, 0, .3, 1);
+  --duration-fast: 150ms;
+  --duration-base: 300ms;
+  --duration-slow: 600ms;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-sheet: var(--sheet);
+  --color-ink: var(--ink);
+  --color-lead: var(--lead);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-wash: var(--wash);
+  --color-pass: var(--pass);
+  --color-run: var(--run);
+  --color-queue: var(--queue);
+  --color-pink: var(--pink);
+  --color-teal: var(--teal);
+  --color-coral: var(--coral);
+  --color-lime: var(--lime);
+  --color-term-bg: var(--term-bg);
+  --color-term-ink: var(--term-ink);
+  --color-term-dim: var(--term-dim);
+  --color-term-run: var(--term-run);
+  /* Type scale: the only font sizes the site uses (classes text-caption ... text-display). */
+  --text-caption: 13px;
+  --text-small: 14px;
+  --text-body: 15px;
+  --text-large: 16px;
+  --text-title: 18px;
+  --text-h4: 20px;
+  --text-h3: 23px;
+  --text-h2: 28px;
+  --text-h1: 34px;
+  --text-display: 56px;
+  --font-display: 'Baumans', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-script: 'Story Script', 'Kaushan Script', cursive;
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+}
+
+/* Text roles from the design system. Big stats use Baumans; body and labels use Plus Jakarta Sans. */
+@utility t-stat { font-family: var(--font-display); font-size: 36px; font-weight: 400; line-height: 1; font-variant-numeric: tabular-nums lining-nums; }
+@utility t-metric { font-family: var(--font-display); font-size: 26px; font-weight: 400; line-height: 1; font-variant-numeric: tabular-nums lining-nums; }
+@utility t-meta { font-family: var(--font-sans); font-size: 14px; line-height: 1.45; font-variant-numeric: tabular-nums lining-nums; }
+@utility t-label { font-family: var(--font-sans); font-size: 13px; font-weight: 500; line-height: 1.4; font-variant-numeric: tabular-nums lining-nums; }
+@utility t-chip { font-family: var(--font-sans); font-size: 13px; font-weight: 500; line-height: 1.5; font-variant-numeric: tabular-nums lining-nums; }
+
+@layer base {
+  /* scroll-padding keeps anchors and keyboard focus clear of the sticky header. */
+  html { background: var(--paper); accent-color: var(--accent); scrollbar-color: var(--rule-strong) var(--paper); caret-color: var(--accent); scroll-padding-top: 80px; -webkit-tap-highlight-color: color-mix(in srgb, var(--accent) 18%, transparent); }
+  @media (pointer: fine) { html { overscroll-behavior: none; } }
+  a, button, summary { touch-action: manipulation; }
+  body {
+    background: transparent; color: var(--ink);
+    font-family: var(--font-sans); font-size: 16px; line-height: 1.6;
+    -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--accent); color: var(--on-accent); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  :target { scroll-margin-top: 88px; }
+}
+
+@layer components {
+  /* A Home project scene: a full-width band tinted from its project's hue. It re-points the site tokens,
+     so the visuals inside (chart, trace, diagrams) take the scene's colors in both themes. */
+  .scene {
+    background: var(--s-bg); color: var(--s-ink); border-block: 1px solid var(--s-rule);
+    --ink: var(--s-ink); --lead: var(--s-lead); --rule: var(--s-rule); --rule-strong: color-mix(in srgb, var(--s-lead) 45%, var(--s-rule));
+    --sheet: var(--s-panel); --accent: var(--scene-link);
+  }
+  .scene + .scene { border-top: 0; }
+  .scene[data-hue="teal"] { --s-bg: var(--scene-teal-bg); --s-ink: var(--scene-teal-ink); --s-lead: var(--scene-teal-lead); --s-kicker: var(--scene-teal-kicker); --s-rule: var(--scene-teal-rule); --s-panel: var(--scene-teal-panel); }
+  .scene[data-hue="lime"] { --s-bg: var(--scene-lime-bg); --s-ink: var(--scene-lime-ink); --s-lead: var(--scene-lime-lead); --s-kicker: var(--scene-lime-kicker); --s-rule: var(--scene-lime-rule); --s-panel: var(--scene-lime-panel); }
+  .scene[data-hue="coral"] { --s-bg: var(--scene-coral-bg); --s-ink: var(--scene-coral-ink); --s-lead: var(--scene-coral-lead); --s-kicker: var(--scene-coral-kicker); --s-rule: var(--scene-coral-rule); --s-panel: var(--scene-coral-panel); }
+  .scene-kicker { color: var(--s-kicker); }
+  .scene-panel { background: var(--s-panel); border: 1px solid var(--s-rule); }
+
+  /* Rotating phrase in the hero headline; the motion is the emphasis, not a color. */
+  .rot { display: inline-grid; vertical-align: bottom; overflow: hidden; }
+  .rot > span { grid-area: 1/1; white-space: nowrap; opacity: 0; transform: translateY(70%); animation: rot 9s ease-out infinite; }
+  .rot > span:nth-child(2) { animation-delay: 3s; }
+  .rot > span:nth-child(3) { animation-delay: 6s; }
+
+  .ping::after { content: ''; position: absolute; inset: -4px; border-radius: 50%; border: 1.5px solid currentColor; animation: ping 2s ease-out infinite; }
+
+  /* Wiring between diagram nodes: calm packet flow along each wire while on screen. */
+  .conn { --len: 28px; flex: 0 0 36px; position: relative; align-self: center; height: 2px; background: var(--rule-strong); }
+  .conn::after { content: ''; position: absolute; top: -3px; left: 0; width: 8px; height: 8px; border-radius: 50%; background: var(--rule-strong); transform: translateX(calc(var(--len) / 2)); animation: pkt 2.8s linear infinite; }
+  .conn-hot { --len: 48px; background: var(--accent); flex-basis: 56px; }
+  .conn-hot::after { background: var(--accent); }
+  .conn-rev::after { animation-name: pktRev; }
+  @media (max-width: 1023px) {
+    .conn, .conn-hot { --len: 20px; flex: 0 0 28px; width: 2px; height: auto; }
+    .conn::after { top: 0; left: -3px; transform: translateY(calc(var(--len) / 2)); animation-name: pktV; }
+    .conn-rev::after { animation-name: pktVRev; }
+  }
+
+  /* Terminal typing lines (home page career status). */
+  /* A terminal-colored cover shrinks off each line in character steps (transform only), so the
+     text appears typed. Its resting state is scaleX(0): with no animation the text is simply shown. */
+  .tline { position: relative; white-space: pre; width: fit-content; max-width: 100%; }
+  .tline::after { content: ''; position: absolute; inset: 0; background: var(--term-bg); transform-origin: 100% 50%; transform: scaleX(0); animation: typing var(--d) steps(var(--s), jump-none) var(--delay) both; }
+  /* Too narrow for one line per entry: let values wrap and skip the typing effect. */
+  @media (max-width: 520px) { .tline { width: auto; white-space: pre-wrap; padding-left: 12ch; text-indent: -12ch; } .tline::after { display: none; } }
+  .busy-fill { position: absolute; top: 0; bottom: 0; left: 0; width: 35%; border-radius: 2px; background: var(--run); animation: busy 1.8s ease-in-out infinite; }
+  .grow-x { transform-origin: 0 50%; animation: barIn 1.1s ease-out both; }
+  /* Dashed fills (the "in progress" pattern) and the hero grid are SVG masks over a token color,
+     so they follow the theme without CSS gradients. */
+  .dash-run { background: var(--run); mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='1'%3E%3Crect width='4' height='1'/%3E%3C/svg%3E") 0 0 / 7px 100% repeat-x; }
+  /* Vertical dashes on phones, horizontal on wide screens (the wire into the deploy step). */
+  .dash-run-yx { background: var(--run); mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='8'%3E%3Crect width='1' height='4'/%3E%3C/svg%3E") 0 0 / 100% 8px repeat-y; }
+  @media (min-width: 1024px) { .dash-run-yx { mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='1'%3E%3Crect width='4' height='1'/%3E%3C/svg%3E") 0 0 / 7px 100% repeat-x; } }
+
+  /* Article body */
+  .prose-post h2 { font-family: var(--font-display); font-size: 22px; font-weight: 650; line-height: 1.25; margin-top: 44px; color: var(--ink); }
+  .prose-post p { font-size: 17px; line-height: 1.7; color: var(--ink); margin-top: 16px; }
+  .prose-post code { font-family: var(--font-mono); font-size: .95em; background: var(--wash); border-radius: 4px; padding: 1px 5px; }
+  .prose-post pre { font-family: var(--font-mono); font-size: 15px; line-height: 1.6; background: var(--term-bg); color: var(--term-ink); border-radius: 6px; padding: 16px 18px; margin-top: 20px; overflow-x: auto; }
+  .prose-post pre code { background: none; padding: 0; font-size: inherit; color: inherit; }
+  .prose-post h3 { font-family: var(--font-display); font-size: 19px; font-weight: 650; line-height: 1.3; margin-top: 32px; color: var(--ink); }
+  .prose-post ul, .prose-post ol { margin-top: 16px; padding-left: 1.3em; font-size: 17px; line-height: 1.7; color: var(--ink); }
+  .prose-post ul { list-style: disc; } .prose-post ol { list-style: decimal; }
+  .prose-post li + li { margin-top: 6px; }
+  .prose-post li::marker { color: var(--lead); }
+  .prose-post a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  .prose-post a:hover { text-decoration-thickness: 2px; }
+  .prose-post blockquote { margin-top: 20px; border-left: 3px solid var(--accent); padding-left: 16px; color: var(--lead); }
+  .prose-post img { margin-top: 20px; max-width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--rule); }
+  .prose-post table { margin-top: 20px; width: 100%; border-collapse: collapse; font-size: 15px; display: block; overflow-x: auto; }
+  .prose-post th, .prose-post td { border-bottom: 1px solid var(--rule); padding: 8px 12px 8px 0; text-align: left; vertical-align: top; }
+  .prose-post th { font-weight: 600; color: var(--ink); }
+  .prose-post hr { margin-top: 32px; border: 0; border-top: 1px solid var(--rule); }
+
+  /* Collapsible (ui.jsx): on phones, long detail starts closed behind a "Show ..." button.
+     Without JavaScript (no .js on <html>) everything stays open. From 768px up it is always open. */
+  html.js .clps-body { display: none; }
+  html.js .clps[data-open] .clps-body { display: block; }
+  @media (min-width: 768px) {
+    html.js .clps-body { display: block; }
+    .clps-contents, .clps-contents > .clps-body { display: contents !important; }
+  }
+  html:not(.js) .clps-btn { display: none; }
+
+  /* Motion toggle (ui.jsx): show the pause icon while animations run, the play icon once paused. */
+  .motion-off { display: none !important; }
+  [data-motion=off] .motion-on { display: none !important; }
+  [data-motion=off] .motion-off { display: inline-flex !important; }
+  /* Replay on the home career run means nothing while animations are paused. */
+  [data-motion=off] .replay { display: none; }
+
+  .read-progress { position: fixed; top: env(safe-area-inset-top, 0px); left: 0; right: 0; height: 3px; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); z-index: 40; }
+  /* Quiet editorial surface: pure --paper on reading pages; subtle top vignette on Home only behind the 3D terrain. */
+  body { position: relative; }
+  .backdrop-fallback { position: fixed; inset: 0; z-index: -2; pointer-events: none; background: transparent; }
+  .backdrop-fallback[data-page="home"] { background-image: radial-gradient(72% 48% at 62% 14%, color-mix(in srgb, var(--ink) 4%, transparent), transparent 70%); }
+  /* True 3D WebGL2 Career Terrain Hero (Hero.jsx, terrain.js): floats cleanly over backdrop-fallback. */
+  .hero-stage { background: transparent; contain: layout paint; }
+  .hero-fade { background: linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--paper) 38%, transparent) 100%); }
+  .terrain-trail-glow { fill: none; stroke: url(#terrain-trail-grad); stroke-width: 9; stroke-linecap: round; opacity: 0.24; }
+  .terrain-trail-core { fill: none; stroke: url(#terrain-trail-grad); stroke-width: 2.6; stroke-linecap: round; opacity: 0.96; }
+  .terrain-trail-comet { fill: none; stroke: var(--ink); stroke-width: 3.2; stroke-linecap: round; stroke-dasharray: 18 900; animation: trailComet 5.4s linear infinite; opacity: 0.9; }
+  .terrain-trail-flight { fill: none; stroke: var(--accent); stroke-width: 1.9; stroke-dasharray: 4 5; opacity: 0.78; }
+  .terrain-trail-future { fill: none; stroke: var(--ink); stroke-width: 1.3; stroke-dasharray: 2 6; opacity: 0.25; }
+  @keyframes trailComet { from { stroke-dashoffset: 918; } to { stroke-dashoffset: 0; } }
+  .hero-pin { left: 0; top: 0; max-width: 280px; text-decoration: none; text-shadow: 0 1px 8px var(--paper); transition: opacity .45s var(--ease-out); }
+  .hero-pin-inner-right { display: block; transform: translate(14px, 12px); padding: 7px 11px; border-left: 2px solid color-mix(in srgb, var(--wc) 48%, transparent); border-radius: 7px; background: color-mix(in srgb, var(--paper) 88%, transparent); transition: background-color .4s var(--ease-out), border-color .4s var(--ease-out), transform .4s var(--ease-out), box-shadow .4s var(--ease-out); }
+  .hero-pin-inner-left { display: block; transform: translate(calc(-100% - 36px), -92%); text-align: right; padding: 7px 11px; border-right: 2px solid color-mix(in srgb, var(--wc) 48%, transparent); border-radius: 7px; background: color-mix(in srgb, var(--paper) 88%, transparent); transition: background-color .4s var(--ease-out), border-color .4s var(--ease-out), transform .4s var(--ease-out), box-shadow .4s var(--ease-out); }
+  [data-theme="light"] .hero-pin-inner-right,
+  [data-theme="light"] .hero-pin-inner-left { background: color-mix(in srgb, var(--sheet) 88%, transparent); }
+  .hero-pin-sub { display: none; }
+  .hero-pin[data-state="active"] .hero-pin-sub,
+  .hero-pin:hover .hero-pin-sub,
+  .hero-pin:focus-visible .hero-pin-sub { display: block; }
+  .hero-pin[data-state="active"] .hero-pin-inner-right { border-left-color: var(--wc); background: color-mix(in srgb, var(--wc) 11%, color-mix(in srgb, var(--paper) 94%, transparent)); box-shadow: 0 10px 28px color-mix(in srgb, var(--wc) 16%, transparent); transform: translate(14px, 8px); }
+  .hero-pin[data-state="active"] .hero-pin-inner-left { border-right-color: var(--wc); background: color-mix(in srgb, var(--wc) 11%, color-mix(in srgb, var(--paper) 94%, transparent)); box-shadow: 0 10px 28px color-mix(in srgb, var(--wc) 16%, transparent); transform: translate(calc(-100% - 36px), -96%); }
+  [data-theme="light"] .hero-pin[data-state="active"] .hero-pin-inner-right,
+  [data-theme="light"] .hero-pin[data-state="active"] .hero-pin-inner-left { background: color-mix(in srgb, var(--wc) 5%, color-mix(in srgb, var(--sheet) 96%, transparent)); }
+  .hero-pin[data-state="active"] strong { color: var(--wc); }
+  .hero-pin-arrow { display: inline-block; opacity: 0.45; transition: transform .2s var(--ease-out), opacity .2s var(--ease-out); }
+  .hero-pin:hover, .hero-pin:focus-visible { opacity: 1 !important; z-index: 10; }
+  .hero-pin:hover strong, .hero-pin:focus-visible strong { color: var(--wc); }
+  .hero-pin:hover .hero-pin-arrow, .hero-pin:focus-visible .hero-pin-arrow { opacity: 1; transform: translate(2px, -2px); }
+  .hero-tool { display: inline-flex; align-items: center; gap: 4.5px; padding: 2px 7px; border-radius: 5px; border: 1px solid color-mix(in srgb, var(--wc) 42%, var(--rule)); background: color-mix(in srgb, var(--wc) 10%, var(--paper)); font-family: var(--font-mono); font-size: 11px; line-height: 1.45; color: var(--ink); text-shadow: none; }
+  .hero-tool-ico { width: 12.5px; height: 12.5px; flex-shrink: 0; color: var(--wc); }
+  .dock-badges { animation: pageIn .28s var(--ease-out) both; }
+  /* Milestone SVG scene highlight & pulsing beacon ring when the climber arrives. */
+  .wp-scene { transition: opacity .45s var(--ease-out); }
+  .wp-scene[data-state="queued"] { opacity: 0.36; }
+  .wp-scene[data-state="done"] { opacity: 0.94; }
+  .wp-scene[data-state="active"] { opacity: 1; }
+  .wp-art { transform-box: fill-box; transform-origin: center bottom; transition: transform .45s var(--ease-out), filter .45s var(--ease-out); }
+  .wp-scene[data-state="active"] .wp-art { transform: translateY(-4px) scale(1.08); }
+  .wp-beacon { fill: none; stroke: var(--wc); stroke-width: 1.8; opacity: 0; transform-box: fill-box; transform-origin: center; }
+  .wp-scene[data-state="active"] .wp-beacon { animation: wpBeacon 1.6s ease-out infinite; }
+  @keyframes wpBeacon { 0% { transform: scale(0.8); opacity: 0.9; } 100% { transform: scale(2.8); opacity: 0; } }
+  /* Articulated hero climber gait (mirrors CareerWalk below: only swings while moving between stops). */
+  .climber .climber-leg { transform-origin: 0px -8px; }
+  .climber .climber-arm { transform-origin: 0px -15px; }
+  .climber[data-walking="true"] .climber-leg-a,
+  .climber[data-walking="true"] .climber-arm-b { animation: swing .19s ease-in-out infinite alternate; }
+  .climber[data-walking="true"] .climber-leg-b,
+  .climber[data-walking="true"] .climber-arm-a { animation: swing .19s ease-in-out infinite alternate-reverse; }
+  .climber[data-walking="true"] .climber-body { animation: bob .19s ease-in-out infinite alternate; }
+  /* Hero SVG stop visuals are driven by rAF in entry-client.jsx; only the active stop bobs. */
+  .tr-bob { animation: float 2s ease-in-out infinite alternate; }
+  .wp-scene:not([data-state="active"]) .tr-bob { animation: none; }
+  /* Subtle opacity-only scroll reveal (no translateY jump/zag while scrolling past the hero). */
+  @media (prefers-reduced-motion: no-preference) {
+    html.js:not([data-motion=off]) main section[data-reveal] { opacity: 0; transition: opacity .48s var(--ease-out); }
+    html.js:not([data-motion=off]) main section[data-reveal="in"] { opacity: 1; }
+  }
+  /* Quiet editorial rail: pure 1px hairline rule so content sits directly on --paper. */
+  .glass-card { position: relative; contain: layout style; overflow: visible; border-left: 1px solid var(--rule); padding-left: 1.5rem; background: none; transition: border-color var(--duration-base) var(--ease-out); }
+  [data-theme=light] .glass-card { border-left-color: var(--rule-strong); background: none; }
+  @media (max-width: 767px) {
+    .glass-card, [data-theme=light] .glass-card { border-left: 0; padding-left: 0; background: none; }
+  }
+  /* Open-flow terminal rail: left signal line + rightward fade, zero 4-sided box. */
+  .term-window { border-left: 2px solid color-mix(in srgb, var(--accent) 65%, var(--rule-strong)); padding-left: 1.25rem; background: linear-gradient(90deg, color-mix(in srgb, var(--term-bg) 84%, transparent) 0%, color-mix(in srgb, var(--term-bg) 42%, transparent) 72%, transparent 100%); color: var(--term-ink); }
+  [data-theme=light] .term-window { --term-ink: var(--ink); --term-dim: var(--lead); --term-run: var(--accent); border-left-color: var(--accent); border-top: 1px solid color-mix(in srgb, var(--ink) 10%, transparent); background: linear-gradient(90deg, color-mix(in srgb, var(--ink) 7%, var(--well)) 0%, color-mix(in srgb, var(--well) 65%, transparent) 72%, transparent 100%); }
+  .term-bar { display: flex; align-items: center; justify-content: space-between; padding: 6px 0 10px; border-bottom: 1px solid color-mix(in srgb, var(--term-ink) 12%, transparent); font-family: var(--font-mono); font-size: var(--text-caption); color: var(--term-dim); }
+  .term-dots { display: inline-flex; gap: 5px; }
+  .term-dots i { display: block; width: 9px; height: 9px; border-radius: 50%; background: color-mix(in srgb, var(--term-ink) 24%, transparent); }
+  .term-row:hover { background: color-mix(in srgb, var(--term-ink) 7%, transparent); }
+  /* About What inspires me header watermark (About.jsx): spans full remaining width beside title, revealed only on section hover. */
+  .inari-wm-aside { flex: 1 1 auto; justify-content: space-between; align-items: center; padding-left: clamp(16px, 3vw, 40px); font-size: clamp(26px, 3.8vw, 46px); line-height: 1; color: color-mix(in srgb, var(--ink) 22%, transparent); opacity: 0; transform: translateY(3px); transition: opacity .38s var(--ease-out), transform .38s var(--ease-out); }
+  [data-theme="light"] .inari-wm-aside { color: color-mix(in srgb, var(--ink) 24%, transparent); }
+  #inspiration:hover .inari-wm-aside, #inspiration:focus-within .inari-wm-aside { opacity: 1; transform: none; }
+
+  /* Sticky in-page sub-nav (Work): transparent at rest, frosted glass only once stuck under header. */
+  nav[data-spy][data-stuck] { background: var(--header); border-color: var(--rule); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+
+  /* Unified quiet diagram stage: flat --sheet surface with 1px rule and 2px accent rail (no corner glows). */
+  .well { border: 1px solid var(--rule); border-left: 2px solid color-mix(in srgb, var(--accent) 55%, var(--rule-strong)); border-radius: 0 8px 8px 0; background: var(--sheet); }
+  [data-theme=light] .well { border-left-color: color-mix(in srgb, var(--accent) 75%, var(--rule-strong)); background: var(--sheet); }
+  /* CAD / spec-sheet blueprint framing for ADR architecture diagrams (CaseStudy.jsx): crisp 16px grid on flat --sheet. */
+  .blueprint-well {
+    border: 1px solid var(--rule);
+    border-left: 2px solid color-mix(in srgb, var(--accent) 70%, var(--rule-strong));
+    background-color: var(--sheet);
+    background-image:
+      linear-gradient(to right, color-mix(in srgb, var(--ink) 3.5%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in srgb, var(--ink) 3.5%, transparent) 1px, transparent 1px);
+    background-size: 16px 16px;
+  }
+  [data-theme=light] .blueprint-well {
+    background-color: var(--sheet);
+    background-image:
+      linear-gradient(to right, color-mix(in srgb, var(--ink) 4%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in srgb, var(--ink) 4%, transparent) 1px, transparent 1px);
+    background-size: 16px 16px;
+  }
+  .blueprint-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px solid color-mix(in srgb, var(--rule) 85%, transparent); font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.04em; color: var(--lead); }
+
+  /* Motifs (Backdrop.jsx): labelled diagrams placed in the layout. Lines in ink, one highlight in --hi. */
+  .motif { color: color-mix(in srgb, var(--ink) 50%, transparent); }
+  /* Stepped diagrams: one prerendered frame per step, stacked; the frame matching data-step shows. */
+  /* !important: a display utility (block, flex) on a diagram would otherwise unstack its frames. */
+  .motif { display: grid !important; grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+  /* Step change: the new frame fades in on top while the old one stays fully drawn underneath, then
+     drops out. The parts both frames share never change, so static lines don't dim or pulse. */
+  .mt-f { grid-area: 1 / 1; min-width: 0; min-height: 0; opacity: 0; visibility: hidden; transition: opacity 0s linear .35s, visibility 0s linear .35s; }
+  .motif:not([data-steps]) > .mt-f,
+  .motif[data-step="0"] > .mt-f[data-k="0"],
+  .motif[data-step="1"] > .mt-f[data-k="1"],
+  .motif[data-step="2"] > .mt-f[data-k="2"],
+  .motif[data-step="3"] > .mt-f[data-k="3"],
+  .motif[data-step="4"] > .mt-f[data-k="4"],
+  .motif[data-step="5"] > .mt-f[data-k="5"],
+  .motif[data-step="6"] > .mt-f[data-k="6"],
+  .motif[data-step="7"] > .mt-f[data-k="7"] { z-index: 1; opacity: 1; visibility: visible; transition: opacity .35s var(--ease-out); }
+  .motif svg { display: block; width: 100%; height: 100%; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .mt-text { fill: color-mix(in srgb, var(--ink) 88%, transparent); stroke: none; font: 500 13px var(--font-sans); }
+  .mt-sm { font-family: var(--font-mono); font-weight: 400; font-size: 11px; }
+  .mt-dim { fill: color-mix(in srgb, var(--ink) var(--mt-dim), transparent); }
+  .mt-hi { fill: var(--hi); }
+  .mt-box { fill: color-mix(in srgb, var(--ink) 4%, transparent); }
+  .mt-box-hi { stroke: var(--hi); fill: color-mix(in srgb, var(--hi) 16%, transparent); }
+  .mt-dash { stroke-dasharray: 4 3; }
+  .mt-faint { stroke: color-mix(in srgb, var(--ink) 26%, transparent); }
+  .mt-chip { stroke: color-mix(in srgb, var(--hi) 60%, transparent); fill: color-mix(in srgb, var(--hi) 14%, transparent); }
+  .mt-dot { fill: var(--hi); stroke: none; transition: opacity .3s; }
+  .mt-gone { opacity: 0; }
+  .mt-pass { fill: var(--pass); stroke: none; }
+  .mt-on { stroke: var(--sheet); stroke-width: 2; fill: none; }
+  .mt-track { stroke: color-mix(in srgb, var(--hi) 25%, transparent); stroke-width: 2.5; }
+  .mt-spin { stroke: var(--hi); stroke-width: 2.5; transform-origin: 0px 0px; animation: mtSpin 1s linear infinite; }
+  .mt-wait { stroke: var(--queue); stroke-dasharray: 3 3; }
+  .mt-line-hi { stroke: var(--hi); stroke-width: 2; }
+  .mt-move { transition: transform .9s cubic-bezier(.45, 0, .3, 1); }
+  .mt-wire { stroke: color-mix(in srgb, var(--ink) 32%, transparent); stroke-width: .8; }
+  .mt-feature { stroke: var(--hi); stroke-width: 1.6; fill: color-mix(in srgb, var(--hi) 14%, transparent); }
+  .mt-scan { stroke: var(--hi); stroke-width: 2; animation: mtScan 4s ease-in-out infinite alternate; }
+  .mt-outline { stroke: color-mix(in srgb, var(--ink) 75%, transparent); stroke-width: 1.8; }
+  .mt-wall { stroke: color-mix(in srgb, var(--ink) 62%, transparent); stroke-width: 3.5; }
+  .mt-chipsolid { fill: var(--paper); stroke: color-mix(in srgb, var(--ink) 55%, transparent); }
+  /* Elevated schematic cards, hardware details, waveforms and VLM scene fills inside diagrams. */
+  .mt-card { fill: var(--sheet); stroke: var(--rule-strong); stroke-width: 1.4; }
+  .mt-card-hi { fill: color-mix(in srgb, var(--hi) 12%, var(--sheet)); stroke: var(--hi); stroke-width: 1.8; }
+  .mt-head { fill: color-mix(in srgb, var(--ink) 6%, var(--sheet)); stroke: none; }
+  .mt-head-hi { fill: color-mix(in srgb, var(--hi) 18%, var(--sheet)); stroke: none; }
+  .mt-gpu { fill: color-mix(in srgb, var(--ink) 8%, var(--paper)); stroke: var(--rule-strong); stroke-width: 1.4; }
+  .mt-gpu-hi { fill: color-mix(in srgb, var(--hi) 14%, var(--paper)); stroke: var(--hi); stroke-width: 1.6; }
+  .mt-wave { stroke: color-mix(in srgb, var(--ink) 42%, transparent); stroke-width: 1.5; fill: none; }
+  .mt-wave-hi { stroke: var(--hi); stroke-width: 2; fill: none; }
+  .mt-bus { fill: color-mix(in srgb, var(--ink) 7%, var(--sheet)); stroke: var(--rule-strong); stroke-width: 1.2; }
+  .mt-bus-hi { fill: color-mix(in srgb, var(--hi) 22%, var(--sheet)); stroke: var(--hi); stroke-width: 1.6; }
+  .mt-cursor { stroke: var(--hi); stroke-width: 1.5; stroke-dasharray: 3 3; }
+  .mt-scene-sky { fill: color-mix(in srgb, var(--teal) 18%, var(--sheet)); stroke: none; }
+  .mt-scene-sun { fill: color-mix(in srgb, var(--accent) 75%, var(--sheet)); stroke: none; }
+  .mt-scene-mtn { fill: color-mix(in srgb, var(--coral) 34%, var(--sheet)); stroke: none; }
+  .mt-scene-mtn2 { fill: color-mix(in srgb, var(--ink) 22%, var(--sheet)); stroke: none; }
+  .mt-tok-0 { fill: color-mix(in srgb, var(--teal) 26%, var(--sheet)); stroke: var(--teal); stroke-width: 1.2; }
+  .mt-tok-1 { fill: color-mix(in srgb, var(--accent) 28%, var(--sheet)); stroke: var(--accent); stroke-width: 1.2; }
+  .mt-tok-2 { fill: color-mix(in srgb, var(--coral) 26%, var(--sheet)); stroke: var(--coral); stroke-width: 1.2; }
+  .mt-tok-3 { fill: color-mix(in srgb, var(--lime) 24%, var(--sheet)); stroke: var(--lime); stroke-width: 1.2; }
+  .mt-head-shade { fill: color-mix(in srgb, var(--hi) 10%, var(--sheet)); stroke: none; }
+  .mt-wire-dense { stroke: color-mix(in srgb, var(--hi) 42%, var(--ink)); stroke-width: 0.7; }
+  .mt-lm { fill: var(--hi); stroke: none; }
+  /* Interactive step pills below stepped diagrams (Diagrams.jsx, MotifSteps). */
+  .mt-steps { display: flex; flex-wrap: wrap; gap: 6px; }
+  .mt-step-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 3px 10px; border-radius: 9999px; border: 1px solid var(--rule-strong); background: var(--sheet); color: var(--lead); font-family: var(--font-sans); font-size: var(--text-caption); font-weight: 500; cursor: pointer; transition: border-color var(--duration-fast), color var(--duration-fast), background-color var(--duration-fast); }
+  .mt-step-btn:hover { border-color: var(--hi, var(--accent)); color: var(--ink); }
+  .mt-step-btn[aria-pressed="true"] { border-color: var(--hi, var(--accent)); background: color-mix(in srgb, var(--hi, var(--accent)) var(--tint-mix), var(--sheet)); color: var(--hi, var(--accent)); }
+  .mt-step-num { font-family: var(--font-mono); font-size: 0.9em; opacity: 0.75; }
+  /* Work page Career Option B: horizontal glowing SVG git log --graph (CareerChart.jsx). */
+  .git-grid { stroke: color-mix(in srgb, var(--ink) 7%, transparent); stroke-width: 1; }
+  .git-axis { stroke: var(--rule-strong); stroke-width: 1; }
+  .git-year { fill: var(--lead); font: 500 11px var(--font-mono); }
+  .git-rail { fill: none; stroke: var(--gc, var(--accent)); stroke-width: 2.8; stroke-linecap: round; }
+  .git-rail-dash { stroke-dasharray: 6 5; stroke-width: 2; opacity: 0.78; filter: none; }
+  .git-pill { fill: color-mix(in srgb, var(--gc, var(--accent)) 14%, var(--sheet)); stroke: color-mix(in srgb, var(--gc, var(--accent)) 55%, var(--rule)); stroke-width: 1; }
+  .git-pill-txt { fill: var(--gc, var(--accent)); font: 500 10.5px var(--font-mono); }
+  .git-hit { fill: transparent; }
+  .git-dot { fill: var(--sheet); stroke: var(--gc, var(--accent)); stroke-width: 3; transition: transform .18s var(--ease-out), fill .18s; transform-box: fill-box; transform-origin: center; }
+  .git-dot-pr { fill: var(--paper); stroke: var(--gc, var(--accent)); stroke-width: 2.2; stroke-dasharray: 3 2.5; transition: transform .18s var(--ease-out); transform-box: fill-box; transform-origin: center; }
+  .git-node-link:hover .git-dot, .git-node-link:focus-visible .git-dot { fill: var(--gc, var(--accent)); transform: scale(1.22); }
+  .git-node-link:hover .git-dot-pr, .git-node-link:focus-visible .git-dot-pr { transform: scale(1.18); }
+  .git-lbl-yr { fill: var(--gc, var(--accent)); font: 600 10.5px var(--font-mono); }
+  .git-lbl-t { fill: var(--ink); font: 500 12px var(--font-sans); }
+  /* Work page CareerRun stage graphics (components/work/Stages.jsx). */
+  .stage-svg { position: relative; z-index: 1; display: block; width: 100%; height: auto; overflow: visible; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .st-g-faint { stroke: color-mix(in srgb, var(--ink) 16%, transparent); stroke-width: 1.2; }
+  .st-g-line { stroke: color-mix(in srgb, var(--accent) 55%, var(--ink)); stroke-width: 1.6; }
+  .st-g-hi { stroke: var(--accent); stroke-width: 2; }
+  .st-g-glow { stroke: var(--accent); stroke-width: 2.1; }
+  .st-g-fill { fill: color-mix(in srgb, var(--accent) 16%, transparent); stroke: var(--accent); stroke-width: 1.5; }
+  .st-g-dot { fill: var(--accent); stroke: none; }
+  .st-g-txt { fill: color-mix(in srgb, var(--ink) 86%, transparent); stroke: none; font: 500 11px var(--font-sans); }
+  .st-g-dim { fill: color-mix(in srgb, var(--ink) 56%, transparent); stroke: none; font: 400 10.5px var(--font-mono); }
+  .st-g-big { fill: var(--accent); stroke: none; font: 600 18px var(--font-sans); }
+  .st-g-pulse { stroke: var(--accent); stroke-width: 2.4; stroke-dasharray: 14 140; animation: stPulse 2.8s linear infinite; }
+  .st-g-pulse-2 { animation-delay: -0.95s; }
+  .st-g-pulse-3 { animation-delay: -1.9s; }
+  .st-g-ripple { stroke: var(--accent); stroke-width: 1.4; transform-box: fill-box; transform-origin: center; animation: stRipple 2.8s ease-out infinite; }
+  .st-g-orbit { stroke: color-mix(in srgb, var(--accent) 42%, transparent); stroke-width: 1.2; stroke-dasharray: 4 5; transform-box: fill-box; transform-origin: center; animation: mtSpin 28s linear infinite; }
+  .st-g-fan { transform-box: fill-box; transform-origin: center; animation: mtSpin 5.5s linear infinite; }
+  .st-g-pull { stroke: var(--accent); stroke-width: 2.6; stroke-dasharray: 10 90; animation: stPull 2s linear infinite; }
+  @keyframes stPulse { from { stroke-dashoffset: 154; } to { stroke-dashoffset: 0; } }
+  @keyframes stPull { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 100; } }
+  @keyframes stRipple { 0% { transform: scale(0.75); opacity: 0.85; } 100% { transform: scale(1.65); opacity: 0; } }
+  /* Stage color helpers for SVG: set --sc on a group, then fill or stroke with it. */
+  .sc-fill { fill: var(--sc, var(--accent)); }
+  .sc-stroke { stroke: var(--sc, var(--accent)); }
+  .sc-wash { fill: color-mix(in srgb, var(--sc, var(--accent)) 20%, var(--sheet)); }
+  /* Career walk (home page): a line-art character walks the career run. Transforms only. */
+  .walk-pos { transition-property: transform; transition-timing-function: cubic-bezier(.45, 0, .3, 1); }
+  .walk-fill { transform-box: fill-box; transform-origin: 0 50%; transition: transform .75s cubic-bezier(.45, 0, .3, 1); }
+  .prop-pop { transform-box: fill-box; transform-origin: 50% 100%; animation: pop .45s cubic-bezier(.3, 1.6, .5, 1) both; }
+  .prop-pop.float { animation: pop .45s cubic-bezier(.3, 1.6, .5, 1) both, float 3.2s ease-in-out .6s infinite alternate; }
+  .walker .leg { transform-origin: 0px -18px; }
+  .walker .arm { transform-origin: 0px -34px; }
+  .walking .leg-a, .walking .arm-b { animation: swing .19s ease-in-out infinite alternate; }
+  .walking .leg-b, .walking .arm-a { animation: swing .19s ease-in-out infinite alternate-reverse; }
+  .walking .bob { animation: bob .19s ease-in-out infinite alternate; }
+  .tassel { transform-origin: 0px -2px; animation: sway 2.8s ease-in-out infinite alternate; }
+  .door-glow { animation: glow 1.6s ease-in-out infinite alternate; }
+  .hop { animation: hop .5s cubic-bezier(.3, 0, .5, 1) both; }
+  .sign-flip { transform-box: fill-box; transform-origin: 50% 50%; animation: flip .6s ease-in-out both; }
+  /* On phones the scene is drawn small, so the character, props and door are scaled up in place. */
+  .walker, .stop-ico, .door, .sign { transform-origin: 0px 0px; }
+  @media (max-width: 640px) { .walker { transform: scale(1.5); } .door { transform: scale(1.3); } .stop-ico { transform: scale(1.4); } .sign { transform: scale(1.3); } }
+  /* A step marker that just passed. */
+  .pop { animation: pop .45s cubic-bezier(.3,1.6,.5,1) both; }
+
+  /* Looping animations stop while their element is off screen (set from entry-client.jsx). */
+  [data-paused], [data-paused]::before, [data-paused]::after, [data-paused] * { animation-play-state: paused !important; }
+}
+
+@keyframes rot { 0% { opacity: 0; transform: translateY(70%); } 5% { opacity: 1; transform: none; } 30% { opacity: 1; transform: none; } 35% { opacity: 0; transform: translateY(-70%); } 100% { opacity: 0; transform: translateY(-70%); } }
+@keyframes ping { 0% { transform: scale(.5); opacity: .9; } 100% { transform: scale(1.8); opacity: 0; } }
+@keyframes blink { 50% { opacity: .25; } }
+@keyframes qpulse { 50% { border-color: var(--run); } }
+@keyframes swing { from { transform: rotate(-24deg); } to { transform: rotate(24deg); } }
+@keyframes bob { from { transform: translateY(0); } to { transform: translateY(-3px); } }
+@keyframes float { from { transform: translateY(0); } to { transform: translateY(-4px); } }
+@keyframes sway { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+@keyframes glow { from { opacity: .35; } to { opacity: 1; } }
+@keyframes hop { 0%, 100% { transform: translateY(0); } 45% { transform: translateY(-14px); } }
+@keyframes flip { 0% { transform: scaleX(1); } 50% { transform: scaleX(-1); } 100% { transform: scaleX(1); } }
+@keyframes mtSpin { to { transform: rotate(360deg); } }
+@keyframes mtScan { from { transform: translateY(20px); } to { transform: translateY(180px); } }
+@keyframes pop { from { transform: scale(.4); opacity: .3; } to { transform: scale(1); opacity: 1; } }
+@keyframes typing { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+@keyframes busy { 0% { transform: translateX(-100%); } 100% { transform: translateX(286%); } }
+@keyframes barIn { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes pkt { from { transform: translateX(0); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } to { transform: translateX(var(--len)); opacity: 0; } }
+@keyframes pktRev { from { transform: translateX(var(--len)); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } to { transform: translateX(0); opacity: 0; } }
+@keyframes pktV { from { transform: translateY(0); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } to { transform: translateY(var(--len)); opacity: 0; } }
+@keyframes pktVRev { from { transform: translateY(var(--len)); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } to { transform: translateY(0); opacity: 0; } }
+@keyframes grow { to { transform: scaleX(1); } }
+@supports (animation-timeline: scroll()) {
+  .read-progress { animation: grow linear both; animation-timeline: scroll(root); }
+}
+
+/* Reduced motion, or the visitor pressed pause: every animation stops at its resting state. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .rot > span { opacity: 0 !important; transform: none !important; }
+  .rot > span:first-child { opacity: 1 !important; }
+}
+[data-motion=off] *, [data-motion=off] *::before, [data-motion=off] *::after { animation: none !important; }
+[data-motion=off] .rot > span { opacity: 0 !important; transform: none !important; }
+[data-motion=off] .rot > span:first-child { opacity: 1 !important; }
+
+@layer components {
+  /* The ⌘K jump box (palette.js). */
+  .palette { margin: 12vh auto auto; width: min(560px, calc(100vw - 32px)); padding: 0; border: 1px solid var(--rule-strong); border-radius: 10px; background: var(--sheet); color: var(--ink); }
+  .palette::backdrop { background: color-mix(in srgb, var(--paper) 70%, transparent); }
+  .palette-box { display: flex; flex-direction: column; max-height: min(520px, 70vh); }
+  .palette input { width: 100%; border: 0; border-bottom: 1px solid var(--rule); background: transparent; color: var(--ink); padding: 16px 18px; font: 400 16px var(--font-sans); outline: none; }
+  .palette input::placeholder { color: var(--lead); }
+  .palette-list { overflow-y: auto; padding: 6px 6px 12px; scroll-padding-block: 6px; }
+  .palette-item { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; padding: 8px 12px; border-radius: 6px; cursor: pointer; }
+  .palette-item[aria-selected="true"] { background: var(--wash); }
+  .palette-item[aria-selected="true"] .palette-title { color: var(--accent); }
+  .palette-title { font-size: 15px; line-height: 1.3; }
+  .palette-kind { flex-shrink: 0; font-size: 13px; color: var(--lead); }
+  .palette-empty { padding: 14px 12px; font-size: 14px; color: var(--lead); }
+  .palette-hint { border-top: 1px solid var(--rule); padding: 10px 18px; font-size: 13px; color: var(--lead); }
+}
+
+/* Page-to-page cross-fade in browsers that support it; the header stays put. Off for reduced motion
+   and when animations are paused. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  header { view-transition-name: site-header; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .22s; }
+  ::view-transition-group(project-sheet) { animation-duration: .42s; animation-timing-function: cubic-bezier(.22, 1, .36, 1); }
+  ::view-transition-old(project-sheet), ::view-transition-new(project-sheet) { height: 100%; object-fit: contain; }
+}
+html[data-motion=off]::view-transition-group(*), html[data-motion=off]::view-transition-old(*), html[data-motion=off]::view-transition-new(*) { animation: none !important; }
+
+/* Monochrome-restrained Projects Index + Shared-Element Zoom Sheet (Projects.jsx, entry-client.jsx). */
+@layer components {
+  .project-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    text-align: left;
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--sheet) 76%, transparent);
+    transition: border-color .28s var(--ease-out), background-color .28s var(--ease-out), transform .36s var(--ease-out);
+    cursor: pointer;
+  }
+  .project-card:hover, .project-card:focus-visible {
+    border-color: var(--rule-strong);
+    background: color-mix(in srgb, var(--sheet) 96%, transparent);
+    transform: translateY(-2px);
+  }
+  .project-card-preview {
+    border-top: 1px solid color-mix(in srgb, var(--rule) 80%, transparent);
+    background: color-mix(in srgb, var(--paper) 65%, transparent);
+  }
+  /* Calm monochrome restraint inside the index preview: mute bright SVG highlights until zoomed. */
+  .project-card-preview .motif {
+    --hi: var(--ink);
+    color: color-mix(in srgb, var(--ink) 56%, transparent);
+  }
+  .project-card-preview .mt-card-hi,
+  .project-card-preview .mt-box-hi,
+  .project-card-preview .mt-gpu-hi,
+  .project-card-preview .mt-bus-hi {
+    fill: color-mix(in srgb, var(--ink) 7%, var(--sheet));
+    stroke: var(--rule-strong);
+  }
+  .project-card-preview .mt-tok-0,
+  .project-card-preview .mt-tok-1,
+  .project-card-preview .mt-tok-2,
+  .project-card-preview .mt-tok-3 {
+    fill: color-mix(in srgb, var(--ink) 8%, var(--sheet));
+    stroke: var(--rule-strong);
+  }
+  .project-card-arrow {
+    transition: transform .25s var(--ease-out), color .25s var(--ease-out);
+  }
+  .project-card:hover .project-card-arrow,
+  .project-card:focus-visible .project-card-arrow {
+    transform: translateX(4px);
+    color: var(--ink);
+  }
+  .project-sheet {
+    margin: auto;
+    width: min(980px, calc(100vw - 24px));
+    max-height: min(90vh, 920px);
+    padding: 0;
+    border: 1px solid var(--rule-strong);
+    border-radius: 12px;
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow: 0 28px 80px rgb(0 0 0 / 0.45);
+    overflow: hidden;
+  }
+  .project-sheet::backdrop {
+    background: color-mix(in srgb, var(--paper) 82%, transparent);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  .project-sheet-inner {
+    display: flex;
+    flex-direction: column;
+    max-height: min(90vh, 920px);
+  }
+  .project-sheet-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--rule);
+    background: color-mix(in srgb, var(--sheet) 92%, transparent);
+  }
+  .project-sheet-body {
+    overflow-y: auto;
+    padding: 20px 24px 32px;
+    overscroll-behavior: contain;
+  }
+  /* Inside the zoomed sheet, let the article breathe without an extra outer left-spine card. */
+  .project-sheet-body .glass-card {
+    border-left: 0;
+    padding-left: 0;
+    padding-right: 0;
+    background: none;
+  }
+  .project-sheet-body .glass-card::before {
+    display: none;
+  }
+  @media (min-width: 768px) {
+    .project-sheet-bar { padding: 16px 28px; }
+    .project-sheet-body { padding: 28px 32px 36px; }
+  }
+  html:not(.js) [data-project-grid] { display: none; }
+  html:not(.js) [data-project-vault] { display: flex !important; flex-direction: column; gap: 2rem; }
+
+  /* Interactive WebGL2 FLAME vs. GNM 3D head viewer (Projects.jsx, head-viewer.js): flat studio stage. */
+  .head-viewer-stage,
+  .head-preview-stage {
+    background: var(--sheet);
+  }
+  [data-theme="light"] .head-viewer-stage,
+  [data-theme="light"] .head-preview-stage {
+    background: var(--well);
+  }
+  .head-viewer-canvas {
+    cursor: grab;
+    touch-action: pan-y;
+    outline: none;
+  }
+  .head-viewer-canvas[data-dragging="1"] {
+    cursor: grabbing;
+  }
+  .head-mode-btn {
+    min-height: 30px;
+    padding: 0 12px;
+    border-radius: 5px;
+    font-family: var(--font-mono);
+    font-size: var(--text-caption);
+    font-weight: 500;
+    color: var(--lead);
+    cursor: pointer;
+    transition: background-color var(--duration-fast), color var(--duration-fast);
+  }
+  .head-mode-btn:hover {
+    color: var(--ink);
+  }
+  .head-mode-btn[aria-pressed="true"] {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  /* Direct-manipulation Photo <-> 3D Clay split-wipe curtain (SmirkSpecimenStrip). */
+  .smirk-wipe-top { clip-path: inset(0 calc(100% - var(--wipe, 50%)) 0 0); }
+  .smirk-wipe-line { left: var(--wipe, 50%); transform: translateX(-50%); }
+  .smirk-wipe-stage:has(.smirk-wipe-range:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* Interactive RISC-V cycle scrubber (RiscvTraceStrip). */
+  .riscv-cycle-btn:hover { color: var(--ink); border-color: var(--rule); }
+  .riscv-cycle-btn[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .riscv-cell[data-active="1"] { border-color: color-mix(in srgb, var(--accent) 70%, transparent); background: color-mix(in srgb, var(--accent) 12%, var(--sheet)); color: var(--accent); font-weight: 600; }
+
+}
+
+/* Each page's content fades and rises in as it loads (every browser, no JavaScript, no delay to
+   navigation). Off under reduced motion and when animations are paused. */
+@keyframes pageIn { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion=off]) main { animation: pageIn .24s var(--ease-out) backwards; }
+}
+
+/* ---- Overrides. These stay outside the layers on purpose: they must win over the utility classes
+   on the same element (bg-sheet, border-rule on cards). Keep this list short. ---- */
+/* Tinted surfaces: a soft wash of the local accent (set by tone() on the element or a parent).
+   Unlayered, so they win over the bg-sheet and border-rule utilities on cards. */
+.tint { background-color: color-mix(in srgb, var(--accent) 10%, var(--sheet)); border-color: color-mix(in srgb, var(--accent) 34%, var(--rule)); }
+/* tint-soft leaves the top border alone, so a colored top rule (border-t-accent) still shows. */
+.tint-soft { background-color: color-mix(in srgb, var(--accent) 5%, var(--sheet)); border-left-color: color-mix(in srgb, var(--accent) 22%, var(--rule)); border-right-color: color-mix(in srgb, var(--accent) 22%, var(--rule)); border-bottom-color: color-mix(in srgb, var(--accent) 22%, var(--rule)); }
+a.tint:hover, a.tint:focus-visible, a.tint-soft:hover, a.tint-soft:focus-visible { border-color: var(--accent); }
+/* Smooth WebGL2 terrain entrance: starts hidden until the first GPU frame paints (data-terrain-visible="1"). */
+[data-terrain-hero] [data-terrain-canvas] { opacity: 0; transform: translateY(14px) scale(0.985); transition: opacity .85s var(--ease-out), transform .95s var(--ease-out); }
+[data-terrain-hero][data-terrain-visible="1"] [data-terrain-canvas] { opacity: 1; transform: none; }
+[data-terrain-hero] [data-terrain-svg],
+[data-terrain-hero] [data-terrain-pins] { opacity: 0; transition: opacity .7s var(--ease-out) .12s; }
+[data-terrain-hero][data-terrain-visible="1"] [data-terrain-svg],
+[data-terrain-hero][data-terrain-visible="1"] [data-terrain-pins] { opacity: 1; }
+/* Desktop stays on the static career list until WebGL2 initializes (sets data-terrain-ready="1"). Unlayered to beat Tailwind utilities (grid, hidden). */
+@media (min-width: 1024px) {
+  [data-terrain-hero][data-terrain-ready="1"] [data-terrain-list] { display: none; }
+  [data-terrain-hero][data-terrain-ready="1"] .terrain-desktop-only { display: block; }
+  [data-terrain-hero][data-terrain-ready="1"] .terrain-replay-btn { display: inline-flex; }
+}
+
+/* Opt-in Inspect / X-Ray layout overlay (Shift+X or footer Inspect toggle). */
+html[data-xray="on"] main section,
+html[data-xray="on"] main article,
+html[data-xray="on"] main figure,
+html[data-xray="on"] header,
+html[data-xray="on"] footer {
+  outline: 1px dashed color-mix(in srgb, var(--accent) 42%, transparent);
+  outline-offset: -1px;
+}
+html[data-xray="on"] main section[id] {
+  position: relative;
+}
+html[data-xray="on"] main section[id]::after {
+  content: '#' attr(id);
+  position: absolute;
+  top: 4px;
+  right: 8px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--paper);
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--rule));
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--accent);
+  pointer-events: none;
+  z-index: 25;
+}
+.xray-hud {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 9999px;
+  border: 1px solid var(--rule-strong);
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.35);
+}
+.xray-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: var(--pass);
+}
+.xray-close {
+  margin-left: 2px;
+  padding: 0 4px;
+  color: var(--lead);
+  cursor: pointer;
+}
+.xray-close:hover {
+  color: var(--accent);
+}
+
+/* Hue-matched SelectedWork rows (Sections.jsx): quiet tint on hover, zero layout shift. */
+.work-row {
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+.work-row:hover,
+.work-row:focus-within {
+  background-color: color-mix(in srgb, var(--accent) 5%, transparent);
+}
+
+/* CaseStudy Architecture Workbench tabs (CaseStudy.jsx). */
+.arch-tab {
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  font-weight: 500;
+  color: var(--lead);
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+}
+.arch-tab:hover {
+  color: var(--ink);
+}
+.arch-tab[aria-selected="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* Zero-modal copy-email toast (entry-client.jsx). */
+.copy-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 70;
+  padding: 9px 16px;
+  border-radius: 9999px;
+  border: 1px solid var(--accent);
+  background: var(--sheet);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.32);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 8px);
+  transition: opacity .2s var(--ease-out), transform .2s var(--ease-out);
+}
+.copy-toast[data-show="1"] {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}

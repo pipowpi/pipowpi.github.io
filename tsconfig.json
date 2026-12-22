@@ -1,0 +1,17 @@
+{
+  // Type checking only (no TypeScript build): the data files are plain JavaScript with JSDoc types
+  // (src/data/types.js). Run with: npm run typecheck
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": true,
+    "noEmit": true,
+    "strict": true,
+    "target": "es2022",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "types": []
+  },
+  "include": ["src/data/**/*.js"]
+}
