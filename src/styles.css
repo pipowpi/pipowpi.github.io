@@ -324,9 +324,9 @@
   .term-dots i { display: block; width: 9px; height: 9px; border-radius: 50%; background: color-mix(in srgb, var(--term-ink) 24%, transparent); }
   .term-row:hover { background: color-mix(in srgb, var(--term-ink) 7%, transparent); }
   /* About What inspires me header watermark (About.jsx): spans full remaining width beside title, revealed only on section hover. */
-  .inari-wm-aside { flex: 1 1 auto; justify-content: space-between; align-items: center; padding-left: clamp(16px, 3vw, 40px); font-size: clamp(26px, 3.8vw, 46px); line-height: 1; color: color-mix(in srgb, var(--ink) 22%, transparent); opacity: 0; transform: translateY(3px); transition: opacity .38s var(--ease-out), transform .38s var(--ease-out); }
+  .inari-wm-aside { flex: 1 1 auto; justify-content: space-between; align-items: center; padding-left: clamp(16px, 3vw, 40px); font-size: clamp(26px, 3.8vw, 46px); line-height: 1; color: color-mix(in srgb, var(--ink) 22%, transparent); opacity: 0.45; transition: opacity .38s var(--ease-out); }
   [data-theme="light"] .inari-wm-aside { color: color-mix(in srgb, var(--ink) 24%, transparent); }
-  #inspiration:hover .inari-wm-aside, #inspiration:focus-within .inari-wm-aside { opacity: 1; transform: none; }
+  #inspiration:hover .inari-wm-aside, #inspiration:focus-within .inari-wm-aside { opacity: 0.95; }
 
   /* Sticky in-page sub-nav (Work): transparent at rest, frosted glass only once stuck under header. */
   nav[data-spy][data-stuck] { background: var(--header); border-color: var(--rule); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
@@ -950,4 +950,20 @@ html[data-xray="on"] main section[id]::after {
 }
 .stack-domain[data-lens-state="match"] {
   border-bottom-color: var(--accent);
+}
+.tool-chip,
+.tool-chip-inline {
+  transition: border-color var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out), opacity var(--duration-fast) var(--ease-out);
+}
+.tool-chip[data-tool-match="1"] {
+  border-color: var(--accent);
+  background-color: color-mix(in srgb, var(--accent) 14%, var(--sheet));
+}
+.tool-chip-inline[data-tool-match="1"] {
+  color: var(--accent);
+  font-weight: 500;
+}
+.tool-chip[data-tool-match="0"],
+.tool-chip-inline[data-tool-match="0"] {
+  opacity: 0.35;
 }

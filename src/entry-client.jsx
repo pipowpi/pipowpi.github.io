@@ -153,15 +153,10 @@ document.addEventListener('click', (e) => {
   if (stackLens) {
     const scope = stackLens.closest('[data-stack-scope]');
     if (scope) {
-      const id = stackLens.dataset.stackLens;
-      const domains = (stackLens.dataset.lensDomains || '').split(',').filter(Boolean);
       scope.querySelectorAll('[data-stack-lens]').forEach((b) => {
         b.setAttribute('aria-pressed', String(b === stackLens));
       });
-      scope.querySelectorAll('[data-stack-domain]').forEach((el) => {
-        if (id === 'all' || !domains.length) delete el.dataset.lensState;
-        else el.dataset.lensState = domains.includes(el.dataset.stackDomain) ? 'match' : 'dim';
-      });
+      applyStackFilter(scope);
     }
     return;
   }
@@ -293,11 +288,41 @@ document.addEventListener('click', (e) => {
     clps.querySelector('.clps-sign').textContent = open ? '−' : '+';
   }
 });
+function applyStackFilter(scope) {
+  const active = scope.querySelector('[data-stack-lens][aria-pressed="true"]');
+  const id = active?.dataset.stackLens || 'all';
+  const domains = (active?.dataset.lensDomains || '').split(',').filter(Boolean);
+  const q = (scope.querySelector('[data-stack-search]')?.value || '').trim().toLowerCase();
+  const items = [...scope.querySelectorAll('[data-stack-domain]')];
+  let shown = 0;
+  items.forEach((el) => {
+    const lensOk = id === 'all' || !domains.length || domains.includes(el.dataset.stackDomain);
+    const textOk = !q || (el.dataset.stackText || '').includes(q);
+    const match = lensOk && textOk;
+    el.hidden = !match;
+    if (match) shown += 1;
+    el.querySelectorAll('[data-tool-chip]').forEach((chip) => {
+      if (!q) delete chip.dataset.toolMatch;
+      else chip.dataset.toolMatch = (chip.dataset.toolChip || '').includes(q) ? '1' : '0';
+    });
+  });
+  const countEl = scope.querySelector('[data-stack-count]');
+  if (countEl) {
+    countEl.textContent = shown ? `Showing ${shown} of ${items.length} domains` : `No matching tools for “${q}”`;
+  }
+}
+
 document.addEventListener('input', (e) => {
   const slider = e.target.closest('[data-smirk-slider]');
   if (slider) {
     const stage = slider.closest('.smirk-wipe-stage');
     if (stage) stage.style.setProperty('--wipe', `${slider.value}%`);
+    return;
+  }
+  const stackSearch = e.target.closest('[data-stack-search]');
+  if (stackSearch) {
+    const scope = stackSearch.closest('[data-stack-scope]');
+    if (scope) applyStackFilter(scope);
   }
 });
 syncThemeButtons();

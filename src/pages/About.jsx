@@ -1,4 +1,4 @@
-import { BIO, EDUCATION, FACTS, PRINCIPLES, TOOLBOX } from '../data/about.js';
+import { BIO, EDUCATION, FACTS, NOW, TOOLBOX } from '../data/about.js';
 import { Layout } from '../components/Layout.jsx';
 import { BrandIcon } from '../components/BrandIcons.jsx';
 import { Icon, PiMark, Section, Stat, Wrap, cn, tone, useHref } from '../components/ui.jsx';
@@ -13,6 +13,19 @@ const DOMAIN_PROOF = {
   sys: ['RV64IMA CPU & Xpresso.ai', 'projects/#riscv'],
   sec: ['GPU CI security review', 'work/rtx-ci/'],
 };
+
+const CORE_STACK = [
+  { name: 'Python', icon: 'python' },
+  { name: 'C++', icon: 'cpp' },
+  { name: 'PyTorch', icon: 'pytorch' },
+  { name: 'CUDA', icon: 'nvidia' },
+  { name: 'ONNX Runtime', icon: 'onnx' },
+  { name: 'Kubernetes', icon: 'kubernetes' },
+  { name: 'Docker', icon: 'docker' },
+  { name: 'Terraform', icon: 'terraform' },
+  { name: 'GitHub Actions', icon: 'githubactions' },
+  { name: 'SystemVerilog', icon: 'verilog' },
+];
 
 const FOCUS_LENSES = [
   { id: 'all', label: 'All areas', domains: [] },
@@ -54,14 +67,26 @@ export default function About() {
       <Wrap>
         <header className="grid grid-cols-1 gap-7 pt-8 pb-7 md:pt-10 md:pb-8 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,280px)] lg:items-center lg:gap-10">
           <div className="flex flex-col">
-            <p className="t-kicker inline-flex items-center gap-2 text-lead">
-              <PiMark className="size-4 text-accent" />
-              <span><span className="text-accent">03 / About</span> · Software &amp; Systems Engineer</span>
-            </p>
-            <h1 className="mt-2 font-display text-h2 font-semibold leading-[1.1] tracking-[-0.028em] md:text-h1">
-              Hi, I’m <em className="font-script italic font-normal tracking-[-0.01em] text-accent">Gopi.</em>
-            </h1>
-            <div className="mt-3 max-w-[60ch] text-body leading-relaxed text-lead">
+            <div className="flex items-center gap-4">
+              <div className="size-16 shrink-0 overflow-hidden rounded-md border border-rule bg-sheet/60 sm:size-20 lg:hidden">
+                {['dark', 'light'].map((t) => (
+                  <img key={t} src={href(`assets/img/gopi-${t}-320.webp`)}
+                    width="320" height="400" fetchPriority="high" decoding="async"
+                    alt="Illustration of Gopi in glasses and a black hoodie, in front of an amber circle"
+                    className={cn('size-full object-cover object-top', t === 'dark' ? 'hidden dark:block' : 'hidden light:block')} />
+                ))}
+              </div>
+              <div className="min-w-0">
+                <p className="t-kicker inline-flex items-center gap-2 text-lead">
+                  <PiMark className="size-4 shrink-0 text-accent" />
+                  <span><span className="text-accent">03 / About</span> · Software &amp; Systems Engineer</span>
+                </p>
+                <h1 className="mt-1.5 font-display text-h2 font-semibold leading-[1.1] tracking-[-0.028em] md:text-h1">
+                  Hi, I’m <em className="font-script italic font-normal tracking-[-0.01em] text-accent">Gopi.</em>
+                </h1>
+              </div>
+            </div>
+            <div className="mt-4 max-w-[60ch] text-body leading-relaxed text-lead">
               {BIO.map((para, i) => <p key={i} className={cn(i > 0 && 'mt-3')}>{para}</p>)}
             </div>
 
@@ -75,17 +100,18 @@ export default function About() {
                   <p className="font-mono text-caption text-accent">{ed.date}</p>
                   <p className="mt-0.5 text-small font-semibold text-ink">{ed.title}</p>
                   <p className="text-caption text-lead">{ed.place}</p>
+                  {ed.note && <p className="mt-1 text-caption leading-snug text-lead">{ed.note}</p>}
                 </li>
               ))}
             </ul>
           </div>
 
-          <figure className="overflow-hidden rounded-md border border-rule bg-sheet/60 p-3.5 lg:ml-auto lg:w-full">
+          <figure className="hidden overflow-hidden rounded-md border border-rule bg-sheet/60 p-3.5 lg:ml-auto lg:block lg:w-full">
             <div className="overflow-hidden rounded-md border border-rule/70">
               {['dark', 'light'].map((t) => (
                 <img key={t} src={href(`assets/img/gopi-${t}-640.webp`)}
                   srcSet={`${href(`assets/img/gopi-${t}-320.webp`)} 320w, ${href(`assets/img/gopi-${t}-640.webp`)} 640w`}
-                  sizes="(min-width: 1024px) 280px, 220px" width="640" height="800" fetchPriority="high" decoding="async"
+                  sizes="280px" width="640" height="800" fetchPriority="high" decoding="async"
                   alt="Illustration of Gopi in glasses and a black hoodie, in front of an amber circle"
                   className={cn('h-auto w-full object-cover', t === 'dark' ? 'hidden dark:block' : 'hidden light:block')} />
               ))}
@@ -97,47 +123,89 @@ export default function About() {
           </figure>
         </header>
 
-        <Section id="principles" wide label="How I work" note="Habits from 8+ years in production">
-          <ol className="grid grid-cols-1 gap-x-10 gap-y-7 border-t border-rule pt-6 md:grid-cols-2">
-            {PRINCIPLES.map((p, i) => (
-              <li key={p.title} className="flex flex-col gap-2 border-b border-rule pb-6">
-                <p className="font-mono text-caption text-accent">{String(i + 1).padStart(2, '0')}</p>
-                <h3 className="font-sans text-title font-semibold leading-snug tracking-[-0.015em] text-ink">{p.title}</h3>
-                <p className="max-w-[54ch] text-small leading-relaxed text-lead">{p.text}</p>
-              </li>
+        <section id="now" aria-label="Current focus and target roles" className="border-t border-rule py-6 md:py-8">
+          <dl className="grid grid-cols-1 gap-5 md:grid-cols-3 md:gap-8">
+            {NOW.slice(0, 2).map((item, i) => (
+              <div key={item.k} style={tone(item.tone)} className="border-l-2 border-l-accent pl-4">
+                <dt className="t-kicker text-accent">0{i + 1} · {item.k}</dt>
+                <dd className="mt-1.5 text-small leading-relaxed text-lead">{item.v}</dd>
+              </div>
             ))}
-          </ol>
-        </Section>
+            <div style={tone('teal')} className="border-l-2 border-l-accent pl-4">
+              <dt className="t-kicker text-accent">03 · Next · June 2027</dt>
+              <dd className="mt-1.5 text-small leading-relaxed text-lead">Full-time roles in systems, GPU &amp; ML infrastructure, or applied AI engineering.</dd>
+            </div>
+          </dl>
+        </section>
 
-        <Section id="toolbox" wide label="Technical stack" note="Filter by focus area or trace any domain to shipped work">
-          <div data-stack-scope>
-            <div className="mb-6 flex flex-wrap items-center gap-2" role="group" aria-label="Filter technical stack by focus area">
-              {FOCUS_LENSES.map((lens, i) => (
-                <button
-                  key={lens.id}
-                  type="button"
-                  data-stack-lens={lens.id}
-                  data-lens-domains={lens.domains.join(',')}
-                  aria-pressed={i === 0 ? 'true' : 'false'}
-                  className="stack-lens-btn"
-                >
-                  {lens.label}
-                </button>
+
+        <Section id="toolbox" wide label="Technical stack" note="Filter by focus area or search any tool to trace shipped work">
+          <div className="mb-7 rounded-xl border border-rule bg-sheet/50 p-4 md:p-5">
+            <p className="t-kicker text-accent">Core daily stack</p>
+            <ul className="mt-3 flex flex-wrap gap-2" aria-label="Core daily stack">
+              {CORE_STACK.map((t) => (
+                <li key={t.name}>
+                  <span
+                    translate="no"
+                    className="inline-flex items-center gap-2 rounded-md border border-rule-strong bg-sheet px-3 py-1.5 font-mono text-small font-medium text-ink"
+                  >
+                    <BrandIcon name={t.icon} className="size-4 shrink-0 text-accent" />
+                    <span>{t.name}</span>
+                  </span>
+                </li>
               ))}
+            </ul>
+          </div>
+
+          <div data-stack-scope>
+            <div className="mb-5 flex flex-col gap-3 md:mb-6">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filter technical stack by focus area">
+                  {FOCUS_LENSES.map((lens, i) => {
+                    const count = lens.id === 'all' ? TOOLBOX.length : lens.domains.length;
+                    return (
+                      <button
+                        key={lens.id}
+                        type="button"
+                        data-stack-lens={lens.id}
+                        data-lens-domains={lens.domains.join(',')}
+                        aria-pressed={i === 0 ? 'true' : 'false'}
+                        className="stack-lens-btn"
+                      >
+                        {lens.label} ({count})
+                      </button>
+                    );
+                  })}
+                </div>
+                <div className="relative w-full sm:w-60">
+                  <Icon name="search" className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-lead" />
+                  <input
+                    type="search"
+                    data-stack-search
+                    placeholder="Filter tools (CUDA, K8s…)"
+                    aria-label="Filter technical stack tools"
+                    className="min-h-10 w-full rounded-full border border-rule-strong bg-sheet py-1.5 pr-3 pl-9 font-mono text-caption text-ink placeholder:text-lead focus:border-accent focus:outline-none"
+                  />
+                </div>
+              </div>
+              <p data-stack-count aria-live="polite" className="font-mono text-caption text-lead">
+                Showing {TOOLBOX.length} of {TOOLBOX.length} domains
+              </p>
             </div>
 
-            <ul className="grid grid-cols-1 gap-x-10 gap-y-8 border-t border-rule pt-6 md:grid-cols-2">
+            <ul className="grid grid-cols-1 gap-x-10 gap-y-5 border-t border-rule pt-5 md:grid-cols-2 md:gap-y-8 md:pt-6">
               {TOOLBOX.map((g) => {
                 const proof = DOMAIN_PROOF[g.id];
                 return (
                   <li
                     key={g.id}
                     data-stack-domain={g.id}
+                    data-stack-text={`${g.k} ${g.summary} ${g.tools.map((t) => t.name).join(' ')}`.toLowerCase()}
                     style={tone(g.tone)}
-                    className="stack-domain flex flex-col justify-between gap-4 border-b border-rule pb-7"
+                    className="stack-domain flex flex-col justify-between gap-3.5 border-b border-rule pb-5 md:gap-4 md:pb-7"
                   >
                     <div>
-                      <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex flex-col gap-1 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-2">
                         <h3 className="font-sans text-title font-semibold leading-snug tracking-[-0.015em] text-ink">
                           <span className="mr-2 font-mono text-caption font-medium text-accent">{g.num}</span>
                           {g.k}
@@ -145,14 +213,14 @@ export default function About() {
                         {proof && (
                           <a
                             href={href(proof[1])}
-                            className="inline-flex min-h-10 items-center gap-1 font-mono text-caption text-lead underline decoration-rule-strong underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
+                            className="inline-flex min-h-9 w-fit items-center gap-1 font-mono text-caption text-lead underline decoration-rule-strong underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
                           >
                             <span>{proof[0]}</span>
                             <span aria-hidden="true">→</span>
                           </a>
                         )}
                       </div>
-                      <p className="mt-2 max-w-[54ch] text-small leading-relaxed text-lead">{g.summary}</p>
+                      <p className="mt-1.5 max-w-[54ch] text-small leading-relaxed text-lead md:mt-2">{g.summary}</p>
                     </div>
 
                     <ul className="flex flex-wrap gap-1.5" aria-label={`${g.k} toolset`}>
@@ -160,7 +228,8 @@ export default function About() {
                         <li key={t.name}>
                           <span
                             translate="no"
-                            className="inline-flex items-center gap-1.5 rounded border border-rule bg-sheet/75 px-2.5 py-1 font-mono text-caption text-ink"
+                            data-tool-chip={t.name.toLowerCase()}
+                            className="tool-chip inline-flex items-center gap-1.5 rounded border border-rule bg-sheet/75 px-2.5 py-1 font-mono text-caption text-ink"
                           >
                             <BrandIcon name={t.icon} className="size-3.5 shrink-0 text-accent" />
                             <span>{t.name}</span>
