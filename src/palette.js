@@ -50,7 +50,8 @@ function choose(it) {
   if (it.action) { document.querySelector(it.action === 'theme' ? '[data-theme-toggle]' : '[data-motion-toggle]')?.click(); return; }
   const url = it.external ? it.href : root + it.href;
   if (it.download) { const a = el('a', { href: url, download: true }); document.body.append(a); a.click(); a.remove(); return; }
-  if (it.external && !it.href.startsWith('mailto:')) window.open(url, '_blank', 'noopener');
+  if (it.href?.startsWith('mailto:')) { window.__copyEmail?.(it.href); return; }
+  if (it.external) window.open(url, '_blank', 'noopener');
   else window.location.href = url;
 }
 

@@ -341,40 +341,39 @@ export function initCareerTerrain(still, html) {
         markup += `<text x="2" y="32.5" text-anchor="middle" font-family="var(--font-mono)" font-size="7.5" font-weight="600" fill="var(--teal)">DVC · K8s · ONNX API</text>`;
         markup += `</g></g></g>`;
 
-        // 2) NVIDIA (u=0.58, v=0.56): Dual-fan RTX GPU -> VFIO / IOMMU boundary -> KubeVirt Windows VM CI
+        // 2) NVIDIA (u=0.58, v=0.56): GPU -> Windows VM CI
         markup += `<g class="wp-scene" data-wp-scene="1" style="--wc:var(--lime)" transform="translate(${pts[1].x.toFixed(1)} ${pts[1].y.toFixed(1)})">`;
         markup += `<circle class="wp-beacon" cx="0" cy="0" r="10"/>`;
         markup += `<circle cx="0" cy="0" r="10" fill="var(--lime)" opacity="0.24"/>`;
         markup += `<path d="M0 0 L-5.5 -8 A6.5 6.5 0 1 1 5.5 -8 Z" fill="var(--lime)"/>`;
         markup += `<circle cx="0" cy="-11" r="2.4" fill="var(--paper)"/>`;
         markup += `<g data-wp-offset="1" transform="translate(0 ${(-68 * sceneScale).toFixed(1)}) scale(${sc})"><g class="wp-art" stroke-linecap="round" stroke-linejoin="round" stroke="var(--lime)" fill="none">`;
-        // Top: KubeVirt Windows VM window with 4-pane glyph + CI bar
+        // Top: Windows VM window with 4-pane glyph + CI bar
         markup += `<g transform="translate(0 -24)">`;
         markup += `<rect x="-32" y="-14" width="64" height="27" rx="4" fill="var(--paper)" stroke-width="1.5"/>`;
         markup += `<line x1="-32" y1="-6" x2="32" y2="-6" stroke-width="1" opacity="0.5"/>`;
-        markup += `<text x="-26" y="-8.5" font-family="var(--font-mono)" font-size="5.5" font-weight="700" fill="var(--lime)" stroke="none">KubeVirt · Win VM</text>`;
+        markup += `<text x="-26" y="-8.5" font-family="var(--font-mono)" font-size="5.5" font-weight="700" fill="var(--lime)" stroke="none">Windows VM · CI</text>`;
         markup += `<rect x="-26" y="-1" width="9" height="9" rx="1" stroke-width="1.1" opacity="0.85"/>`;
         markup += `<line x1="-21.5" y1="-1" x2="-21.5" y2="8" stroke-width="1"/><line x1="-26" y1="3.5" x2="-17" y2="3.5" stroke-width="1"/>`;
         markup += `<rect x="-12" y="1" width="32" height="4.5" rx="1.5" stroke-width="1" opacity="0.4"/>`;
         markup += `<g transform="translate(-12 1)"><rect class="tr-ci-bar" x="0" y="0" width="32" height="4.5" rx="1.5" fill="var(--lime)" stroke="none"/></g>`;
         markup += `<g transform="translate(25 3.2)"><circle class="tr-ci-pass" cx="0" cy="0" r="2.6" fill="var(--pass)" stroke="none"/></g>`;
         markup += `</g>`;
-        // Middle: IOMMU / VFIO passthrough boundary
+        // Middle: GPU to VM link
         markup += `<line x1="-34" y1="-5" x2="34" y2="-5" stroke-width="1.1" stroke-dasharray="3 2.5" opacity="0.55"/>`;
-        markup += `<text x="23" y="-7.5" font-family="var(--font-mono)" font-size="5.5" fill="var(--accent)" stroke="none">VFIO</text>`;
         markup += `<line x1="0" y1="6" x2="0" y2="-11" stroke="var(--accent)" stroke-width="1.3" opacity="0.45"/>`;
-        markup += `<circle class="tr-vfio-pkt" cx="0" cy="0" r="2.4" fill="var(--accent)" stroke="none"/>`;
-        markup += `<circle class="tr-vfio-pkt-2" cx="0" cy="0" r="2.2" fill="var(--lime)" stroke="none"/>`;
-        // Bottom: Dual-fan RTX GPU silhouette with PCIe fingers
+        markup += `<circle class="tr-gpu-pkt" cx="0" cy="0" r="2.4" fill="var(--accent)" stroke="none"/>`;
+        markup += `<circle class="tr-gpu-pkt-2" cx="0" cy="0" r="2.2" fill="var(--lime)" stroke="none"/>`;
+        // Bottom: Dual-fan GPU silhouette
         markup += `<g transform="translate(0 16)">`;
         markup += `<rect x="-36" y="-12" width="72" height="24" rx="4" fill="var(--paper)" stroke-width="1.6"/>`;
         markup += `<path d="M-36 -7 H-40 V8 H-36 M-24 12 V16 H-8 V12 M-2 12 V16 H14 V12" stroke-width="1.3"/>`;
         markup += `<g transform="translate(-18 0)"><g class="tr-spin"><circle cx="0" cy="0" r="7.5" stroke-width="1.3"/><path d="M-6 0 H6 M0 -6 V6" stroke-width="1.5"/><circle cx="0" cy="-4.5" r="1.4" fill="var(--lime)" stroke="none"/></g></g>`;
         markup += `<g transform="translate(8 0)"><g class="tr-spin"><circle cx="0" cy="0" r="7.5" stroke-width="1.3"/><path d="M-6 0 H6 M0 -6 V6" stroke-width="1.5"/><circle cx="0" cy="-4.5" r="1.4" fill="var(--lime)" stroke="none"/></g></g>`;
-        markup += `<text x="27" y="2.5" text-anchor="middle" font-family="var(--font-mono)" font-size="6.5" font-weight="700" fill="var(--lime)" stroke="none">RTX</text>`;
+        markup += `<text x="27" y="2.5" text-anchor="middle" font-family="var(--font-mono)" font-size="6.5" font-weight="700" fill="var(--lime)" stroke="none">GPU</text>`;
         markup += `</g>`;
         markup += `<rect x="-54" y="34" width="108" height="14" rx="7" fill="var(--paper)" fill-opacity="0.9" stroke="var(--lime)" stroke-width="1" stroke-opacity="0.45"/>`;
-        markup += `<text x="0" y="43.5" text-anchor="middle" font-family="var(--font-mono)" font-size="7.5" font-weight="600" fill="var(--lime)" stroke="none">RTX → VFIO → Win VM</text>`;
+        markup += `<text x="0" y="43.5" text-anchor="middle" font-family="var(--font-mono)" font-size="7.5" font-weight="600" fill="var(--lime)" stroke="none">GPU · K8s · Win VM</text>`;
         markup += `</g></g></g>`;
 
         // 3) STONY BROOK (u=0.85, v=0.44): 3D Head Mesh + Neural/VLM Attention + RV64IMA Clock Wave
@@ -425,8 +424,8 @@ export function initCareerTerrain(still, html) {
           apiOk: pinsGroup.querySelector('.tr-api-ok'),
           cells: [pinsGroup.querySelector('.tr-cell-1'), pinsGroup.querySelector('.tr-cell-2'), pinsGroup.querySelector('.tr-cell-3')],
           fans: [...pinsGroup.querySelectorAll('.tr-spin')],
-          vfio1: pinsGroup.querySelector('.tr-vfio-pkt'),
-          vfio2: pinsGroup.querySelector('.tr-vfio-pkt-2'),
+          gpu1: pinsGroup.querySelector('.tr-gpu-pkt'),
+          gpu2: pinsGroup.querySelector('.tr-gpu-pkt-2'),
           ciBar: pinsGroup.querySelector('.tr-ci-bar'),
           ciPass: pinsGroup.querySelector('.tr-ci-pass'),
           scanLine: pinsGroup.querySelector('.tr-scan-line'),
@@ -659,20 +658,20 @@ export function initCareerTerrain(still, html) {
       animRefs.fans.forEach((f) => f.setAttribute('transform', `rotate(${fanDeg.toFixed(1)})`));
       const v1 = (time * 0.85) % 1;
       const v2 = (time * 0.85 + 0.5) % 1;
-      if (animRefs.vfio1) {
-        animRefs.vfio1.setAttribute('transform', `translate(0 ${(6 - v1 * 18).toFixed(1)})`);
-        animRefs.vfio1.setAttribute('opacity', String(Math.sin(v1 * Math.PI).toFixed(2)));
+      if (animRefs.gpu1) {
+        animRefs.gpu1.setAttribute('transform', `translate(0 ${(6 - v1 * 18).toFixed(1)})`);
+        animRefs.gpu1.setAttribute('opacity', String(Math.sin(v1 * Math.PI).toFixed(2)));
       }
-      if (animRefs.vfio2) {
-        animRefs.vfio2.setAttribute('transform', `translate(0 ${(6 - v2 * 18).toFixed(1)})`);
-        animRefs.vfio2.setAttribute('opacity', String(Math.sin(v2 * Math.PI).toFixed(2)));
+      if (animRefs.gpu2) {
+        animRefs.gpu2.setAttribute('transform', `translate(0 ${(6 - v2 * 18).toFixed(1)})`);
+        animRefs.gpu2.setAttribute('opacity', String(Math.sin(v2 * Math.PI).toFixed(2)));
       }
       const ci = (time * 0.42) % 1;
       if (animRefs.ciBar) animRefs.ciBar.setAttribute('transform', `scale(${Math.min(1, ci * 1.35).toFixed(2)} 1)`);
       if (animRefs.ciPass) animRefs.ciPass.setAttribute('opacity', ci > 0.72 ? '1' : '0.18');
     } else {
-      if (animRefs.vfio1) animRefs.vfio1.setAttribute('opacity', '0');
-      if (animRefs.vfio2) animRefs.vfio2.setAttribute('opacity', '0');
+      if (animRefs.gpu1) animRefs.gpu1.setAttribute('opacity', '0');
+      if (animRefs.gpu2) animRefs.gpu2.setAttribute('opacity', '0');
       if (animRefs.ciBar) animRefs.ciBar.setAttribute('transform', 'scale(1 1)');
       if (animRefs.ciPass) animRefs.ciPass.setAttribute('opacity', '0.85');
     }

@@ -190,10 +190,18 @@ export function RiscvTraceStrip({ compact = false, className }) {
     );
   }
 
+  const cycleNotes = [
+    'C1 · 2-wide fetch pulls both instructions in parallel from the 2-way I$ via the 16-entry ITLB.',
+    'C2 · Static Slot A/B pairing confirms zero RAW hazard between x5 and x7/x8, issuing both together.',
+    'C3 · Dual execute: effective address (x10 + 0) computes in Slot A while Slot B runs the ALU add.',
+    'C4 · Slot A probes the 2-way D$ + Sv48 TLB while Slot B coasts to commit with no structural conflict.',
+    'C5 · Dual in-order retire writes back x5 and x6 in the same clock cycle (IPC 2.0).',
+  ];
+
   return (
-    <div className={cn('overflow-hidden rounded-xl border border-rule bg-paper', className)}>
+    <div data-riscv-trace data-active-cycle="2" className={cn('overflow-hidden rounded-xl border border-rule bg-paper', className)}>
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-rule px-4 py-2.5 font-mono text-caption">
-        <span className="font-semibold text-ink">Dual-issue execution trace · Verilator + DRAMSim2</span>
+        <span className="font-semibold text-ink">Dual-issue cycle scrubber · click C1–C5</span>
         <span className="inline-flex items-center gap-1.5 text-pass">
           <span aria-hidden="true" className="inline-block size-1.5 rounded-full bg-pass" />
           <span>DUAL_ISSUE = 1 · BP_ENABLE = 1</span>
@@ -203,8 +211,17 @@ export function RiscvTraceStrip({ compact = false, className }) {
         <div className="min-w-[480px]">
           <div className="grid grid-cols-[190px_repeat(5,minmax(0,1fr))] items-center gap-2 pb-2 font-mono text-caption text-lead">
             <span>Paired issue</span>
-            {cycles.map((c) => (
-              <span key={c} className="text-center">{c}</span>
+            {cycles.map((c, idx) => (
+              <button
+                key={c}
+                type="button"
+                data-riscv-cycle={idx}
+                data-cycle-note={cycleNotes[idx]}
+                aria-pressed={idx === 2 ? 'true' : 'false'}
+                className="riscv-cycle-btn min-h-7 cursor-pointer rounded border border-transparent text-center transition-colors"
+              >
+                {c}
+              </button>
             ))}
           </div>
           <div className="flex flex-col gap-2">
@@ -217,13 +234,13 @@ export function RiscvTraceStrip({ compact = false, className }) {
                 {r.stages.map((st, idx) => (
                   <span
                     key={`${r.slot}-${cycles[idx]}`}
+                    data-riscv-cell={idx}
+                    data-active={idx === 2 ? '1' : '0'}
                     className={cn(
-                      'rounded border py-1.5 text-center',
-                      st === 'EX'
-                        ? 'border-accent/60 bg-accent/10 font-medium text-accent'
-                        : st === '·'
-                          ? 'border-rule/60 text-lead/60'
-                          : 'border-rule bg-sheet/70 text-ink',
+                      'riscv-cell rounded border py-1.5 text-center transition-colors',
+                      st === '·'
+                        ? 'border-rule/60 text-lead/60'
+                        : 'border-rule bg-sheet/70 text-ink',
                     )}
                   >
                     {st}
@@ -234,8 +251,8 @@ export function RiscvTraceStrip({ compact = false, className }) {
           </div>
         </div>
       </div>
-      <div className="border-t border-rule/70 px-4 py-2.5 font-mono text-caption text-lead">
-        Independent load (Slot A) and ALU op (Slot B) retire together; Sv48 TLB/PTW, 2-way caches, and AXI4 bridge verified against compiled C binaries.
+      <div data-riscv-readout className="border-t border-rule/70 px-4 py-2.5 font-mono text-caption text-ink">
+        {cycleNotes[2]}
       </div>
     </div>
   );
@@ -322,22 +339,9 @@ export function SmirkSpecimenStrip({ className }) {
   const hasImages = Boolean(files.smirkSpecimens);
 
   return (
-    <div data-smirk-strip className={cn('overflow-hidden rounded-xl border border-rule bg-paper', className)}>
-      {/* Whisper-quiet static pipeline ribbon */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-rule px-4 py-2.5 font-mono text-caption">
-        <div className="flex flex-wrap items-center gap-1.5 text-lead" aria-label="Reconstruction pipeline">
-          <span className="text-ink">Photo</span>
-          <span aria-hidden="true">→</span>
-          <span>Encoder</span>
-          <span aria-hidden="true">→</span>
-          <span className="inline-flex items-center gap-1.5 rounded border border-accent/45 bg-accent/10 px-1.5 py-0.5 text-accent">
-            <span aria-hidden="true" className="inline-block size-1.5 rounded-full bg-accent" />
-            GNM 3D Mesh
-          </span>
-          <span aria-hidden="true">→</span>
-          <span className="text-ink">Neural Render</span>
-        </div>
-
+    <div data-smirk-strip data-smirk-view="grid" className={cn('overflow-hidden rounded-xl border border-rule bg-paper', className)}>
+      {/* Case tabs + 3-up / Wipe view toggle */}
+      <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-rule px-4 py-2.5 font-mono text-caption">
         <div className="inline-flex flex-wrap items-center gap-1 rounded-md border border-rule bg-sheet p-0.5" role="tablist" aria-label="Reconstruction examples">
           {SMIRK_CASES.map((c, idx) => (
             <button
@@ -353,11 +357,19 @@ export function SmirkSpecimenStrip({ className }) {
             </button>
           ))}
         </div>
+
+        {hasImages && (
+          <div className="inline-flex items-center gap-1 rounded-md border border-rule bg-sheet p-0.5" role="group" aria-label="Comparison view">
+            <button type="button" data-smirk-view-btn="grid" aria-pressed="true" className="head-mode-btn">3-up</button>
+            <button type="button" data-smirk-view-btn="wipe" aria-pressed="false" className="head-mode-btn">Wipe</button>
+          </div>
+        )}
       </div>
 
       {SMIRK_CASES.map((c, idx) => (
         <div key={c.id} data-smirk-panel={c.id} hidden={idx !== 0}>
-          <div className="grid grid-cols-3 gap-1.5 bg-paper p-2 sm:gap-2 sm:p-3">
+          {/* 3-up studio contact sheet */}
+          <div data-smirk-grid className="grid grid-cols-3 gap-1.5 bg-paper p-2 sm:gap-2 sm:p-3">
             {[
               ['01 INPUT', 'input', `Input photo for ${c.label}`],
               ['02 GNM CLAY', 'clay', `Predicted 3D GNM clay mesh for ${c.label}`],
@@ -386,6 +398,46 @@ export function SmirkSpecimenStrip({ className }) {
               </div>
             ))}
           </div>
+
+          {/* Direct-manipulation Photo <-> 3D Clay split-wipe curtain */}
+          {hasImages && (
+            <div data-smirk-wipe hidden className="bg-paper p-3 sm:p-4">
+              <div className="smirk-wipe-stage relative mx-auto aspect-square w-full max-w-[320px] select-none overflow-hidden rounded-lg border border-rule" style={{ '--wipe': '50%' }}>
+                <img
+                  src={href(`assets/img/smirk/${c.id}-clay.png`)}
+                  alt={`Predicted 3D GNM clay mesh for ${c.label}`}
+                  width={384}
+                  height={384}
+                  loading="lazy"
+                  decoding="async"
+                  className="block size-full object-cover"
+                />
+                <img
+                  src={href(`assets/img/smirk/${c.id}-input.png`)}
+                  alt={`Input photo overlay for ${c.label}`}
+                  width={384}
+                  height={384}
+                  loading="lazy"
+                  decoding="async"
+                  className="smirk-wipe-top pointer-events-none absolute inset-0 block size-full object-cover"
+                />
+                <span aria-hidden="true" className="smirk-wipe-line pointer-events-none absolute inset-y-0 z-10 w-0.5 bg-accent">
+                  <span className="absolute top-1/2 left-1/2 flex size-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-accent bg-paper font-mono text-caption text-accent shadow-md">↔</span>
+                </span>
+                <span className="pointer-events-none absolute top-2 left-2 z-10 rounded bg-paper/85 px-1.5 py-0.5 font-mono text-caption text-ink">PHOTO</span>
+                <span className="pointer-events-none absolute top-2 right-2 z-10 rounded bg-paper/85 px-1.5 py-0.5 font-mono text-caption text-ink">GNM CLAY</span>
+                <input
+                  type="range"
+                  min="0"
+                  max="100"
+                  defaultValue="50"
+                  data-smirk-slider
+                  aria-label={`Wipe between input photo and 3D GNM clay mesh for ${c.label}`}
+                  className="smirk-wipe-range absolute inset-0 z-20 size-full cursor-ew-resize opacity-0"
+                />
+              </div>
+            </div>
+          )}
 
           <div className="flex flex-wrap items-center justify-between gap-2 border-t border-rule/70 px-4 py-2.5 text-caption">
             <p className="leading-snug text-lead">{c.note}</p>

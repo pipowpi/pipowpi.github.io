@@ -1,6 +1,7 @@
 import { PYTORCH_CI, XPRESSO } from '../data/work.js';
 import { Layout } from '../components/Layout.jsx';
-import { Icon, Tag, Wrap, enDash, useHref } from '../components/ui.jsx';
+import { DiagramSteps, StaticDiagram } from '../components/Diagram.jsx';
+import { Icon, Tag, Wrap, enDash, tone, useHref } from '../components/ui.jsx';
 
 // Concise, resume-level engineering overviews for industry work.
 // Color-matched full-bleed masthead bands carry each role's hue straight from Home's 3D terrain.
@@ -15,6 +16,22 @@ const CASES = {
       { value: 'Pull-based', label: 'Job delivery', ctx: 'Chosen over GitHub’s Actions Runner Controller' },
       { value: 'DGX Spark', label: 'PyTorch CI support', ctx: 'On NVIDIA’s desktop AI system' },
     ],
+    diagrams: [
+      {
+        id: 'dispatch',
+        label: 'Pull Dispatch',
+        diagram: 'jobquery',
+        aspect: 'aspect-[470/240]',
+        caption: 'GitHub workflow runs enter a pull-based job service, and runners poll outbound to launch a fresh Windows VM with a dedicated GPU.',
+      },
+      {
+        id: 'isolation',
+        label: 'GPU VM Isolation',
+        diagram: 'gpuvm',
+        aspect: 'aspect-[460/240]',
+        caption: 'Each job runs inside an ephemeral Windows VM on Kubernetes with a dedicated physical GPU isolated from the Linux host.',
+      },
+    ],
     next: { slug: 'xpresso', org: XPRESSO.org, title: XPRESSO.title },
   },
   xpresso: {
@@ -23,9 +40,104 @@ const CASES = {
     data: XPRESSO,
     summary: 'Grew from software engineer to core architect and technical lead on Xpresso.ai, an end-to-end MLOps platform covering data versioning, experiment tracking, model serving and multi-tenant Kubernetes deployment.',
     outcomes: XPRESSO.stats,
+    diagrams: [
+      {
+        id: 'dataops',
+        label: 'DataOps & Lineage',
+        diagram: 'dataops',
+        aspect: 'aspect-[460/220]',
+        caption: 'SQL, NoSQL, and cloud connectors stream chunked uploads over WebSockets into content-addressed Pachyderm commits on MinIO.',
+      },
+      {
+        id: 'serving',
+        label: 'FastAPI + ONNX',
+        diagram: 'fastapionnx',
+        aspect: 'aspect-[460/236]',
+        caption: 'Replacing synchronous Flask workers and mixed runtimes with async FastAPI and ONNX Runtime doubled throughput and cut compute by 75%.',
+      },
+      {
+        id: 'devops',
+        label: 'K8s & CI/CD',
+        diagram: 'mlops',
+        aspect: 'aspect-[460/236]',
+        caption: 'Multi-stage Docker caching sped up builds 6x and dynamic Kubernetes ingress cut load-balancer overhead by 75%.',
+      },
+    ],
     next: { slug: 'rtx-ci', org: PYTORCH_CI.org, title: PYTORCH_CI.title },
   },
 };
+
+function ArchitectureWorkbench({ entry }) {
+  if (!entry.diagrams?.length) return null;
+  return (
+    <section
+      aria-labelledby="arch-title"
+      data-arch-deck
+      style={tone(entry.hue)}
+      className="border-b border-rule bg-well py-10 md:py-12"
+    >
+      <Wrap className="max-w-[920px]">
+        <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h2 id="arch-title" className="font-display text-h3 font-normal text-ink">System architecture</h2>
+            <p className="mt-1 text-caption text-lead">Switch views and step through each stage of the pipeline.</p>
+          </div>
+          {entry.diagrams.length > 1 && (
+            <div className="inline-flex flex-wrap gap-1.5 rounded-lg border border-rule bg-sheet p-1" role="tablist" aria-label="Architecture views">
+              {entry.diagrams.map((d, i) => (
+                <button
+                  key={d.id}
+                  type="button"
+                  role="tab"
+                  id={`arch-tab-${d.id}`}
+                  aria-selected={i === 0 ? 'true' : 'false'}
+                  aria-controls={`arch-panel-${d.id}`}
+                  data-arch-tab={d.id}
+                  className="arch-tab"
+                >
+                  {d.label}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {entry.diagrams.map((d, i) => (
+          <div
+            key={d.id}
+            role="tabpanel"
+            id={`arch-panel-${d.id}`}
+            aria-labelledby={`arch-tab-${d.id}`}
+            data-arch-panel={d.id}
+            hidden={i !== 0}
+          >
+            <figure className="well blueprint-well overflow-hidden px-4 py-4 md:px-6 md:py-5">
+              <div className="blueprint-bar" aria-hidden="true">
+                <span>{`${entry.data.org.toUpperCase()} · ${d.label.toUpperCase()}`}</span>
+                <span className="text-accent">CLICK STEPS TO INSPECT</span>
+              </div>
+              <div className="-mx-4 overflow-x-auto px-4 py-2 md:mx-0 md:px-0" tabIndex={0} role="region" aria-label={`${d.label} diagram`}>
+                <StaticDiagram
+                  name={d.diagram}
+                  tone={entry.hue}
+                  interactive
+                  className={`mx-auto ${d.aspect} w-full min-w-[420px] max-w-[540px]`}
+                />
+              </div>
+              <div className="mt-3 border-t border-rule/70 pt-3.5">
+                <DiagramSteps name={d.diagram} tone={entry.hue} className="justify-center" />
+                <figcaption className="mt-3 text-center text-caption leading-relaxed text-lead">
+                  <span className="t-label mb-1 block text-accent md:hidden" aria-hidden="true">Swipe to see the full diagram →</span>
+                  {d.caption}
+                </figcaption>
+              </div>
+            </figure>
+          </div>
+        ))}
+      </Wrap>
+    </section>
+  );
+}
 
 export default function CaseStudy({ slug }) {
   const href = useHref();
@@ -67,6 +179,8 @@ export default function CaseStudy({ slug }) {
             </dl>
           </Wrap>
         </header>
+
+        <ArchitectureWorkbench entry={entry} />
 
         {/* Key Contributions on calm --paper */}
         <Wrap className="max-w-[920px]">

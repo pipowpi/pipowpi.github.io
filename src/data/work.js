@@ -7,7 +7,7 @@ import { ROLES, STUDY, NEXT, ERA_TONE, eraYears, eraRole } from './career.js';
 // them (shown when the bar has room), and `focus` the fuller version for screen readers and hover.
 /** @type {Record<string, import('./types.js').ChartExtra>} */
 const CHART = {
-  nvidia: { href: '#nvidia', step: 'switch', cues: ['gpu', 'server', 'shield'], focus: 'GPU CI, KubeVirt, VFIO', tag: 'GPU CI' },
+  nvidia: { href: '#nvidia', step: 'switch', cues: ['gpu', 'server', 'shield'], focus: 'GPU CI, Kubernetes, Windows VMs', tag: 'GPU CI' },
   lead: { href: '#abzooba', step: 'promoted', cues: ['layers', 'branch', 'sparkle'], focus: 'MLOps platform, CI/CD, pluggable LLMs', tag: 'MLOps, CI/CD, LLMs' },
   senior: { href: '#era-2', step: 'promoted', cues: ['database', 'server', 'gauge'], focus: 'DataOps, Kubernetes, performance', tag: 'DataOps, K8s' },
   swe: { href: '#era-1', step: 'promoted', cues: ['code', 'server'], focus: 'Backend services and APIs', tag: 'Backend, APIs' },
@@ -73,11 +73,11 @@ export const ERAS = [
     metric: { value: '0 → 1', label: 'GPU CI' },
     work: [
       'Built on-demand Windows VM runners with dedicated GPUs on Kubernetes for automated PyTorch testing.',
-      'Chose a pull-based job service over GitHub’s Actions Runner Controller, so test machines never accepted inbound connections.',
+      'Built a pull-based job service as an alternative to GitHub’s Actions Runner Controller.',
       'Built PyTorch CI support for NVIDIA DGX Spark.',
       'Added Prometheus and Grafana observability and improved dashboard responsiveness under concurrent load.',
     ],
-    skills: ['Kubernetes', 'KubeVirt', 'VFIO', 'QEMU/KVM', 'GitHub Actions', 'Prometheus'],
+    skills: ['Kubernetes', 'Windows VMs', 'GitHub Actions', 'Prometheus', 'Grafana'],
   },
   {
     id: 'era-5',
@@ -106,19 +106,19 @@ export const PYTORCH_CI = {
   dates: 'Jan 2025 - Jun 2026',
   title: 'GPU CI infrastructure for PyTorch on Windows',
   glance: [
-    ['Focus', 'Automated Windows GPU testing for PyTorch on bare-metal hardware'],
+    ['Focus', 'Automated Windows GPU testing for PyTorch'],
     ['My role', 'Designed and built the VM runners and the pull-based job service'],
     ['Approach', 'On-demand Windows VMs with dedicated GPUs on Kubernetes'],
-    ['Stack', 'Kubernetes, KubeVirt, VFIO, QEMU/KVM, GitHub Actions, Prometheus'],
+    ['Stack', 'Kubernetes, Windows VMs, GitHub Actions, Prometheus'],
   ],
   highlights: [
     { icon: 'gpu', title: 'On-demand test machines', text: 'Replaced shared, long-lived test hosts with Windows VMs created on demand, so every PyTorch test run started from a clean machine.' },
-    { icon: 'server', title: 'A real GPU for every VM', text: 'Each VM gets a physical GPU of its own, so tests exercise real drivers and real hardware rather than emulation.' },
-    { icon: 'branch', title: 'Pull-based job delivery', text: 'Chose a pull model over GitHub’s Actions Runner Controller: test machines ask for work, and never accept inbound connections.' },
-    { icon: 'shield', title: 'DGX Spark and a security review', text: 'Built PyTorch CI support for NVIDIA DGX Spark, and led a STRIDE threat analysis of the CI system.' },
+    { icon: 'server', title: 'A real GPU for every VM', text: 'Each VM gets a dedicated GPU of its own, so tests exercise real drivers and real hardware rather than emulation.' },
+    { icon: 'branch', title: 'Pull-based job delivery', text: 'Built a pull-based job service as an alternative to GitHub’s Actions Runner Controller to coordinate Windows test runners.' },
+    { icon: 'shield', title: 'DGX Spark and security review', text: 'Built PyTorch CI support for NVIDIA DGX Spark and reviewed the CI system’s security boundaries.' },
     { icon: 'gauge', title: 'Observability & query performance', text: 'Instrumented cluster health with Prometheus and Grafana and eliminated dashboard stalls by moving blocking metrics queries to asynchronous execution.' },
   ],
-  also: ['Bare-metal Kubernetes', 'KubeVirt', 'VFIO', 'QEMU/KVM', 'GitHub Actions', 'Prometheus & Grafana'],
+  also: ['Kubernetes', 'Windows VMs', 'GitHub Actions', 'Prometheus & Grafana'],
 };
 
 export const XPRESSO = {

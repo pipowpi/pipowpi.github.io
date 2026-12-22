@@ -38,19 +38,6 @@ export const HEAD = {
     { value: 170, label: 'facial identity dims' },
     { value: 350, label: 'regional expression dims' },
   ],
-  results: [
-    { value: '17,821', label: 'GNM vertices under Apache-2.0 (vs. 5,023 in FLAME)' },
-    { value: '~22 ms', label: 'Per frame on video, real-time inference' },
-    { value: '0', label: 'FLAME code needed at inference' },
-  ],
-  done: [
-    'Built a feed-forward PyTorch and PyTorch3D pipeline using GNM’s native hockey_mask with no FLAME code at inference.',
-    'Ran two-stage training, loss ablations (image, landmark and 3D lip/eyelid geometry losses) and multi-view evaluations for the course project.',
-  ],
-  next: [
-    'Explore emotion supervision and broader expressive data to improve extreme out-of-distribution expressions.',
-    'Evaluate the remaining novelty and benchmark scope with the goal of aiming for a paper.',
-  ],
   tags: ['PyTorch', 'PyTorch3D', 'CUDA', 'GNM', 'SMIRK', 'DINOv2', 'Sapiens 2', 'MediaPipe'],
   repo: 'https://github.com/pipowpi/smirk-gnm-adaptation',
 };

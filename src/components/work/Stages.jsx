@@ -20,7 +20,7 @@ export const ERA_STORY = {
   },
   'era-4': {
     tone: 'lime', idx: '04', hash: 'e25f90', depth: 4, layer: 'GPU Infrastructure & Virtualization',
-    narrative: 'Moving to NVIDIA meant starting from zero on bare-metal Kubernetes. I designed and built RTX CI: on-demand Windows VMs with dedicated GPUs, fed by a pull-based job service in place of GitHub’s Actions Runner Controller. I also added PyTorch CI support for NVIDIA DGX Spark and led a STRIDE threat analysis of the system.',
+    narrative: 'Moving to NVIDIA meant building GPU CI for PyTorch on Windows from scratch: on-demand Windows VMs with dedicated GPUs on Kubernetes, fed by a pull-based job service in place of GitHub’s Actions Runner Controller. I also added PyTorch CI support for NVIDIA DGX Spark and led a security review of the system.',
     bridge: 'After building the infrastructure that trains and tests models, I wanted to stop treating the models as a black box.',
   },
   'era-5': {
@@ -134,7 +134,7 @@ export function StageArt({ id }) {
         </svg>
       );
 
-    case 'era-4': // RTX CI, conceptual only: GitHub -> job service <- pull <- on-demand Windows VM with a GPU. No internal details.
+    case 'era-4': // GPU CI, conceptual only: GitHub -> job service <- pull <- on-demand Windows VM with a GPU.
       return (
         <svg viewBox="0 0 360 206" className="stage-svg" aria-hidden="true">
           <rect x="6" y="18" width="112" height="44" rx="6" className="st-g-fill" />

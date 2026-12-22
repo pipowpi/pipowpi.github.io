@@ -49,8 +49,8 @@ All component code uses tokens (`bg-sheet`, `text-lead`), never raw hex.
 
 - **Amber (`--accent`)** is for actions and "now": buttons, links, focus, the running MS stage, the deploy step.
 - **Stage colors** tell career stages and projects apart. They never mean pass or fail.
-  - Career: Learn the craft = pink, Make it scale = teal, Own the platform = coral, Bring RTX GPUs to CI = lime, MS = amber. The switch is drawn in ink.
-  - Projects: 3D head reconstruction = pink, RISC-V CPU = teal, VLM project = coral, open RTX CI design = lime, this site = amber.
+  - Career: Learn the craft = pink, Make it scale = teal, Own the platform = coral, GPU CI on Windows = lime, MS = amber. The switch is drawn in ink.
+  - Projects: 3D head reconstruction = pink, RISC-V CPU = teal, VLM project = coral, pull-based GPU CI design = lime, this site = amber.
   - Inside a project card or a Work case study, `--accent` is set to that item's color, so its icon, numbers, links and diagram highlight follow.
 - **Green (`--pass`)** stays for done checklist items.
 - **Topics** have one color each, everywhere (writing tags and filters, post pages, the About toolbox, the home focus areas): lime = infrastructure and GPUs, teal = CI/CD, coral = ML platforms and MLOps, pink = backend and security, amber = vision and AI, ink = languages. The map lives in `src/data/site.js` (`TOPIC_TONE`).
@@ -300,20 +300,20 @@ A 14px label with a dot. The dot's shape and motion also carry the state, so col
 | Diagram | Shows | Used on |
 |---|---|---|
 | `api` | Client, API service, database and file storage | Home, Backend and APIs |
-| `gpuvm` | GPU bound to vfio-pci, device plugin, Windows VM in a KubeVirt pod | Home, Infrastructure; GPU passthrough post |
-| `pipeline` | Build, Linux and Windows RTX tests, ship; Prometheus and Grafana | Home, CI/CD and monitoring |
+| `gpuvm` | Dedicated GPU attached to an ephemeral Windows VM on Kubernetes | Home, Infrastructure |
+| `pipeline` | Build, Linux and Windows GPU tests, ship; Prometheus and Grafana | Home, CI/CD and monitoring |
 | `mlops` | The Xpresso lifecycle, with the DataOps layer marked | Home, ML platforms |
-| `jobquery` | The job query service and the pull into the GPU cluster | Home, selected work; Work, NVIDIA case study |
-| `dataops` | Connectors, versioned data on Pachyderm and MinIO, Airflow | Home, selected work (Xpresso) |
+| `jobquery` | Pull-based job service and GPU runner workflow | Home, selected work; Work, NVIDIA case study |
+| `dataops` | Connectors, versioned data on Pachyderm and MinIO | Home, selected work (Xpresso) |
 | `mesh` | One photo in, a 3D head mesh out | Projects, 3D head reconstruction |
 | `riscv` | One load instruction through fetch, decode, execute, memory, write back | Projects, RISC-V CPU |
 | `vlm` | Patches, vision encoder, adapter, language model tokens | Projects, VLM project; VLM post |
-| `pullloop` | Ask, hand out, fresh VM, report and destroy | Projects, open RTX CI design |
-| `pushpull` | Push needs a way in; pull only reaches out | Push or pull post |
-| `stride` | STRIDE letters on the parts of a CI cluster | STRIDE post |
+| `pullloop` | Ask, hand out, fresh VM, report and destroy | Pull-based CI flow |
+| `pushpull` | Push vs pull dispatch comparison | Push or pull post |
+| `stride` | Six security boundaries on a CI cluster | CI security post |
 
 - Lines in ink, one highlight in the section's color. Every drawing has a caption or text next to it that says what it shows. Posts name theirs in front matter (`diagram:` and `caption:`).
-- `jobquery` (the RTX CI flow) replaced the old 3D canvas on the Work page. It is wider than a phone, so below 520px it scrolls sideways with a "Swipe" hint rather than shrinking the labels.
+- `jobquery` replaced the old 3D canvas on the Work page. It is wider than a phone, so below 520px it scrolls sideways with a "Swipe" hint rather than shrinking the labels.
 - Each drawing is a function of its step. `Motif` prerenders one frame per step, stacked, and shows the one matching `data-step`. `entry-client.jsx` advances it while the drawing is on screen and motion is allowed. There is no React in the browser for diagrams. The resting frame is shown first, so the drawing is complete before any JavaScript runs.
 - Do not put a `display` utility (`block`, `flex`) on a diagram; the frames need the diagram's own grid.
 

@@ -3,9 +3,10 @@ import { COURSE } from '../../data/projects.js';
 import { WORK_SUMMARIES } from '../../data/work.js';
 import { ShowMeChart } from '../ShowMeChart.jsx';
 import { StaticDiagram } from '../Diagram.jsx';
-import { Icon, Wrap, cn, enDash, useHref } from '../ui.jsx';
+import { Icon, Wrap, cn, enDash, tone, useHref } from '../ui.jsx';
 
 const SHOWME_ROWS = COURSE.find((p) => p.id === 'vlm')?.benchmark;
+const WORK_HUE = { 'rtx-ci': 'lime', xpresso: 'teal' };
 
 export function SelectedWork({ trackPrefix = 'selected', compact = false } = {}) {
   const href = useHref();
@@ -15,18 +16,24 @@ export function SelectedWork({ trackPrefix = 'selected', compact = false } = {})
         <article
           key={c.slug}
           id={c.id}
-          className={
+          style={tone(WORK_HUE[c.slug] || 'accent')}
+          className={cn(
+            'work-row group relative border-l-2 border-l-accent pl-5 pr-3 md:pl-6 md:pr-4',
             compact
               ? 'grid grid-cols-1 gap-4 py-7 md:py-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-10'
-              : 'grid grid-cols-1 gap-6 py-8 md:py-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)_auto] lg:items-center lg:gap-10'
-          }
+              : 'grid grid-cols-1 gap-6 py-8 md:py-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)_auto] lg:items-center lg:gap-10',
+          )}
         >
           <div className="min-w-0">
             <p className="font-mono text-caption text-lead">
-              <span className="font-medium text-ink">{c.org}</span> · {enDash(c.dates)}
+              <span className="font-medium text-accent">{c.org}</span> · {enDash(c.dates)}
             </p>
             <h3 className="mt-2 font-display text-h3 font-normal leading-tight text-ink">
-              <a href={href(`work/${c.slug}/`)} data-track={`${trackPrefix}-${c.slug}`} className="transition-colors hover:text-accent">
+              <a
+                href={href(`work/${c.slug}/`)}
+                data-track={`${trackPrefix}-${c.slug}`}
+                className="transition-colors after:absolute after:inset-0 group-hover:text-accent"
+              >
                 {c.title}
               </a>
             </h3>
@@ -45,13 +52,12 @@ export function SelectedWork({ trackPrefix = 'selected', compact = false } = {})
           )}
 
           <div className="lg:text-right">
-            <a
-              href={href(`work/${c.slug}/`)}
-              data-track={`${trackPrefix}-${c.slug}`}
-              className="inline-flex min-h-10 items-center gap-1.5 font-medium text-accent underline decoration-[color-mix(in_srgb,var(--accent)_40%,transparent)] underline-offset-4 hover:decoration-accent"
+            <span
+              aria-hidden="true"
+              className="inline-flex min-h-10 items-center gap-1.5 font-medium text-accent underline decoration-[color-mix(in_srgb,var(--accent)_40%,transparent)] underline-offset-4 transition-transform duration-(--duration-fast) group-hover:translate-x-0.5 group-hover:decoration-accent"
             >
               Overview<Icon name="arrow" className="size-4" />
-            </a>
+            </span>
           </div>
         </article>
       ))}

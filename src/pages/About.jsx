@@ -11,7 +11,7 @@ const DOMAIN_PROOF = {
   cicd: ['GPU CI & Xpresso.ai', 'work/rtx-ci/'],
   iac: ['Multi-cloud & bare-metal', 'work/xpresso/'],
   sys: ['RV64IMA CPU & Xpresso.ai', 'projects/#riscv'],
-  sec: ['Outbound-only GPU CI', 'work/rtx-ci/'],
+  sec: ['GPU CI security review', 'work/rtx-ci/'],
 };
 
 const INSPIRATION = [

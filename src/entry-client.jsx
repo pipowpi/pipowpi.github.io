@@ -94,7 +94,63 @@ function toggleXray(force) {
   xrayRaf = requestAnimationFrame(tick);
 }
 
+// ---- Direct copy-to-clipboard for all mailto: links (never launches an unwanted mail client).
+let copyToast = null;
+let copyTimer = 0;
+function copyEmail(email) {
+  const clean = email.replace(/^mailto:/i, '').split('?')[0];
+  const done = () => {
+    if (!copyToast) {
+      copyToast = document.createElement('div');
+      copyToast.className = 'copy-toast';
+      copyToast.setAttribute('role', 'status');
+      copyToast.setAttribute('aria-live', 'polite');
+      document.body.appendChild(copyToast);
+    }
+    copyToast.textContent = `Copied ${clean}`;
+    copyToast.dataset.show = '1';
+    clearTimeout(copyTimer);
+    copyTimer = setTimeout(() => { if (copyToast) copyToast.dataset.show = '0'; }, 2000);
+  };
+  if (navigator.clipboard?.writeText) {
+    navigator.clipboard.writeText(clean).then(done).catch(() => {
+      const ta = document.createElement('textarea');
+      ta.value = clean; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;opacity:0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch (e) { /* ignore */ }
+      ta.remove(); done();
+    });
+  } else {
+    const ta = document.createElement('textarea');
+    ta.value = clean; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;opacity:0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (e) { /* ignore */ }
+    ta.remove(); done();
+  }
+}
+window.__copyEmail = copyEmail;
+
+function selectArchTab(tab) {
+  const deck = tab?.closest('[data-arch-deck]');
+  if (!deck) return;
+  const id = tab.dataset.archTab;
+  deck.querySelectorAll('[data-arch-tab]').forEach((b) => {
+    b.setAttribute('aria-selected', String(b === tab));
+  });
+  deck.querySelectorAll('[data-arch-panel]').forEach((panel) => {
+    panel.hidden = panel.dataset.archPanel !== id;
+  });
+}
+
 document.addEventListener('click', (e) => {
+  const mailLink = e.target.closest('a[href^="mailto:"]');
+  if (mailLink && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+    e.preventDefault();
+    copyEmail(mailLink.getAttribute('href') || '');
+    return;
+  }
+  const archTab = e.target.closest('[data-arch-tab]');
+  if (archTab) { selectArchTab(archTab); return; }
   const theme = e.target.closest('[data-theme-toggle]');
   if (theme) {
     const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
@@ -142,6 +198,31 @@ document.addEventListener('click', (e) => {
     }
     return;
   }
+  const smirkView = e.target.closest('[data-smirk-view-btn]');
+  if (smirkView) {
+    const strip = smirkView.closest('[data-smirk-strip]');
+    if (strip) {
+      const mode = smirkView.dataset.smirkViewBtn;
+      strip.dataset.smirkView = mode;
+      strip.querySelectorAll('[data-smirk-view-btn]').forEach((b) => b.setAttribute('aria-pressed', String(b === smirkView)));
+      strip.querySelectorAll('[data-smirk-grid]').forEach((g) => { g.hidden = mode !== 'grid'; });
+      strip.querySelectorAll('[data-smirk-wipe]').forEach((w) => { w.hidden = mode !== 'wipe'; });
+    }
+    return;
+  }
+  const riscvBtn = e.target.closest('[data-riscv-cycle]');
+  if (riscvBtn) {
+    const trace = riscvBtn.closest('[data-riscv-trace]');
+    if (trace) {
+      const idx = riscvBtn.dataset.riscvCycle;
+      trace.dataset.activeCycle = idx;
+      trace.querySelectorAll('[data-riscv-cycle]').forEach((b) => b.setAttribute('aria-pressed', String(b === riscvBtn)));
+      trace.querySelectorAll('[data-riscv-cell]').forEach((cell) => { cell.dataset.active = cell.dataset.riscvCell === idx ? '1' : '0'; });
+      const readout = trace.querySelector('[data-riscv-readout]');
+      if (readout && riscvBtn.dataset.cycleNote) readout.textContent = riscvBtn.dataset.cycleNote;
+    }
+    return;
+  }
   const clps = e.target.closest('[data-clps]');
   if (clps) {
     const box = clps.parentElement;
@@ -150,6 +231,13 @@ document.addEventListener('click', (e) => {
     clps.setAttribute('aria-expanded', String(open));
     clps.querySelector('.clps-text').textContent = `${open ? 'Hide' : 'Show'} ${clps.dataset.label}`;
     clps.querySelector('.clps-sign').textContent = open ? '−' : '+';
+  }
+});
+document.addEventListener('input', (e) => {
+  const slider = e.target.closest('[data-smirk-slider]');
+  if (slider) {
+    const stage = slider.closest('.smirk-wipe-stage');
+    if (stage) stage.style.setProperty('--wipe', `${slider.value}%`);
   }
 });
 syncThemeButtons();
@@ -161,6 +249,14 @@ if (!/Mac|iPhone|iPad/.test(navigator.userAgentData?.platform || navigator.platf
 }
 function openPalette() { import('./palette.js').then((m) => m.openPalette()); }
 document.addEventListener('keydown', (e) => {
+  const archTab = e.target.closest('[data-arch-tab]');
+  if (archTab && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+    const tabs = [...archTab.closest('[data-arch-deck]').querySelectorAll('[data-arch-tab]')];
+    const idx = tabs.indexOf(archTab);
+    const next = tabs[(idx + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
+    if (next) { e.preventDefault(); selectArchTab(next); next.focus(); }
+    return;
+  }
   const typing = e.target.closest('input, textarea, select, [contenteditable]');
   if (!typing && !e.metaKey && !e.ctrlKey && !e.altKey && e.shiftKey && e.key.toLowerCase() === 'x') {
     e.preventDefault();
@@ -434,6 +530,18 @@ function initProjectZoom() {
   dialog.addEventListener('cancel', (e) => {
     e.preventDefault();
     closeProject();
+  });
+
+  dialog.addEventListener('keydown', (e) => {
+    if (!dialog.open || !activeId) return;
+    if (e.target.closest('input, textarea, select, [data-head-canvas]')) return;
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      mountDetail(ids[(ids.indexOf(activeId) - 1 + ids.length) % ids.length]);
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      mountDetail(ids[(ids.indexOf(activeId) + 1) % ids.length]);
+    }
   });
 
   const openFromHash = () => {

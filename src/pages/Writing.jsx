@@ -1,5 +1,4 @@
 import { POSTS as posts, UPCOMING } from '../data/posts.js';
-import { Motif } from '../components/Diagrams.jsx';
 import { topicTone } from '../data/site.js';
 import { Layout } from '../components/Layout.jsx';
 import { Chip, Island, PageHead, Section, Wrap, tone } from '../components/ui.jsx';
@@ -24,17 +23,12 @@ function WhyIWrite() {
   );
 }
 
-// Drafts that are not published yet: titles only, no links.
+// Drafts that are not published yet: titles only, no links or diagram thumbnails.
 function Upcoming() {
   return (
     <ul className="border-b border-rule">
       {UPCOMING.map((p) => (
-        <li key={p.slug} className="grid grid-cols-1 gap-x-6 gap-y-1.5 border-t border-rule py-5 md:grid-cols-[200px_minmax(0,1fr)_auto]" style={tone(topicTone(p.tags[0]))}>
-          {p.diagram ? (
-            <span className="hidden h-[112px] items-center justify-center well py-2.5 pl-3 pr-2 md:flex">
-              <Motif name={p.diagram} tone={topicTone(p.tags[0])} className="h-full w-full" />
-            </span>
-          ) : <span className="hidden md:block" />}
+        <li key={p.slug} className="grid grid-cols-1 gap-x-6 gap-y-1.5 border-t border-rule py-5 md:grid-cols-[minmax(0,1fr)_auto]" style={tone(topicTone(p.tags[0]))}>
           <span className="min-w-0">
             <span className="flex items-center gap-2.5 font-display text-h4 font-semibold leading-snug text-ink"><i aria-hidden="true" className="inline-block size-2.5 shrink-0 rounded-sm bg-accent" />{p.title}</span>
             <span className="mt-1 block max-w-[62ch] text-body leading-relaxed text-lead">{p.summary}</span>
