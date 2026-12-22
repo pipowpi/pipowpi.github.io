@@ -129,6 +129,51 @@ for (const f of walk(path.join(ROOT, 'src')).filter((f) => f.endsWith('.jsx'))) 
   });
 }
 
+// ---- Writing hygiene: forbid em dashes and prose semicolons in site copy and posts
+for (const f of walk(path.join(ROOT, 'src/data')).filter((f) => f.endsWith('.js'))) {
+  const rel = path.relative(ROOT, f);
+  fs.readFileSync(f, 'utf8').split('\n').forEach((line, i) => {
+    const trimmed = line.trim();
+    if (trimmed.startsWith('//')) return;
+    if (/\u2014| \u2013 /.test(line)) fail(`${rel}:${i + 1}`, 'avoid em dashes in portfolio copy');
+    for (const m of line.matchAll(/(['"`])((?:\\.|(?!\1).)*)\1/g)) {
+      const str = m[2].replace(/&[a-zA-Z0-9#]+;/g, '');
+      if (/;\s/.test(str)) fail(`${rel}:${i + 1}`, 'avoid prose semicolons in portfolio copy');
+    }
+  });
+}
+for (const name of fs.readdirSync(postDir).filter((n) => n.endsWith('.md'))) {
+  const rel = `content/posts/${name}`;
+  fs.readFileSync(path.join(postDir, name), 'utf8').split('\n').forEach((line, i) => {
+    if (/\u2014| \u2013 /.test(line)) fail(`${rel}:${i + 1}`, 'avoid em dashes in post copy');
+    const clean = line.replace(/`[^`]*`/g, '').replace(/&[a-zA-Z0-9#]+;/g, '');
+    if (/;\s/.test(clean)) fail(`${rel}:${i + 1}`, 'avoid prose semicolons in post copy');
+  });
+}
+
+// ---- Scene contrast: every Home project scene's text and link colors pass WCAG AA (4.5:1) on its
+// background, in both themes.
+{
+  const css = fs.readFileSync(path.join(ROOT, 'src/styles.css'), 'utf8');
+  const lum = (hex) => {
+    const c = hex.replace('#', '').match(/../g).map((h) => parseInt(h, 16) / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  };
+  const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => m - n); return (y + 0.05) / (x + 0.05); };
+  for (const theme of ['dark', 'light']) {
+    const block = css.match(new RegExp(`\\[data-theme="${theme}"\\][^{]*\\{([^}]*)\\}`))?.[1] || '';
+    const v = (name) => block.match(new RegExp(`--${name}:\\s*(#[0-9A-Fa-f]{6})`))?.[1];
+    for (const hue of ['teal', 'lime', 'coral']) {
+      const bg = v(`scene-${hue}-bg`);
+      if (!bg) { fail(`styles.css ${theme}`, `missing --scene-${hue}-bg`); continue; }
+      for (const [name, color] of [['ink', v(`scene-${hue}-ink`)], ['lead', v(`scene-${hue}-lead`)], ['kicker', v(`scene-${hue}-kicker`)], ['link', v('scene-link')]]) {
+        if (!color) fail(`styles.css ${theme}`, `missing scene ${hue} ${name} color`);
+        else if (ratio(color, bg) < 4.5) fail(`styles.css ${theme}`, `scene ${hue} ${name} contrast ${ratio(color, bg).toFixed(2)} is under 4.5`);
+      }
+    }
+  }
+}
+
 if (errors.length) {
   console.error(`Checks failed (${errors.length}):\n  ${errors.join('\n  ')}`);
   process.exit(1);

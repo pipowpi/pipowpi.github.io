@@ -81,7 +81,7 @@ export function Chip({ variant = 'tag', icon, className = '', children, ...rest 
 
 const STATUS = {
   passed: { label: 'Passed', dot: 'bg-pass', text: 'text-pass' },
-  running: { label: 'In progress', dot: 'bg-run animate-[blink_1.4s_ease-in-out_infinite]', text: 'text-run' },
+  running: { label: 'In progress', dot: 'bg-run animate-[blink_2.4s_ease-in-out_infinite]', text: 'text-run' },
   planned: { label: 'Planned', dot: 'border-[1.5px] border-dashed border-queue', text: 'text-lead' },
 };
 

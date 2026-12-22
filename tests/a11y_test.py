@@ -25,7 +25,7 @@ def no_analytics(target):
     """Answer GoatCounter's script with an empty one, so tests never depend on (or count as) visits."""
     target.route('https://gc.zgo.at/**', lambda r: r.fulfill(status=200, content_type='application/javascript', body=''))
 
-PAGES = ['', 'work/', 'projects/', 'writing/', 'about/', '404.html']
+PAGES = ['', 'work/', 'work/rtx-ci/', 'work/xpresso/', 'projects/', 'writing/', 'about/', '404.html']
 SIZES = {'390': {'width': 390, 'height': 844}, '1440': {'width': 1440, 'height': 900}}
 
 CHECK_JS = r"""

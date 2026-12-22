@@ -47,31 +47,24 @@ const WAYPOINTS = [
     years: '2017 - 2024', org: 'Abzooba', title: 'Xpresso.ai MLOps Platform',
     sub: 'Core architect for data versioning, DevOps automation and full-stack services.',
     tools: [
-      { name: 'CI/CD', icon: 'cicd' },
-      { name: 'DVC', icon: 'dvc' },
-      { name: 'Containers', icon: 'docker' },
       { name: 'Python', icon: 'python' },
       { name: 'Kubernetes', icon: 'k8s' },
       { name: 'FastAPI', icon: 'bolt' },
       { name: 'ONNX', icon: 'onnx' },
-      { name: 'MinIO', icon: 'storage' },
     ],
-    href: 'work/#abzooba',
+    href: 'work/xpresso/',
   },
   {
     id: 'w2', tone: 'lime', u: 0.58, v: 0.56, side: 'right-below',
-    years: '2025 - 2026', org: 'Nvidia', title: 'Kubernetes RTX Infrastructure for CI on Windows',
-    sub: 'On-demand Windows VMs with VFIO GPU passthrough, pull-based job orchestration and STRIDE security.',
+    years: '2025 - 2026', org: 'NVIDIA', title: 'Kubernetes RTX Infrastructure for CI on Windows',
+    sub: 'On-demand Windows VMs with dedicated GPUs, plus PyTorch CI support for DGX Spark.',
     tools: [
       { name: 'RTX GPUs', icon: 'gpu' },
       { name: 'KubeVirt', icon: 'sys' },
-      { name: 'Windows VMs', icon: 'win' },
-      { name: 'Virtualization', icon: 'virt' },
-      { name: 'Kubernetes', icon: 'k8s' },
       { name: 'VFIO', icon: 'vfio' },
-      { name: 'STRIDE', icon: 'shield' },
+      { name: 'Kubernetes', icon: 'k8s' },
     ],
-    href: 'work/#nvidia',
+    href: 'work/rtx-ci/',
   },
   {
     id: 'w3', tone: 'accent', u: 0.85, v: 0.44, side: 'left-above',
@@ -80,9 +73,7 @@ const WAYPOINTS = [
     tools: [
       { name: 'PyTorch', icon: 'torch' },
       { name: 'VLMs', icon: 'vlm' },
-      { name: 'C++', icon: 'sys' },
       { name: 'SMIRK/GNM', icon: 'mesh' },
-      { name: 'RISC-V', icon: 'cpu' },
       { name: 'SystemVerilog', icon: 'wave' },
     ],
     href: 'projects/',
@@ -129,7 +120,7 @@ export function Hero() {
           <text x="0" y="2" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="8" fontWeight="600" fill="var(--accent)">IN → US</text>
         </g>
         <g data-trail-pins />
-        {/* Articulated headphone climber (walks India stops, boards flight at Nvidia, lands at Stony Brook) */}
+        {/* Articulated headphone climber (walks India stops, boards flight at NVIDIA, lands at Stony Brook) */}
         <g data-trail-climber className="climber" data-walking="false" opacity="0">
           <g className="climber-body" stroke="var(--ink)" strokeWidth="1.9" fill="none" strokeLinecap="round" strokeLinejoin="round">
             <g className="climber-leg climber-leg-a"><path d="M0 -8 L-4.5 1" /></g>
@@ -143,7 +134,7 @@ export function Hero() {
             <circle cx="5.2" cy="-23" r="1.5" fill="var(--accent)" stroke="none" />
           </g>
         </g>
-        {/* Airplane for the Nvidia (India) -> Stony Brook (US) leg */}
+        {/* Airplane for the NVIDIA (India) -> Stony Brook (US) leg */}
         <g data-trail-plane className="flight-plane" opacity="0">
           <path d="M-12 0 L-5 -2 L1 -9 L4 -9 L2 -2 L9 -1.5 L13 0 L9 1.5 L2 2 L4 9 L1 9 L-5 2 Z" fill="var(--paper)" stroke="var(--accent)" strokeWidth="1.6" strokeLinejoin="round" />
           <path d="M-11 -3.5 L-8 -3.5 L-6.5 0 L-8 3.5 L-11 3.5 L-9.5 0 Z" fill="var(--accent)" />
@@ -162,8 +153,8 @@ export function Hero() {
               {SITE.availability}
             </p>
           </div>
-          <h1 className="mt-4 font-display text-h1 font-semibold leading-[1.06] tracking-tight md:text-display">
-            {HERO.titleLead} <em className="font-medium text-accent not-italic md:italic">{HERO.titleAccent}</em>
+          <h1 className="mt-4 font-display text-h1 font-normal leading-[1.08] tracking-tight md:text-display">
+            {HERO.titleLead} <em className="font-script font-normal tracking-normal text-accent not-italic">{HERO.titleAccent}</em>
           </h1>
           <div className="mt-7 flex flex-wrap items-center gap-3">
             <Button primary href={href('work/')} data-track="hero-work">See my work</Button>

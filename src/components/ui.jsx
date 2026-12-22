@@ -34,44 +34,6 @@ export function Mark({ name, size = 'md', className = '' }) {
   );
 }
 
-// Framed animated action emblem for page headers (Work: laptop terminal, Projects: wrench build, Writing: pen writing).
-export function ActionIcon({ kind, className = 'size-10 md:size-11' }) {
-  const inner = kind === 'work' ? (
-    <svg viewBox="0 0 24 24" className="size-full text-accent" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      {/* Laptop screen & desk base */}
-      <rect x="3.5" y="4" width="17" height="11.5" rx="1.8" />
-      <path d="M2 18.5h20" strokeWidth="2" />
-      <path d="M5 15.5l-1.5 3h17l-1.5-3" strokeWidth="1.5" />
-      {/* Live terminal prompt & typing code lines */}
-      <path d="M6.8 8.2l2 1.6-2 1.6" strokeWidth="1.7" />
-      <path d="M11 8.5h6" className="act-code" strokeWidth="1.7" />
-      <path d="M11 11.4h4" className="act-code act-code-2" strokeWidth="1.7" />
-      <rect x="15.8" y="10.5" width="1.6" height="1.9" rx="0.4" fill="currentColor" stroke="none" className="act-pulse" />
-    </svg>
-  ) : kind === 'projects' ? (
-    <svg viewBox="0 0 24 24" className="size-full text-accent" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <g className="act-wrench">
-        <path d="M14.7 6.3a4 4 0 0 0-5.1 5.1L4.5 16.5l3 3 5.1-5.1a4 4 0 0 0 5.1-5.1l-2.3 2.3-2.2-.8-.8-2.2z" />
-      </g>
-      <path d="M18.5 3.2l.7 1.7 1.7.7-1.7.7-.7 1.7-.7-1.7-1.7-.7 1.7-.7z" fill="currentColor" stroke="none" className="act-pulse" />
-    </svg>
-  ) : (
-    <svg viewBox="0 0 24 24" className="size-full text-accent" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <g className="act-pen">
-        <path d="M4.5 17h3.6L19 6.2 15.4 2.6 4.5 13.4z" />
-        <path d="M12.8 5.2l3.6 3.6" />
-      </g>
-      <path d="M3.5 20.5h16.5" className="act-ink" strokeWidth="2" />
-    </svg>
-  );
-
-  return (
-    <span className={cn('inline-flex shrink-0 items-center justify-center rounded-lg border border-[color-mix(in_srgb,var(--accent)_42%,var(--rule-strong))] bg-[color-mix(in_srgb,var(--accent)_10%,var(--sheet))] p-2', className)}>
-      {inner}
-    </span>
-  );
-}
-
 // A sheet is the one card surface: for things that are objects (case studies, projects, posts).
 export function Sheet({ as: Tag = 'div', interactive = false, className = '', children, ...rest }) {
   return (
@@ -149,10 +111,10 @@ export function Wrap({ className = '', children }) {
 export function Section({ id, label, note, aside, wide = false, tight = false, className = '', children }) {
   const titleId = id ? `${id}-title` : undefined;
   return (
-    <section id={id} aria-labelledby={titleId} className={cn('grid grid-cols-1 gap-x-10 gap-y-5 border-t border-rule', tight ? 'py-6' : 'py-8 lg:py-10', !wide && 'lg:grid-cols-[180px_minmax(0,1fr)]', className)}>
+    <section id={id} aria-labelledby={titleId} className={cn('grid grid-cols-1 gap-x-10 gap-y-5 border-t border-rule', tight ? 'py-6 md:py-8' : 'py-10 md:py-14', !wide && 'lg:grid-cols-[180px_minmax(0,1fr)]', className)}>
       <div className={cn(aside && 'flex flex-wrap items-center justify-between gap-4')}>
         <div>
-          <h2 id={titleId} className="font-display text-h4 font-semibold leading-tight text-ink">{label}</h2>
+          <h2 id={titleId} className="font-display text-h4 font-normal leading-tight text-ink">{label}</h2>
           {note && <p className="mt-1.5 text-caption leading-snug text-lead">{note}</p>}
         </div>
         {aside}
@@ -162,14 +124,15 @@ export function Section({ id, label, note, aside, wide = false, tight = false, c
   );
 }
 
-// `art` is a picture beside the text: on the right from 1024px up, and above the title, small, on
-// narrower screens. `aside` sits under the text when there is art, and on the right when there is not.
-export function PageHead({ title, children, aside, art }) {
+// Shared editorial masthead across top-level pages: mono index eyebrow above H1, Baumans H1 with Script accent,
+// and consistent top/bottom spacing so every page shares the same frame while varying its content centerpiece.
+export function PageHead({ eyebrow, title, children, aside, art }) {
   return (
-    <header className={cn('grid grid-cols-1 gap-5 pt-7 pb-6 md:pt-9', art ? 'lg:grid-cols-[minmax(0,1fr)_minmax(0,320px)] lg:items-center lg:gap-12' : 'lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end')}>
+    <header className={cn('grid grid-cols-1 gap-6 pt-8 pb-7 md:pt-10 md:pb-8', art ? 'lg:grid-cols-[minmax(0,1fr)_minmax(0,320px)] lg:items-center lg:gap-12' : 'lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end')}>
       <div>
-        <h1 className="font-display text-h2 font-semibold leading-[1.12] md:text-h1">{title}</h1>
-        {children && <div className="mt-2.5 max-w-[66ch] text-body leading-relaxed text-lead">{children}</div>}
+        {eyebrow && <p className="font-mono text-caption text-lead">{eyebrow}</p>}
+        <h1 className={cn('font-display text-h2 font-normal leading-[1.12] tracking-tight text-ink md:text-h1', eyebrow && 'mt-2')}>{title}</h1>
+        {children && <div className="mt-2.5 max-w-[64ch] text-body leading-relaxed text-lead">{children}</div>}
         {art && aside && <div className="mt-4">{aside}</div>}
       </div>
       {art ? <div className="order-first lg:order-none">{art}</div> : aside}
@@ -180,18 +143,16 @@ export function PageHead({ title, children, aside, art }) {
 // Key facts as a ruled definition table, like the header block of a spec sheet.
 export function Glance({ items, className = '' }) {
   return (
-    <dl className={cn('grid grid-cols-1 gap-x-6 sm:grid-cols-2 lg:grid-cols-4', className)}>
+    <dl className={cn('grid grid-cols-2 gap-x-4 sm:gap-x-6 lg:grid-cols-4', className)}>
       {items.map(([k, v]) => (
-        <div key={k} className="border-t border-rule py-3">
+        <div key={k} className="min-w-0 border-t border-rule py-2.5 sm:py-3">
           <dt className="t-label font-normal text-lead">{k}</dt>
-          <dd className="mt-0.5 text-body font-medium leading-snug tabular-nums lining-nums text-ink">{v}</dd>
+          <dd className="mt-0.5 text-small font-medium leading-snug tabular-nums lining-nums text-ink sm:text-body">{v}</dd>
         </div>
       ))}
     </dl>
   );
 }
-
-
 
 // Pause or play every animation on the site. Plain markup: the click handler lives in
 // entry-client.jsx, and the saved choice is applied before first paint by the boot script.

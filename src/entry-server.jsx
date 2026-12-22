@@ -13,6 +13,8 @@ export function routes(posts) {
   return [
     { page: 'home', file: 'index.html', root: '' },
     { page: 'work', file: 'work/index.html', root: '../' },
+    { page: 'caseStudy', slug: 'rtx-ci', file: 'work/rtx-ci/index.html', root: '../../', title: PYTORCH_CI.title, description: 'GPU-backed CI for PyTorch on Windows, and PyTorch CI support for NVIDIA DGX Spark.' },
+    { page: 'caseStudy', slug: 'xpresso', file: 'work/xpresso/index.html', root: '../../', title: XPRESSO.title, description: 'End-to-end MLOps platform for data versioning, training, serving and deployment, built from software engineer to core architect.' },
     { page: 'projects', file: 'projects/index.html', root: '../' },
     { page: 'writing', file: 'writing/index.html', root: '../' },
     { page: 'about', file: 'about/index.html', root: '../' },
@@ -27,16 +29,16 @@ const urlOf = (route) => SITE.url + route.file.replace(/index\.html$/, '');
 // Share card for each page (assets/og/<key>.png). The build copies the default card to every key;
 // scripts/og.py then draws the real one from ogCards() below (CI does this on every deploy).
 const HOME_LINE = 'I’ve spent eight years building software and ML systems, and now I’m going deeper into the intelligence behind them.';
-const ogKey = (route) => (route.page === 'post' ? `post-${route.slug}` : route.page);
+const ogKey = (route) => (route.page === 'post' ? `post-${route.slug}` : route.page === 'caseStudy' ? `work-${route.slug}` : route.page);
 const hasCard = (route) => !['styleguide', '404'].includes(route.page);
 export function ogCards(routes) {
   return routes.filter(hasCard).map((r) => {
-    const section = r.page === 'post' ? 'writing' : r.page;
+    const section = r.page === 'post' ? 'writing' : r.page === 'caseStudy' ? 'work' : r.page;
     return {
       key: ogKey(r),
-      kicker: r.page === 'home' ? '' : r.page === 'post' ? '/writing' : `/${r.page}`,
+      kicker: r.page === 'home' ? '' : r.page === 'post' ? '/writing' : r.page === 'caseStudy' ? '/work' : `/${r.page}`,
       tone: SECTION_TONE[section] || 'accent',
-      title: r.page === 'home' ? HOME_LINE : r.page === 'post' ? r.title : PAGE_META[r.page].description,
+      title: r.page === 'home' ? HOME_LINE : (r.page === 'post' || r.page === 'caseStudy') ? r.title : PAGE_META[r.page].description,
     };
   });
 }
@@ -53,7 +55,7 @@ function jsonLd(route, url) {
 }
 
 export function render(route) {
-  const meta = route.page === 'post' ? { title: route.title, description: route.description } : PAGE_META[route.page];
+  const meta = (route.page === 'post' || route.page === 'caseStudy') ? { title: route.title, description: route.description } : PAGE_META[route.page];
   const title = meta.title === SITE.name ? SITE.name : `${meta.title} | ${SITE.name}`;
   const url = urlOf(route);
   const ld = jsonLd(route, url);
@@ -63,7 +65,7 @@ export function render(route) {
     route.index === false ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url}">`,
     `<meta property="og:title" content="${esc(title)}">`,
     `<meta property="og:description" content="${esc(meta.description)}">`,
-    `<meta property="og:type" content="${route.page === 'post' ? 'article' : 'website'}">`,
+    `<meta property="og:type" content="${route.page === 'post' || route.page === 'caseStudy' ? 'article' : 'website'}">`,
     `<meta property="og:url" content="${url}">`,
     `<meta property="og:image" content="${SITE.url}${hasCard(route) ? `assets/og/${ogKey(route)}.png` : 'assets/img/og.png'}">`,
     '<meta property="og:image:width" content="1200">',
@@ -71,9 +73,7 @@ export function render(route) {
     '<meta name="twitter:card" content="summary_large_image">',
     `<link rel="alternate" type="application/rss+xml" title="${esc(SITE.name)}: writing" href="${route.root}writing/feed.xml">`,
     '<meta name="color-scheme" content="light dark">',
-    '<meta name="theme-color" content="#121316">',
-    `<link rel="preload" href="${route.root}assets/fonts/fira-sans-400.woff2" as="font" type="font/woff2" crossorigin>`,
-    `<link rel="preload" href="${route.root}assets/fonts/bitter-var.woff2" as="font" type="font/woff2" crossorigin>`,
+    '<meta name="theme-color" content="#0A0A0B">',
     SITE.goatcounter ? `<script data-goatcounter="https://${SITE.goatcounter}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>` : '',
     ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>` : '',
   ].filter(Boolean).join('\n');
@@ -86,8 +86,8 @@ function searchIndex(posts) {
   const items = [
     ...NAV_ITEMS,
     { title: 'Career', kind: 'Section', href: 'work/#career', keys: 'experience roles timeline promotions resume stages eras skills' },
-    { title: PYTORCH_CI.title, kind: 'Case study', href: 'work/#nvidia', keys: 'nvidia rtx ci pytorch windows kubevirt vfio job query service' },
-    { title: XPRESSO.title, kind: 'Case study', href: 'work/#abzooba', keys: 'abzooba xpresso mlops dataops' },
+    { title: PYTORCH_CI.title, kind: 'Case study', href: 'work/rtx-ci/', keys: 'nvidia rtx ci pytorch windows kubevirt vfio job query service' },
+    { title: XPRESSO.title, kind: 'Case study', href: 'work/xpresso/', keys: 'abzooba xpresso mlops dataops' },
     { title: HEAD.title, kind: 'Project', href: `projects/#${HEAD.id}`, keys: 'smirk gnm flame 3d face' },
     ...[...COURSE, ...PERSONAL].map((p) => ({ title: p.title, kind: 'Project', href: `projects/#${p.id}`, keys: p.context })),
     ...posts.filter((p) => !p.draft).map((p) => ({ title: p.title, kind: 'Post', href: `writing/${p.slug}/`, keys: p.tags.join(' ') })),

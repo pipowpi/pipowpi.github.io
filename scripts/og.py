@@ -70,10 +70,10 @@ def main():
     if default:
         cards = [c for c in cards if c['key'] == 'home']
     faces = '\n'.join([
-        f"@font-face {{ font-family: Bitter; src: url('{font('bitter-var.woff2')}'); font-weight: 100 900; }}",
-        f"@font-face {{ font-family: Fira; src: url('{font('fira-sans-400.woff2')}'); font-weight: 400; }}",
-        f"@font-face {{ font-family: Fira; src: url('{font('fira-sans-600.woff2')}'); font-weight: 600; }}",
-        f"@font-face {{ font-family: Anon; src: url('{font('anonymous-pro-400.woff2')}'); }}",
+        f"@font-face {{ font-family: Bitter; src: url('{font('baumans-400.woff2')}'); font-weight: 400 900; }}",
+        f"@font-face {{ font-family: Fira; src: url('{font('plus-jakarta-sans-400.woff2')}'); font-weight: 400; }}",
+        f"@font-face {{ font-family: Fira; src: url('{font('plus-jakarta-sans-600.woff2')}'); font-weight: 600; }}",
+        f"@font-face {{ font-family: Anon; src: url('{font('ibm-plex-mono-400.woff2')}'); }}",
     ])
     with sync_playwright() as p:
         browser = p.chromium.launch()

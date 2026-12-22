@@ -7,7 +7,7 @@ const html = document.documentElement;
 // which is remembered in localStorage.
 function setTheme(next) {
   html.setAttribute('data-theme', next);
-  document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute('content', next === 'dark' ? '#121316' : '#F4F4F2'));
+  document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute('content', next === 'dark' ? '#0A0A0B' : '#F7F6F3'));
   syncThemeButtons();
 }
 function savedTheme() {
@@ -39,7 +39,60 @@ function store(key, value) {
   try { localStorage.setItem(key, value); } catch (e) { /* storage unavailable */ }
 }
 
-let onMotionChange = () => {};
+// ---- Opt-in Inspect / X-Ray overlay (Shift+X or footer "Inspect" button).
+// Zero overhead when off; shows layout boundaries, viewport, theme, live FPS and build commit when on.
+let xrayRaf = 0;
+let xrayHud = null;
+function syncXrayButtons() {
+  const on = html.getAttribute('data-xray') === 'on';
+  document.querySelectorAll('[data-xray-toggle]').forEach((b) => {
+    b.setAttribute('aria-pressed', String(on));
+    b.textContent = on ? 'Inspect: on' : 'Inspect';
+  });
+}
+function toggleXray(force) {
+  const next = typeof force === 'boolean' ? force : html.getAttribute('data-xray') !== 'on';
+  if (next) html.setAttribute('data-xray', 'on');
+  else html.removeAttribute('data-xray');
+  syncXrayButtons();
+
+  if (!next) {
+    cancelAnimationFrame(xrayRaf);
+    xrayRaf = 0;
+    xrayHud?.remove();
+    xrayHud = null;
+    return;
+  }
+
+  if (!xrayHud) {
+    xrayHud = document.createElement('aside');
+    xrayHud.className = 'xray-hud';
+    xrayHud.setAttribute('aria-label', 'Page inspector telemetry');
+    document.body.appendChild(xrayHud);
+  }
+  const sha = document.querySelector('footer[data-build-sha]')?.dataset.buildSha || 'local';
+  let frames = 0;
+  let last = performance.now();
+  let fps = 60;
+  const renderHud = () => {
+    if (!xrayHud) return;
+    const theme = html.getAttribute('data-theme') || 'dark';
+    const motion = html.getAttribute('data-motion') === 'off' ? 'paused' : 'live';
+    xrayHud.innerHTML = `<span class="xray-dot" aria-hidden="true"></span><span>${window.innerWidth}×${window.innerHeight}</span><span>·</span><span>${fps} fps</span><span>·</span><span>${theme}</span><span>·</span><span>${motion}</span><span>·</span><span>${sha}</span><button type="button" data-xray-toggle class="xray-close" aria-label="Close inspector">×</button>`;
+  };
+  renderHud();
+  const tick = (now) => {
+    frames += 1;
+    if (now - last >= 500) {
+      fps = Math.round((frames * 1000) / (now - last));
+      frames = 0;
+      last = now;
+      renderHud();
+    }
+    xrayRaf = requestAnimationFrame(tick);
+  };
+  xrayRaf = requestAnimationFrame(tick);
+}
 
 document.addEventListener('click', (e) => {
   const theme = e.target.closest('[data-theme-toggle]');
@@ -56,21 +109,12 @@ document.addEventListener('click', (e) => {
     store('gkk-motion', off ? 'off' : 'on');
     syncMotionButtons();
     restartDiagrams();
-    onMotionChange();
     return;
   }
+  const xray = e.target.closest('[data-xray-toggle]');
+  if (xray) { toggleXray(); return; }
   const palette = e.target.closest('[data-palette-open]');
   if (palette) { openPalette(); return; }
-  const oc = e.target.closest('[data-overclock]');
-  if (oc) {
-    const chip = oc.closest('.hero-chip');
-    chip.classList.remove('overclock');
-    void chip.getBoundingClientRect();
-    chip.classList.add('overclock');
-    clearTimeout(chip.ocTimer);
-    chip.ocTimer = setTimeout(() => chip.classList.remove('overclock'), 4500);
-    return;
-  }
   const stepBtn = e.target.closest('[data-step-btn]');
   if (stepBtn) {
     const fig = stepBtn.closest('figure');
@@ -82,15 +126,18 @@ document.addEventListener('click', (e) => {
     }
     return;
   }
-  const stackTab = e.target.closest('[data-stack-tab]');
-  if (stackTab) {
-    const con = stackTab.closest('[data-stack-console]');
-    if (con) {
-      con.dataset.activeDomain = stackTab.dataset.stackTab;
-      con.querySelectorAll('[data-stack-tab]').forEach((b) => {
-        const on = b === stackTab;
+  const smirkTab = e.target.closest('[data-smirk-tab]');
+  if (smirkTab) {
+    const strip = smirkTab.closest('[data-smirk-strip]');
+    if (strip) {
+      const id = smirkTab.dataset.smirkTab;
+      strip.querySelectorAll('[data-smirk-tab]').forEach((b) => {
+        const on = b === smirkTab;
         b.setAttribute('aria-selected', String(on));
-        b.tabIndex = on ? 0 : -1;
+        b.setAttribute('aria-pressed', String(on));
+      });
+      strip.querySelectorAll('[data-smirk-panel]').forEach((panel) => {
+        panel.hidden = panel.dataset.smirkPanel !== id;
       });
     }
     return;
@@ -107,27 +154,19 @@ document.addEventListener('click', (e) => {
 });
 syncThemeButtons();
 syncMotionButtons();
+syncXrayButtons();
 
 if (!/Mac|iPhone|iPad/.test(navigator.userAgentData?.platform || navigator.platform || navigator.userAgent)) {
   document.querySelectorAll('[data-kbd-hint]').forEach((k) => { k.textContent = 'Ctrl K'; });
 }
 function openPalette() { import('./palette.js').then((m) => m.openPalette()); }
 document.addEventListener('keydown', (e) => {
-  const tab = e.target.closest?.('[data-stack-tab]');
-  if (tab && ['ArrowDown', 'ArrowUp', 'ArrowRight', 'ArrowLeft'].includes(e.key)) {
-    const con = tab.closest('[data-stack-console]');
-    const tabs = [...(con?.querySelectorAll('[data-stack-tab]') || [])];
-    const i = tabs.indexOf(tab);
-    if (i >= 0 && tabs.length) {
-      e.preventDefault();
-      const step = (e.key === 'ArrowDown' || e.key === 'ArrowRight') ? 1 : -1;
-      const next = tabs[(i + step + tabs.length) % tabs.length];
-      next.focus();
-      next.click();
-      return;
-    }
-  }
   const typing = e.target.closest('input, textarea, select, [contenteditable]');
+  if (!typing && !e.metaKey && !e.ctrlKey && !e.altKey && e.shiftKey && e.key.toLowerCase() === 'x') {
+    e.preventDefault();
+    toggleXray();
+    return;
+  }
   if (((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') || (e.key === '/' && !typing && !e.metaKey && !e.ctrlKey)) {
     e.preventDefault();
     openPalette();
@@ -167,7 +206,7 @@ if (spy) {
   }
 }
 
-const LOOPS = '.rot, .ping, .busy-fill, .tline, .conn, .mt-spin, .mt-scan, .tassel, .door-glow, .chip-comet, .chip-ticker, .chip-led, .terrain-trail-comet, .st-blink, .st-beam, .st-bar, .st-pulse-dot, .st-led, .st-arrow, .st-step-3, .st-step-4, .st-step-5, .st-tok-3, .st-stride, .st-trace-dot, .st-scan-y, .cue-dash, .cue-dash-rev, .cue-pulse, .cue-scan-bar, .cue-wave, .sim-sbx, .sim-sbx-bar, .sim-vm, .sim-pkt, .sim-block, .ag-chip, .ag-step, .ag-orbit, .ag-pkt, .act-spin, .act-pulse, .act-code, .act-wrench, .act-pen, .act-ink, [class*="animate-"]';
+const LOOPS = '.rot, .ping, .busy-fill, .tline, .conn, .mt-spin, .mt-scan, .tassel, .door-glow, .terrain-trail-comet, [class*="animate-"]';
 let watchLoops = () => {};
 if ('IntersectionObserver' in window) {
   const kids = new Map();
@@ -182,7 +221,7 @@ if ('IntersectionObserver' in window) {
   watchLoops = () => document.querySelectorAll(LOOPS).forEach((el) => {
     if (seen.has(el)) return;
     seen.add(el);
-    const host = el.closest('.hero-chip, .motif, .hero-stage') || el.parentElement;
+    const host = el.closest('.motif, .hero-stage') || el.parentElement;
     if (!kids.has(host)) { kids.set(host, new Set()); io.observe(host); }
     kids.get(host).add(el);
     if (shown.has(host)) el.toggleAttribute('data-paused', !shown.get(host));
@@ -192,7 +231,7 @@ if ('IntersectionObserver' in window) {
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const still = () => reduceMotion.matches || html.getAttribute('data-motion') === 'off';
-reduceMotion.addEventListener?.('change', () => { restartDiagrams(); onMotionChange(); });
+reduceMotion.addEventListener?.('change', () => { restartDiagrams(); });
 
 const timers = new Map();
 function syncDiagramButtons(el) {
@@ -212,12 +251,13 @@ function stopDiagram(el, rest) {
   if (rest) setDiagramStep(el, el.dataset.rest);
 }
 function startDiagram(el) {
-  if (timers.has(el) || still() || el.dataset.manual === '1') return;
+  if (timers.has(el) || still() || el.dataset.manual === '1' || el.dataset.noAuto === '1') return;
   const n = Number(el.dataset.steps);
+  const cadence = Math.max(Number(el.dataset.ms) || 1600, 2200);
   timers.set(el, setInterval(() => {
     if (!el.isConnected) { stopDiagram(el); dio.unobserve(el); return; }
     setDiagramStep(el, (Number(el.dataset.step) + 1) % n);
-  }, Number(el.dataset.ms)));
+  }, cadence));
 }
 const dio = 'IntersectionObserver' in window
   ? new IntersectionObserver((entries) => entries.forEach((en) => (en.isIntersecting ? startDiagram(en.target) : stopDiagram(en.target))))
@@ -274,250 +314,141 @@ if (document.querySelector('[data-git-career]')) {
   import('./git-career.js').then((m) => m.initGitCareer());
 }
 
-// ---- Per-page uniform Canvas2D backdrop (cross-fades smoothly on Home as Hero scrolls out).
-// When motion is paused (prefers-reduced-motion or Pause toggle), draws one settled frame and
-// stops the rAF loop completely, redrawing only on resize, theme change, or scroll.
-function initVectorField() {
-  const canvas = document.querySelector('[data-vector-bg]');
-  if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return;
+// ---- Interactive WebGL2 FLAME vs. GNM head mesh viewer (lazy-loaded on demand).
+function initHeadViewers(scope = document) {
+  const viewers = [...scope.querySelectorAll('[data-head-viewer]')].filter((el) => !el.closest('[hidden]'));
+  if (!viewers.length) return;
+  import('./head-viewer.js').then((m) => viewers.forEach((v) => m.mountHeadViewer(v, html)));
+}
+initHeadViewers();
 
-  const page = canvas.dataset.page || 'home';
-  const hero = document.querySelector('[data-terrain-hero]');
-  let blend = hero ? 0 : 1;
-  let targetBlend = blend;
-  const smoothstep = (k) => k * k * (3 - 2 * k);
+// ---- Projects page: shared-element zoom transition into <dialog data-project-dialog> with URL hash sync.
+function initProjectZoom() {
+  const dialog = document.querySelector('[data-project-dialog]');
+  const body = dialog?.querySelector('[data-project-dialog-body]');
+  const vault = document.querySelector('[data-project-vault]');
+  if (!dialog || !body || !vault) return;
 
-  let w = 0, h = 0, t = 0;
-  let mx = 0, my = 0, tx = 0, ty = 0, hasMouse = false;
-  let accent = '#FFB224', teal = '#38C9B0', lime = '#C3E26B', ink = '#EEEDEA';
-  let rafId = 0;
-  let dirty = false;
+  const cards = [...document.querySelectorAll('[data-project-card]')];
+  const ids = cards.map((c) => c.dataset.projectCard);
+  const prevBtn = dialog.querySelector('[data-project-prev]');
+  const nextBtn = dialog.querySelector('[data-project-next]');
+  let activeId = null;
+  let opener = null;
 
-  function drawWireframeTerrain(alphaScale = 1) {
-    if (alphaScale <= 0.01) return;
-    const rows = 18;
-    ctx.lineWidth = 1.15;
-    for (let r = 0; r < rows; r++) {
-      const baseY = h * (0.08 + (r / (rows - 1)) * 0.86);
-      const col = r < 6 ? teal : r < 12 ? lime : accent;
-      ctx.strokeStyle = r % 3 === 0 ? ink : col;
-      ctx.globalAlpha = (r % 3 === 0 ? 0.085 : 0.145) * alphaScale;
-      ctx.beginPath();
-      for (let x = 0; x <= w; x += 24) {
-        const dx = mx - x;
-        const dy = my - baseY;
-        const dist = Math.hypot(dx, dy);
-        const pull = Math.max(0, 1 - dist / (Math.min(w, h) * 0.45));
-        const wave = Math.sin(x * 0.0045 + t * 0.6 + r * 0.55) * 14 + Math.cos(x * 0.009 - t * 0.4) * 7;
-        const y = baseY + wave - pull * pull * 28;
-        if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-      }
-      ctx.stroke();
+  const syncHash = (id) => {
+    const nextUrl = id ? `${location.pathname}${location.search}#${id}` : `${location.pathname}${location.search}`;
+    if (`${location.pathname}${location.search}${location.hash}` !== nextUrl) {
+      history.replaceState(null, '', nextUrl);
     }
-    ctx.lineWidth = 0.8;
-    ctx.strokeStyle = ink;
-    ctx.globalAlpha = 0.055 * alphaScale;
-    for (let x = 80; x < w; x += 120) {
-      ctx.beginPath();
-      for (let r = 0; r < rows; r++) {
-        const baseY = h * (0.08 + (r / (rows - 1)) * 0.86);
-        const dist = Math.hypot(mx - x, my - baseY);
-        const pull = Math.max(0, 1 - dist / (Math.min(w, h) * 0.45));
-        const wave = Math.sin(x * 0.0045 + t * 0.6 + r * 0.55) * 14 + Math.cos(x * 0.009 - t * 0.4) * 7;
-        const y = baseY + wave - pull * pull * 28;
-        if (r === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-      }
-      ctx.stroke();
-    }
-  }
-
-  function drawBlueprintDots(alphaScale = 1) {
-    if (alphaScale <= 0.01) return;
-    const gap = w < 640 ? 28 : 26;
-    const rad = Math.min(w, h) * 0.34;
-    const radSq = rad * rad;
-    const hot = [];
-
-    // Batch all resting dots into 1 path and resting ticks into 1 path (~2 draw calls instead of ~1,800).
-    ctx.fillStyle = ink;
-    ctx.globalAlpha = 0.105 * alphaScale;
-    ctx.beginPath();
-    let row = 0;
-    for (let y = gap * 0.5; y < h; y += gap, row++) {
-      let col = 0;
-      for (let x = gap * 0.5; x < w; x += gap, col++) {
-        const dx = mx - x;
-        const dy = my - y;
-        const dSq = dx * dx + dy * dy;
-        const isTick = row % 4 === 1 && col % 4 === 1;
-        if (dSq < radSq) {
-          const prox = 1 - Math.sqrt(dSq) / rad;
-          if (prox > 0.25) { hot.push(x, y, prox, isTick ? 1 : 0); continue; }
-        }
-        if (!isTick) ctx.rect(x - 1, y - 1, 2, 2);
-      }
-    }
-    ctx.fill();
-
-    ctx.strokeStyle = ink;
-    ctx.lineWidth = 1;
-    ctx.globalAlpha = 0.13 * alphaScale;
-    ctx.beginPath();
-    for (let y = gap * 1.5; y < h; y += gap * 4) {
-      for (let x = gap * 1.5; x < w; x += gap * 4) {
-        ctx.moveTo(x - 3.5, y); ctx.lineTo(x + 3.5, y);
-        ctx.moveTo(x, y - 3.5); ctx.lineTo(x, y + 3.5);
-      }
-    }
-    ctx.stroke();
-
-    if (hot.length) {
-      ctx.fillStyle = accent;
-      ctx.globalAlpha = 0.28 * alphaScale;
-      ctx.beginPath();
-      for (let i = 0; i < hot.length; i += 4) {
-        if (!hot[i + 3]) {
-          const s = 2.2 + hot[i + 2] * 1.4;
-          ctx.rect(hot[i] - s * 0.5, hot[i + 1] - s * 0.5, s, s);
-        }
-      }
-      ctx.fill();
-      ctx.strokeStyle = accent;
-      ctx.globalAlpha = 0.34 * alphaScale;
-      ctx.beginPath();
-      for (let i = 0; i < hot.length; i += 4) {
-        if (hot[i + 3]) {
-          const x = hot[i], y = hot[i + 1];
-          ctx.moveTo(x - 3.5, y); ctx.lineTo(x + 3.5, y);
-          ctx.moveTo(x, y - 3.5); ctx.lineTo(x, y + 3.5);
-        }
-      }
-      ctx.stroke();
-    }
-  }
-
-  function drawFrame() {
-    ctx.clearRect(0, 0, w, h);
-    if (page === 'home') {
-      drawBlueprintDots(1 - blend * 0.78);
-      drawWireframeTerrain(blend * 0.52);
-    } else {
-      drawBlueprintDots(0.75);
-    }
-    ctx.globalAlpha = 1;
-  }
-
-  function scheduleStaticDraw() {
-    if (dirty || rafId) return;
-    dirty = true;
-    requestAnimationFrame(() => {
-      dirty = false;
-      blend = targetBlend;
-      drawFrame();
-    });
-  }
-
-  function updateScrollBlend() {
-    if (!hero) { targetBlend = 1; return; }
-    const hh = Math.max(1, hero.offsetHeight);
-    const p = Math.min(1, Math.max(0, window.scrollY / hh));
-    const k = Math.min(1, Math.max(0, (p - 0.14) / 0.56));
-    targetBlend = smoothstep(k);
-    if (still()) scheduleStaticDraw();
-  }
-  if (hero) {
-    updateScrollBlend();
-    window.addEventListener('scroll', updateScrollBlend, { passive: true });
-    window.addEventListener('resize', updateScrollBlend, { passive: true });
-  }
-
-  const syncCols = () => {
-    const cs = getComputedStyle(html);
-    accent = cs.getPropertyValue('--accent').trim() || '#FFB224';
-    teal = cs.getPropertyValue('--teal').trim() || '#38C9B0';
-    lime = cs.getPropertyValue('--lime').trim() || '#C3E26B';
-    ink = cs.getPropertyValue('--ink').trim() || '#EEEDEA';
-    if (still()) scheduleStaticDraw();
   };
-  syncCols();
-  new MutationObserver(syncCols).observe(html, { attributes: true, attributeFilter: ['data-theme'] });
 
-  function resize() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
-    w = window.innerWidth;
-    h = window.innerHeight;
-    canvas.width = Math.max(1, Math.round(w * dpr));
-    canvas.height = Math.max(1, Math.round(h * dpr));
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    if (!hasMouse) { mx = tx = w * 0.72; my = ty = h * 0.42; }
-    if (page !== 'home' || still() || (blend <= 0.01 && targetBlend <= 0.01)) {
-      scheduleStaticDraw();
+  const withTransition = (fn) => {
+    if (!still() && typeof document.startViewTransition === 'function') {
+      return document.startViewTransition(fn);
     }
-  }
-  resize();
-  window.addEventListener('resize', resize, { passive: true });
-  let lastDraw = 0;
-  function render(now) {
-    if (still() || page !== 'home') {
-      rafId = 0;
-      blend = targetBlend;
-      drawFrame();
+    fn();
+    return null;
+  };
+
+  const clearNames = () => {
+    dialog.style.viewTransitionName = '';
+    cards.forEach((c) => { c.style.viewTransitionName = ''; });
+  };
+
+  const mountDetail = (id) => {
+    const existing = body.querySelector('[data-project-detail]');
+    if (existing) vault.appendChild(existing);
+    const next = vault.querySelector(`[data-project-detail="${id}"]`);
+    if (next) body.appendChild(next);
+    activeId = id;
+    syncHash(id);
+    body.scrollTop = 0;
+    const idx = ids.indexOf(id);
+    if (prevBtn) prevBtn.disabled = ids.length <= 1;
+    if (nextBtn) nextBtn.disabled = ids.length <= 1;
+    dialog.dataset.activeIndex = String(idx);
+    watchDiagrams();
+    watchLoops();
+    requestAnimationFrame(() => initHeadViewers(body));
+  };
+
+  const openProject = (id, trigger) => {
+    if (!id || activeId === id) return;
+    const card = document.querySelector(`[data-project-card="${id}"]`);
+    opener = trigger || card;
+    if (card && !dialog.open) card.style.viewTransitionName = 'project-sheet';
+    const vt = withTransition(() => {
+      if (card) card.style.viewTransitionName = '';
+      mountDetail(id);
+      if (!dialog.open) dialog.showModal();
+      dialog.style.viewTransitionName = 'project-sheet';
+    });
+    if (vt?.finished) vt.finished.finally(clearNames);
+    else clearNames();
+  };
+
+  const closeProject = () => {
+    if (!dialog.open) return;
+    const targetCard = activeId ? document.querySelector(`[data-project-card="${activeId}"]`) : null;
+    dialog.style.viewTransitionName = 'project-sheet';
+    const vt = withTransition(() => {
+      dialog.style.viewTransitionName = '';
+      dialog.close();
+      const existing = body.querySelector('[data-project-detail]');
+      if (existing) vault.appendChild(existing);
+      activeId = null;
+      syncHash(null);
+      if (targetCard) targetCard.style.viewTransitionName = 'project-sheet';
+    });
+    const finish = () => {
+      clearNames();
+      opener?.focus?.({ preventScroll: true });
+      opener = null;
+    };
+    if (vt?.finished) vt.finished.finally(finish);
+    else finish();
+  };
+
+  document.addEventListener('click', (e) => {
+    const openBtn = e.target.closest('[data-project-open]');
+    if (openBtn) {
+      openProject(openBtn.dataset.projectOpen, openBtn);
       return;
     }
-    if (!document.hidden) {
-      if (hero) {
-        blend += (targetBlend - blend) * 0.14;
-        if (Math.abs(targetBlend - blend) < 0.005) blend = targetBlend;
-      }
-      // Pause completely while at the top in the 3D WebGL2 Hero (0% Canvas2D CPU overlap).
-      if (hero && blend <= 0.01 && targetBlend <= 0.01) {
-        rafId = 0;
-        drawFrame();
-        return;
-      }
-      if (now - lastDraw >= 40) {
-        lastDraw = now;
-        mx += (tx - mx) * 0.14;
-        my += (ty - my) * 0.14;
-        drawFrame();
-        if (blend > 0.01) t += 0.032;
-      }
+    if (e.target.closest('[data-project-close]') || e.target === dialog) {
+      closeProject();
+      return;
     }
-    rafId = requestAnimationFrame(render);
-  }
-
-  function wake() {
-    if (still() || page !== 'home') { scheduleStaticDraw(); return; }
-    if (hero && blend <= 0.01 && targetBlend <= 0.01) return;
-    if (!rafId) rafId = requestAnimationFrame(render);
-  }
-
-  if (hero) {
-    window.addEventListener('scroll', wake, { passive: true });
-  }
-  if (page === 'home') {
-    window.addEventListener('pointermove', (e) => {
-      hasMouse = true;
-      tx = e.clientX;
-      ty = e.clientY;
-    }, { passive: true });
-  }
-
-  function syncLoop() {
-    if (still() || page !== 'home') {
-      if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
-      scheduleStaticDraw();
-    } else {
-      drawFrame();
-      wake();
+    if (e.target.closest('[data-project-prev]') && activeId) {
+      const idx = (ids.indexOf(activeId) - 1 + ids.length) % ids.length;
+      mountDetail(ids[idx]);
+      return;
     }
-  }
-  onMotionChange = syncLoop;
-  syncLoop();
+    if (e.target.closest('[data-project-next]') && activeId) {
+      const idx = (ids.indexOf(activeId) + 1) % ids.length;
+      mountDetail(ids[idx]);
+    }
+  });
+
+  dialog.addEventListener('cancel', (e) => {
+    e.preventDefault();
+    closeProject();
+  });
+
+  const openFromHash = () => {
+    const hashId = location.hash.slice(1);
+    if (hashId && ids.includes(hashId)) {
+      if (dialog.open) mountDetail(hashId);
+      else openProject(hashId);
+    } else if (!hashId && dialog.open) {
+      closeProject();
+    }
+  };
+  window.addEventListener('hashchange', openFromHash);
+  requestAnimationFrame(openFromHash);
 }
-requestAnimationFrame(() => setTimeout(initVectorField, 0));
+initProjectZoom();
 
 // ---- Subtle opacity-only scroll-reveal for below-the-fold sections (zero vertical jump).
 if ('IntersectionObserver' in window && !still()) {

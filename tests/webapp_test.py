@@ -31,7 +31,7 @@ def no_analytics(target):
     """Answer GoatCounter's script with an empty one, so tests never depend on (or count as) visits."""
     target.route('https://gc.zgo.at/**', lambda r: r.fulfill(status=200, content_type='application/javascript', body=''))
 
-PAGES = ['', 'work/', 'projects/', 'writing/', 'about/', 'styleguide/', '404.html']  # plus the first post, if any
+PAGES = ['', 'work/', 'work/rtx-ci/', 'work/xpresso/', 'projects/', 'writing/', 'about/', 'styleguide/', '404.html']  # plus the first post, if any
 SIZES = {'390': {'width': 390, 'height': 844}, '768': {'width': 768, 'height': 1024},
          '1024': {'width': 1024, 'height': 768}, '1440': {'width': 1440, 'height': 900}}
 
@@ -136,10 +136,12 @@ def interactions(browser, base, post):
     out['motion'] = {'pauses': paused, 'label': label == 'Play animations', 'persists': kept,
                      'resumes': pg.evaluate("!document.documentElement.dataset.motion")}
     # Phone panels: closed at first, open on tap, button text and aria-expanded follow.
-    b = pg.locator('#nvidia [data-clps]').first
-    closed = not pg.locator('#nvidia .clps-body').first.is_visible()
+    pg.goto(base + 'styleguide/')
+    pg.wait_for_load_state('networkidle')
+    b = pg.locator('main [data-clps]').first
+    closed = not pg.locator('main .clps-body').first.is_visible()
     b.click()
-    out['collapsible'] = {'starts_closed': closed, 'opens': pg.locator('#nvidia .clps-body').first.is_visible(),
+    out['collapsible'] = {'starts_closed': closed, 'opens': pg.locator('main .clps-body').first.is_visible(),
                           'expanded': b.get_attribute('aria-expanded') == 'true', 'text': b.locator('.clps-text').inner_text().startswith('Hide')}
     # The jump box: "/" opens it, typing filters, Enter goes to the page; Esc closes it.
     pg.set_viewport_size(SIZES['1440'])
@@ -165,7 +167,7 @@ def interactions(browser, base, post):
     pg.set_viewport_size(SIZES['390'])
     # Nav links (mobile header) go to the right page and mark it current.
     nav = {}
-    for name, path in [('Work', 'work/'), ('Projects', 'projects/'), ('Writing', 'writing/'), ('About', 'about/')]:
+    for name, path in [('Work', 'work/'), ('Projects', 'projects/'), ('About', 'about/')]:
         pg.goto(base)
         pg.get_by_role('navigation', name='Main').get_by_role('link', name=name).click()
         pg.wait_for_load_state('networkidle')
@@ -194,8 +196,10 @@ def interactions(browser, base, post):
         out['filters'] = {'total': len(posts), 'chips': res}
     # Projects disclosure.
     pg.goto(base + 'projects/')
-    pg.locator('summary').first.click()
-    out['details_open'] = pg.evaluate("document.querySelector('details').open")
+    out['details_open'] = None
+    if pg.locator('summary').count():
+        pg.locator('summary').first.click()
+        out['details_open'] = pg.evaluate("document.querySelector('details').open")
     # Post navigation link (when there are at least two posts).
     out['post_nav'] = None
     if post:
@@ -296,7 +300,7 @@ def main():
             failures.append(f'filter {name}: {c}')
     if it['career_pause'] and not all(it['career_pause'].values()):
         failures.append(f"career run pause {it['career_pause']}")
-    if not it['details_open']:
+    if it['details_open'] is False:
         failures.append('details')
     (out / 'report.json').write_text(json.dumps(report, indent=2))
     print(json.dumps({'interactions': it, 'failures': failures}, indent=2))

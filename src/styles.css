@@ -4,77 +4,86 @@
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 @custom-variant light (&:where([data-theme=light], [data-theme=light] *));
 
-@font-face { font-family: 'Bitter'; src: url('fonts/bitter-var.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
-@font-face { font-family: 'Fira Sans'; src: url('fonts/fira-sans-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
-@font-face { font-family: 'Fira Sans'; src: url('fonts/fira-sans-500.woff2') format('woff2'); font-weight: 500; font-display: swap; }
-@font-face { font-family: 'Fira Sans'; src: url('fonts/fira-sans-600.woff2') format('woff2'); font-weight: 600; font-display: swap; }
-/* Fallback faces: Arial and Georgia resized to match Fira Sans and Bitter (average width, ascent,
-   descent), so text barely moves when the web fonts arrive. Measured with fontTools against
-   the real fonts; see README (Fonts). */
-@font-face { font-family: 'Fira Sans Fallback'; src: local('Arial'), local('ArialMT'), local('Liberation Sans'); size-adjust: 100.86%; ascent-override: 92.7%; descent-override: 26.3%; line-gap-override: 0%; }
-@font-face { font-family: 'Bitter Fallback'; src: local('Georgia'); size-adjust: 100.4%; ascent-override: 93.1%; descent-override: 26.4%; line-gap-override: 0%; }
-@font-face { font-family: 'Anonymous Pro'; src: url('fonts/anonymous-pro-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url('fonts/plus-jakarta-sans-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url('fonts/plus-jakarta-sans-500.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url('fonts/plus-jakarta-sans-600.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'IBM Plex Mono'; src: url('fonts/ibm-plex-mono-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'IBM Plex Mono'; src: url('fonts/ibm-plex-mono-500.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+/* Baumans draws V like a U (RISC-V read as RISC-U), so V falls through to the next font in the stack. */
+@font-face { font-family: 'Baumans'; src: url('fonts/baumans-400.woff2') format('woff2'); font-weight: 400 700; font-display: swap; unicode-range: U+0000-0055, U+0057-FFFF; }
+@font-face { font-family: 'Story Script'; src: url('fonts/story-script-400.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: 'Kaushan Script'; src: url('fonts/kaushan-script-400.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
 
 /* "Graphite" palette: cool charcoal with amber as the one action color, plus four stage colors
    (pink, teal, coral, lime) that tell career stages and projects apart. Dark is the default;
    light is opt-in from the toggle. See design-system/gopi-portfolio/MASTER.md. */
 :root,
 [data-theme="dark"] {
-  --paper: #121316;      /* Graphite */
-  --sheet: #1A1C20;      /* Card */
-  --ink: #EEEDEA;
-  --lead: #A2A3A0;
-  --rule: #2A2D32;
-  --rule-strong: #3B3F46;
-  --accent: #FFB224;     /* Amber: actions, links, focus, "now" */
-  --on-accent: #1A1203;
-  --wash: #2E2A22;
+  --paper: #0A0A0B;      /* Deep Obsidian */
+  --sheet: #131417;      /* Quiet Card Surface */
+  --ink: #F5F5F4;
+  --lead: #9B9CA1;
+  --rule: #222328;
+  --rule-strong: #32343C;
+  --accent: #F5A623;     /* Studio Amber: actions, links, focus */
+  --on-accent: #140E02;
+  --wash: #231D13;
   --pass: #8BD17C;       /* Build passed */
-  --run: #FFB224;
+  --run: #F5A623;
   --queue: #8A8C91;
-  --pink: #FF8FB1;       /* Stage colors */
+  --pink: #FF8FB1;       /* Stage colors (timeline & stack only) */
   --teal: #38C9B0;
   --coral: #FF6B57;
   --lime: #C3E26B;
-  --term-bg: #0C0D0F;
-  --term-ink: #EEEDEA;
-  --term-dim: #A2A3A0;
-  --term-run: #FFB224;
-  --header: rgba(18, 19, 22, 0.78);
-  --wash-o: 16%;
-  --tint-mix: 16%;
-  --well: #0E0F12;       /* Recessed frames for diagrams: a step darker than the page */
-  --well-shade: rgb(0 0 0 / 0.35);
-  --mt-dim: 68%;        /* Secondary diagram labels (.mt-dim) */      /* How much of a section color goes into its tinted backgrounds (tone() in ui.jsx) */
+  --term-bg: #08090B;
+  --term-ink: #F5F5F4;
+  --term-dim: #9B9CA1;
+  --term-run: #F5A623;
+  --header: rgba(10, 10, 11, 0.82);
+  --wash-o: 14%;
+  --tint-mix: 14%;
+  --well: #0E0F12;
+  --well-shade: rgb(0 0 0 / 0.42);
+  --mt-dim: 68%;
+  /* Project scenes: teal, lime and coral at one OKLCH lightness and chroma (bg L 0.215), so no scene outweighs another. */
+  --scene-teal-bg: #081E19; --scene-teal-ink: #E5F2EE; --scene-teal-lead: #A4BEB7; --scene-teal-kicker: #69DCC5; --scene-teal-rule: #213833; --scene-teal-panel: #112823;
+  --scene-coral-bg: #261411; --scene-coral-ink: #F8EBE9; --scene-coral-lead: #CAB1AC; --scene-coral-kicker: #FFA99A; --scene-coral-rule: #412D2A; --scene-coral-panel: #301D1A;
+  --scene-lime-bg: #171C0B; --scene-lime-ink: #EDF0E5; --scene-lime-lead: #B4BBA6; --scene-lime-kicker: #B8D07D; --scene-lime-rule: #303524; --scene-lime-panel: #202515;
+  --scene-link: #F5A623;
   color-scheme: dark;
 }
 [data-theme="light"] {
-  --paper: #F4F4F2;
+  --paper: #F7F6F3;      /* Warm Alabaster */
   --sheet: #FFFFFF;
-  --ink: #17181B;
-  --lead: #55575C;
-  --rule: #E2E3E5;
-  --rule-strong: #C8CACE;
-  --accent: #A35200;
+  --ink: #141413;
+  --lead: #575652;
+  --rule: #E5E3DD;
+  --rule-strong: #CFCBC2;
+  --accent: #9A4306;     /* Rich Burnt Amber (WCAG AA >= 4.8:1 on paper, well, and wash) */
   --on-accent: #FFFFFF;
-  --wash: #F7ECDC;
+  --wash: #F6ECE0;
   --pass: #2F7A2B;
-  --run: #A35200;
-  --queue: #76787D;
+  --run: #9A4306;
+  --queue: #66686D;
   --pink: #B8285F;
   --teal: #0B7A6A;
-  --coral: #BF3B27;
-  --lime: #5A7710;
-  --term-bg: #17181B;
-  --term-ink: #EEEDEA;
+  --coral: #B3321E;
+  --lime: #4E680C;
+  --term-bg: #141413;
+  --term-ink: #F5F5F4;
   --term-dim: #A2A3A0;
-  --term-run: #FFB224;
-  --header: rgba(244, 244, 242, 0.8);
-  --wash-o: 13%;
-  --tint-mix: 9%;
-  --well: #ECEDEA;
-  --well-shade: rgb(23 24 27 / 0.08);
-  --mt-dim: 62%;       /* Lighter in light mode, so colored text on a tint keeps 4.5:1 contrast */
+  --term-run: #F5A623;
+  --header: rgba(247, 246, 243, 0.84);
+  --wash-o: 11%;
+  --tint-mix: 8%;
+  --well: #EFECE6;
+  --well-shade: rgb(20 20 19 / 0.06);
+  --mt-dim: 62%;
+  /* Project scenes: teal, lime and coral at one OKLCH lightness and chroma (bg L 0.955), so no scene outweighs another. */
+  --scene-teal-bg: #E4F4F0; --scene-teal-ink: #0C2722; --scene-teal-lead: #435F58; --scene-teal-kicker: #006C5B; --scene-teal-rule: #C4DED7; --scene-teal-panel: #F3FCFA;
+  --scene-coral-bg: #FCECE9; --scene-coral-ink: #301B17; --scene-coral-lead: #6A514C; --scene-coral-kicker: #8A4338; --scene-coral-rule: #EBD1CC; --scene-coral-panel: #FFF8F6;
+  --scene-lime-bg: #EEF2E5; --scene-lime-ink: #1F2411; --scene-lime-lead: #555B46; --scene-lime-kicker: #526318; --scene-lime-rule: #D4DBC5; --scene-lime-panel: #F9FBF4;
+  --scene-link: #9C4508;
   color-scheme: light;
 }
 
@@ -119,14 +128,15 @@
   --text-h2: 28px;
   --text-h1: 34px;
   --text-display: 56px;
-  --font-display: 'Bitter', 'Bitter Fallback', Georgia, serif;
-  --font-sans: 'Fira Sans', 'Fira Sans Fallback', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-mono: 'Anonymous Pro', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --font-display: 'Baumans', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-script: 'Story Script', 'Kaushan Script', cursive;
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 }
 
-/* Text roles from the design system. Numbers always use Fira Sans with tabular, lining figures. */
-@utility t-stat { font-family: var(--font-sans); font-size: 34px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums lining-nums; }
-@utility t-metric { font-family: var(--font-sans); font-size: 24px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums lining-nums; }
+/* Text roles from the design system. Big stats use Baumans; body and labels use Plus Jakarta Sans. */
+@utility t-stat { font-family: var(--font-display); font-size: 36px; font-weight: 400; line-height: 1; font-variant-numeric: tabular-nums lining-nums; }
+@utility t-metric { font-family: var(--font-display); font-size: 26px; font-weight: 400; line-height: 1; font-variant-numeric: tabular-nums lining-nums; }
 @utility t-meta { font-family: var(--font-sans); font-size: 14px; line-height: 1.45; font-variant-numeric: tabular-nums lining-nums; }
 @utility t-label { font-family: var(--font-sans); font-size: 13px; font-weight: 500; line-height: 1.4; font-variant-numeric: tabular-nums lining-nums; }
 @utility t-chip { font-family: var(--font-sans); font-size: 13px; font-weight: 500; line-height: 1.5; font-variant-numeric: tabular-nums lining-nums; }
@@ -149,6 +159,20 @@
 }
 
 @layer components {
+  /* A Home project scene: a full-width band tinted from its project's hue. It re-points the site tokens,
+     so the visuals inside (chart, trace, diagrams) take the scene's colors in both themes. */
+  .scene {
+    background: var(--s-bg); color: var(--s-ink); border-block: 1px solid var(--s-rule);
+    --ink: var(--s-ink); --lead: var(--s-lead); --rule: var(--s-rule); --rule-strong: color-mix(in srgb, var(--s-lead) 45%, var(--s-rule));
+    --sheet: var(--s-panel); --accent: var(--scene-link);
+  }
+  .scene + .scene { border-top: 0; }
+  .scene[data-hue="teal"] { --s-bg: var(--scene-teal-bg); --s-ink: var(--scene-teal-ink); --s-lead: var(--scene-teal-lead); --s-kicker: var(--scene-teal-kicker); --s-rule: var(--scene-teal-rule); --s-panel: var(--scene-teal-panel); }
+  .scene[data-hue="lime"] { --s-bg: var(--scene-lime-bg); --s-ink: var(--scene-lime-ink); --s-lead: var(--scene-lime-lead); --s-kicker: var(--scene-lime-kicker); --s-rule: var(--scene-lime-rule); --s-panel: var(--scene-lime-panel); }
+  .scene[data-hue="coral"] { --s-bg: var(--scene-coral-bg); --s-ink: var(--scene-coral-ink); --s-lead: var(--scene-coral-lead); --s-kicker: var(--scene-coral-kicker); --s-rule: var(--scene-coral-rule); --s-panel: var(--scene-coral-panel); }
+  .scene-kicker { color: var(--s-kicker); }
+  .scene-panel { background: var(--s-panel); border: 1px solid var(--s-rule); }
+
   /* Rotating phrase in the hero headline; the motion is the emphasis, not a color. */
   .rot { display: inline-grid; vertical-align: bottom; overflow: hidden; }
   .rot > span { grid-area: 1/1; white-space: nowrap; opacity: 0; transform: translateY(70%); animation: rot 9s ease-out infinite; }
@@ -157,13 +181,11 @@
 
   .ping::after { content: ''; position: absolute; inset: -4px; border-radius: 50%; border: 1.5px solid currentColor; animation: ping 2s ease-out infinite; }
 
-  /* Wiring between diagram nodes. A packet travels along each wire while the diagram is on screen.
-     --len is the wire length minus the 8px dot; the dot moves with transform only. */
+  /* Wiring between diagram nodes: calm packet flow along each wire while on screen. */
   .conn { --len: 28px; flex: 0 0 36px; position: relative; align-self: center; height: 2px; background: var(--rule-strong); }
-  .conn::after { content: ''; position: absolute; top: -3px; left: 0; width: 8px; height: 8px; border-radius: 50%; background: var(--rule-strong); transform: translateX(calc(var(--len) / 2)); }
+  .conn::after { content: ''; position: absolute; top: -3px; left: 0; width: 8px; height: 8px; border-radius: 50%; background: var(--rule-strong); transform: translateX(calc(var(--len) / 2)); animation: pkt 2.8s linear infinite; }
   .conn-hot { --len: 48px; background: var(--accent); flex-basis: 56px; }
   .conn-hot::after { background: var(--accent); }
-  .conn::after { animation: pkt 1.8s linear infinite; }
   .conn-rev::after { animation-name: pktRev; }
   @media (max-width: 1023px) {
     .conn, .conn-hot { --len: 20px; flex: 0 0 28px; width: 2px; height: auto; }
@@ -225,12 +247,11 @@
   [data-motion=off] .replay { display: none; }
 
   .read-progress { position: fixed; top: env(safe-area-inset-top, 0px); left: 0; right: 0; height: 3px; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); z-index: 40; }
-  /* Single cohesive background: 60fps Attention Vector Field (Layout.jsx, entry-client.jsx). */
+  /* Quiet editorial surface: pure --paper on reading pages; subtle top vignette on Home only behind the 3D terrain. */
   body { position: relative; }
-  .vector-bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; display: block; }
-  .backdrop-fallback { position: fixed; inset: 0; z-index: -2; pointer-events: none;
-    background-image: radial-gradient(90% 65% at 75% 15%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 65%), radial-gradient(65% 55% at 15% 85%, color-mix(in srgb, var(--lime) 7%, transparent), transparent 68%); }
-  /* True 3D WebGL2 Career Terrain Hero (Hero.jsx, terrain.js): floats over vector-bg + backdrop-fallback. */
+  .backdrop-fallback { position: fixed; inset: 0; z-index: -2; pointer-events: none; background: transparent; }
+  .backdrop-fallback[data-page="home"] { background-image: radial-gradient(72% 48% at 62% 14%, color-mix(in srgb, var(--ink) 4%, transparent), transparent 70%); }
+  /* True 3D WebGL2 Career Terrain Hero (Hero.jsx, terrain.js): floats cleanly over backdrop-fallback. */
   .hero-stage { background: transparent; contain: layout paint; }
   .hero-fade { background: linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--paper) 38%, transparent) 100%); }
   .terrain-trail-glow { fill: none; stroke: url(#terrain-trail-grad); stroke-width: 9; stroke-linecap: round; opacity: 0.24; }
@@ -286,11 +307,12 @@
     html.js:not([data-motion=off]) main section[data-reveal] { opacity: 0; transition: opacity .48s var(--ease-out); }
     html.js:not([data-motion=off]) main section[data-reveal="in"] { opacity: 1; }
   }
-  /* Option F: Signal Spine + Soft Left Wash (ties Home cards to Work's vertical spine, keeps backdrop open). */
-  .glass-card { position: relative; contain: layout style; overflow: visible; border-left: 2px solid color-mix(in srgb, var(--accent) 72%, var(--rule-strong)); padding-left: 1.5rem; background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 8%, color-mix(in srgb, var(--sheet) 82%, transparent)) 0%, color-mix(in srgb, var(--sheet) 38%, transparent) 68%, transparent 100%); transition: border-color var(--duration-base) var(--ease-out); }
-  .glass-card::before { content: ''; position: absolute; left: -6px; top: 26px; width: 10px; height: 10px; border-radius: 9999px; border: 2px solid var(--accent); background: var(--paper); box-shadow: 0 0 0 3px var(--paper); transition: transform .25s var(--ease-out), background-color .25s var(--ease-out); }
-  .glass-card:hover::before { transform: scale(1.25); background: var(--accent); }
-  [data-theme=light] .glass-card { border-left-color: var(--accent); background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 9%, var(--sheet)) 0%, color-mix(in srgb, var(--sheet) 86%, transparent) 62%, transparent 100%); }
+  /* Quiet editorial rail: pure 1px hairline rule so content sits directly on --paper. */
+  .glass-card { position: relative; contain: layout style; overflow: visible; border-left: 1px solid var(--rule); padding-left: 1.5rem; background: none; transition: border-color var(--duration-base) var(--ease-out); }
+  [data-theme=light] .glass-card { border-left-color: var(--rule-strong); background: none; }
+  @media (max-width: 767px) {
+    .glass-card, [data-theme=light] .glass-card { border-left: 0; padding-left: 0; background: none; }
+  }
   /* Open-flow terminal rail: left signal line + rightward fade, zero 4-sided box. */
   .term-window { border-left: 2px solid color-mix(in srgb, var(--accent) 65%, var(--rule-strong)); padding-left: 1.25rem; background: linear-gradient(90deg, color-mix(in srgb, var(--term-bg) 84%, transparent) 0%, color-mix(in srgb, var(--term-bg) 42%, transparent) 72%, transparent 100%); color: var(--term-ink); }
   [data-theme=light] .term-window { --term-ink: var(--ink); --term-dim: var(--lead); --term-run: var(--accent); border-left-color: var(--accent); border-top: 1px solid color-mix(in srgb, var(--ink) 10%, transparent); background: linear-gradient(90deg, color-mix(in srgb, var(--ink) 7%, var(--well)) 0%, color-mix(in srgb, var(--well) 65%, transparent) 72%, transparent 100%); }
@@ -302,147 +324,31 @@
   .inari-wm-aside { flex: 1 1 auto; justify-content: space-between; align-items: center; padding-left: clamp(16px, 3vw, 40px); font-size: clamp(26px, 3.8vw, 46px); line-height: 1; color: color-mix(in srgb, var(--ink) 22%, transparent); opacity: 0; transform: translateY(3px); transition: opacity .38s var(--ease-out), transform .38s var(--ease-out); }
   [data-theme="light"] .inari-wm-aside { color: color-mix(in srgb, var(--ink) 24%, transparent); }
   #inspiration:hover .inari-wm-aside, #inspiration:focus-within .inari-wm-aside { opacity: 1; transform: none; }
-  /* Page header animated action icons (Work, Projects, Writing — GPU-composited, auto-paused off-screen & reduced motion). */
-  .act-spin { transform-box: fill-box; transform-origin: center; animation: mtSpin 4.2s linear infinite; }
-  .act-pulse { animation: actPulse 1.4s steps(2, start) infinite; }
-  @keyframes actPulse { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
-  .act-code { stroke-dasharray: 8; animation: actCode 2.4s ease-in-out infinite; }
-  .act-code-2 { animation-delay: -0.9s; }
-  @keyframes actCode { 0% { stroke-dashoffset: 8; opacity: 0.4; } 55%, 85% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0.4; } }
-  .act-wrench { transform-box: fill-box; transform-origin: 65% 35%; animation: actWrench 2.6s ease-in-out infinite; }
-  @keyframes actWrench { 0%, 60%, 100% { transform: rotate(0deg); } 20% { transform: rotate(-20deg); } 40% { transform: rotate(14deg); } }
-  .act-pen { transform-box: fill-box; transform-origin: 20% 85%; animation: actPen 2.6s ease-in-out infinite; }
-  @keyframes actPen { 0%, 100% { transform: translate(0, 0) rotate(0deg); } 35% { transform: translate(3px, -1.5px) rotate(-6deg); } 65% { transform: translate(6px, 0) rotate(2deg); } }
-  .act-ink { stroke-dasharray: 18; animation: actInk 2.6s ease-in-out infinite; }
-  @keyframes actInk { 0% { stroke-dashoffset: 18; opacity: 0.35; } 65%, 85% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0.35; } }
-  /* About page 7-Plane Living Simulations + Official Toolset Dock (unified .well geometry). */
-  .stack-dock { display: flex; flex-wrap: nowrap; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
-  .stack-dock::-webkit-scrollbar { display: none; }
-  .stack-rail-tab { position: relative; flex: 1 0 auto; overflow: hidden; transition: border-color .22s var(--ease-out), background-color .22s var(--ease-out), color .22s var(--ease-out); }
-  .stack-rail-tab::after { content: ''; position: absolute; left: 16%; right: 16%; bottom: 0; height: 2px; border-radius: 2px 2px 0 0; background: var(--accent); opacity: 0; transform: scaleX(0.25); transition: opacity .22s var(--ease-out), transform .26s var(--ease-out); }
-  .stack-rail-tab:hover { border-color: color-mix(in srgb, var(--accent) 52%, var(--rule)); color: var(--ink); }
-  .stack-rail-tab[aria-selected="true"] { border-color: color-mix(in srgb, var(--accent) 72%, var(--rule)); background: color-mix(in srgb, var(--accent) 12%, var(--sheet)); color: var(--ink); }
-  .stack-rail-tab[aria-selected="true"]::after { opacity: 1; transform: scaleX(1); }
-  .stack-rail-tab[aria-selected="true"] .stack-rail-dot { background: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 24%, transparent); }
-  .stack-stage { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
-  .stack-pane { grid-area: 1 / 1; min-width: 0; opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(6px); transition: opacity .22s var(--ease-out), transform .3s var(--ease-out), visibility 0s linear .22s; --pane-play: paused; }
-  .stack-console[data-active-domain="cicd"] .stack-pane[data-domain="cicd"],
-  .stack-console[data-active-domain="sandbox"] .stack-pane[data-domain="sandbox"],
-  .stack-console[data-active-domain="iac"] .stack-pane[data-domain="iac"],
-  .stack-console[data-active-domain="agents"] .stack-pane[data-domain="agents"],
-  .stack-console[data-active-domain="ml"] .stack-pane[data-domain="ml"],
-  .stack-console[data-active-domain="mlops"] .stack-pane[data-domain="mlops"],
-  .stack-console[data-active-domain="sys"] .stack-pane[data-domain="sys"],
-  .stack-console[data-active-domain="sec"] .stack-pane[data-domain="sec"] { opacity: 1; visibility: visible; pointer-events: auto; transform: none; z-index: 1; transition: opacity .28s var(--ease-out), transform .34s var(--ease-out); --pane-play: running; }
-  .stack-console[data-active-domain="cicd"] .stack-pane[data-domain="cicd"] .st-in,
-  .stack-console[data-active-domain="sandbox"] .stack-pane[data-domain="sandbox"] .st-in,
-  .stack-console[data-active-domain="iac"] .stack-pane[data-domain="iac"] .st-in,
-  .stack-console[data-active-domain="agents"] .stack-pane[data-domain="agents"] .st-in,
-  .stack-console[data-active-domain="ml"] .stack-pane[data-domain="ml"] .st-in,
-  .stack-console[data-active-domain="mlops"] .stack-pane[data-domain="mlops"] .st-in,
-  .stack-console[data-active-domain="sys"] .stack-pane[data-domain="sys"] .st-in,
-  .stack-console[data-active-domain="sec"] .stack-pane[data-domain="sec"] .st-in { animation: stReveal .36s var(--ease-out) both; animation-delay: calc(var(--i, 0) * 40ms); }
-  @keyframes stReveal { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-  /* Living Simulation Canvas Primitives: full-width fill with calibrated SVG font sizes (~9.5px * 1.38x = ~13px) matching HTML text-caption across all 8 tabs. */
-  .sim-canvas { display: block; width: 100%; height: auto; overflow: visible; }
-  .sim-box { fill: color-mix(in srgb, var(--sheet) 94%, transparent); stroke: var(--rule-strong); stroke-width: 1.25; }
-  .sim-box-hi { fill: color-mix(in srgb, var(--accent) 12%, var(--sheet)); stroke: var(--accent); stroke-width: 1.4; }
-  .sim-zone { fill: color-mix(in srgb, var(--accent) 4%, transparent); stroke: color-mix(in srgb, var(--accent) 42%, var(--rule-strong)); stroke-width: 1.2; stroke-dasharray: 5 4; }
-  .sim-lbl { fill: var(--ink); font: 400 9.6px var(--font-mono); }
-  .sim-lbl-hi { fill: var(--accent); font: 400 9.6px var(--font-mono); }
-  .sim-sub { fill: var(--lead); font: 400 8.6px var(--font-mono); }
-  .sim-pass { fill: var(--pass); font: 400 8.8px var(--font-mono); }
-  /* Ephemeral Sandbox Lifecycle: spawn -> run -> destroy -> vanish */
-  .sim-sbx { transform-box: fill-box; transform-origin: center; animation: simSbx 5.4s ease-in-out infinite; animation-play-state: var(--pane-play); }
-  @keyframes simSbx { 0%, 8% { opacity: 0.14; transform: scale(0.92); } 18%, 74% { opacity: 1; transform: scale(1); } 86%, 100% { opacity: 0.14; transform: scale(0.92); } }
-  .sim-sbx-bar { transform-box: fill-box; transform-origin: left center; animation: simSbxBar 5.4s linear infinite; animation-play-state: var(--pane-play); }
-  @keyframes simSbxBar { 0%, 18% { transform: scaleX(0); } 68%, 76% { transform: scaleX(1); } 84%, 100% { transform: scaleX(0); } }
-  /* Remote IaC Dynamic Instance Creation: 3 instances materialize sequentially */
-  .sim-vm { animation: simVm 5.4s ease-in-out infinite; animation-delay: calc(var(--s, 0) * 0.75s); animation-play-state: var(--pane-play); }
-  @keyframes simVm { 0%, 12% { opacity: 0.25; } 26%, 82% { opacity: 1; } 94%, 100% { opacity: 0.25; } }
-  /* Traveling signal pulse along SVG paths */
-  .sim-pkt { fill: none; stroke: var(--accent); stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 14 220; animation: simPkt 2.8s linear infinite; animation-delay: calc(var(--s, 0) * -0.9s); animation-play-state: var(--pane-play); }
-  @keyframes simPkt { from { stroke-dashoffset: 234; } to { stroke-dashoffset: 0; } }
-  /* Security inbound probe hitting firewall and blocking */
-  .sim-block { animation: simBlock 2.6s ease-in-out infinite; animation-play-state: var(--pane-play); }
-  @keyframes simBlock { 0% { transform: translateX(0); opacity: 0; } 18% { opacity: 1; } 55% { transform: translateX(64px); opacity: 1; } 70% { transform: translateX(56px); opacity: 0.2; } 100% { transform: translateX(56px); opacity: 0; } }
-  /* Multi-color Agentic Harness animations (active pane only) */
-  .ag-chip { animation: agChip 6s ease-in-out infinite; animation-delay: calc(var(--s, 0) * 1.2s); animation-play-state: var(--pane-play); }
-  .ag-chip svg { color: var(--c, var(--accent)); }
-  @keyframes agChip { 0%, 24%, 100% { border-color: var(--rule); background: var(--sheet); } 8%, 18% { border-color: var(--c, var(--accent)); background: color-mix(in srgb, var(--c, var(--accent)) 14%, var(--sheet)); } }
-  .ag-step { animation: agStep 4.8s ease-in-out infinite; animation-delay: calc(var(--s, 0) * 1.2s); animation-play-state: var(--pane-play); }
-  @keyframes agStep { 0%, 28%, 100% { border-color: var(--rule); background-color: color-mix(in srgb, var(--sheet) 80%, transparent); } 10%, 20% { border-color: var(--c, var(--accent)); background-color: color-mix(in srgb, var(--c, var(--accent)) 10%, var(--sheet)); } }
-  .ag-orbit { fill: none; stroke: color-mix(in srgb, var(--accent) 42%, var(--rule-strong)); stroke-width: 1.2; stroke-dasharray: 4 6; transform-box: fill-box; transform-origin: center; animation: mtSpin 24s linear infinite; animation-play-state: var(--pane-play); }
-  .ag-pkt { fill: none; stroke: var(--c, var(--accent)); stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 12 160; animation: agPkt 2.4s linear infinite; animation-delay: calc(var(--s, 0) * -0.6s); animation-play-state: var(--pane-play); }
-  @keyframes agPkt { from { stroke-dashoffset: 172; } to { stroke-dashoffset: 0; } }
-  .stack-badge { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 6px; border: 1px solid color-mix(in srgb, var(--accent) 36%, var(--rule-strong)); background: color-mix(in srgb, var(--accent) 10%, var(--sheet)); color: var(--accent); flex-shrink: 0; }
-  .stack-cue-card { position: relative; border: 1px solid var(--rule); background: color-mix(in srgb, var(--sheet) 92%, transparent); }
-  .stack-nest { border: 1px dashed color-mix(in srgb, var(--accent) 44%, var(--rule-strong)); background: color-mix(in srgb, var(--accent) 4%, var(--sheet)); }
-  .stack-nest-inner { border: 1px solid color-mix(in srgb, var(--accent) 50%, var(--rule)); background: color-mix(in srgb, var(--accent) 8%, var(--paper)); }
-  .cue-svg { display: block; width: 100%; height: auto; overflow: visible; fill: none; stroke: var(--accent); stroke-linecap: round; stroke-linejoin: round; }
-  .cue-dim { stroke: color-mix(in srgb, var(--ink) 28%, transparent); }
-  .cue-fill { fill: color-mix(in srgb, var(--accent) 22%, transparent); stroke: var(--accent); }
-  .cue-solid { fill: var(--accent); stroke: none; }
-  /* Purposeful per-skill SVG micro-animations (active pane only; auto-paused off-screen & reduced motion). */
-  .cue-dash { stroke-dasharray: 5 5; animation: cueDash 2.2s linear infinite; animation-play-state: var(--pane-play); }
-  .cue-dash-rev { stroke-dasharray: 5 5; animation: cueDashRev 2.2s linear infinite; animation-play-state: var(--pane-play); }
-  @keyframes cueDash { from { stroke-dashoffset: 20; } to { stroke-dashoffset: 0; } }
-  @keyframes cueDashRev { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 20; } }
-  .cue-pulse { transform-box: fill-box; transform-origin: center; animation: cuePulse 2.4s ease-in-out infinite; animation-play-state: var(--pane-play); }
-  @keyframes cuePulse { 0%, 100% { opacity: 0.42; transform: scale(0.94); } 50% { opacity: 1; transform: scale(1.06); } }
-  .cue-scan-bar { transform-box: fill-box; transform-origin: left center; animation: cueBar 2.8s ease-in-out infinite alternate; animation-play-state: var(--pane-play); }
-  @keyframes cueBar { from { transform: scaleX(0.35); opacity: 0.65; } to { transform: scaleX(1); opacity: 1; } }
-  .cue-wave { stroke-dasharray: 28 10; animation: cueWave 2.6s linear infinite; animation-play-state: var(--pane-play); }
-  @keyframes cueWave { from { stroke-dashoffset: 38; } to { stroke-dashoffset: 0; } }
-  .cue-d1 { animation-delay: -0.6s; }
-  .cue-d2 { animation-delay: -1.2s; }
-  .cue-d3 { animation-delay: -1.8s; }
-  /* Domain-unique live animations on real technical elements (active pane only, zero box-shadow repaints). */
-  .st-led { display: inline-block; width: 6px; height: 6px; border-radius: 9999px; background: var(--accent); animation: stLed 2.4s ease-in-out infinite; animation-play-state: var(--pane-play); }
-  @keyframes stLed { 0%, 100% { opacity: 0.3; transform: scale(0.85); } 50% { opacity: 1; transform: scale(1.15); } }
-  .st-arrow { display: inline-block; animation: stArrow 1.8s ease-in-out infinite; animation-play-state: var(--pane-play); }
-  @keyframes stArrow { 0%, 100% { transform: translateX(0); opacity: 0.65; } 50% { transform: translateX(3px); opacity: 1; } }
-  .st-step-3 { animation: stStep3 3.6s ease-in-out infinite; animation-delay: calc(var(--s, 0) * 1.2s); animation-play-state: var(--pane-play); }
-  @keyframes stStep3 { 0%, 34%, 100% { border-color: var(--rule); background-color: color-mix(in srgb, var(--sheet) 80%, transparent); } 12%, 24% { border-color: var(--accent); background-color: color-mix(in srgb, var(--accent) 10%, var(--sheet)); } }
-  .st-step-4 { animation: stStep4 4.8s ease-in-out infinite; animation-delay: calc(var(--s, 0) * 1.2s); animation-play-state: var(--pane-play); }
-  @keyframes stStep4 { 0%, 28%, 100% { border-color: var(--rule); background-color: color-mix(in srgb, var(--sheet) 80%, transparent); } 10%, 20% { border-color: var(--accent); background-color: color-mix(in srgb, var(--accent) 10%, var(--sheet)); } }
-  .st-step-5 { animation: stStep5 5s ease-in-out infinite; animation-delay: calc(var(--s, 0) * 1s); animation-play-state: var(--pane-play); }
-  @keyframes stStep5 { 0%, 24%, 100% { border-color: var(--rule); background-color: color-mix(in srgb, var(--sheet) 80%, transparent); } 8%, 18% { border-color: var(--accent); background-color: color-mix(in srgb, var(--accent) 10%, var(--sheet)); } }
-  .st-tok-3 { animation: stTok3 3s ease-in-out infinite; animation-delay: calc(var(--s, 0) * 1s); animation-play-state: var(--pane-play); }
-  @keyframes stTok3 { 0%, 36%, 100% { color: var(--lead); } 12%, 26% { color: var(--accent); } }
-  .st-stride { animation: stStride 3.6s ease-in-out infinite; animation-delay: calc(var(--s, 0) * 0.6s); animation-play-state: var(--pane-play); }
-  @keyframes stStride { 0%, 22%, 100% { border-color: color-mix(in srgb, var(--accent) 30%, var(--rule)); background: color-mix(in srgb, var(--paper) 80%, transparent); color: var(--lead); } 8%, 16% { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 18%, var(--paper)); color: var(--accent); } }
-  .st-trace-rail { position: relative; }
-  .st-trace-dot { position: absolute; left: -5px; top: 14px; width: 8px; height: 8px; border-radius: 9999px; background: var(--accent); box-shadow: 0 0 10px var(--accent); animation: stTrace 4.8s ease-in-out infinite; animation-play-state: var(--pane-play); }
-  @keyframes stTrace { 0%, 100% { transform: translateY(0); } 33% { transform: translateY(58px); } 66% { transform: translateY(116px); } 88% { transform: translateY(174px); } }
-  .st-scan-y { animation: stScanY 2.8s ease-in-out infinite alternate; animation-play-state: var(--pane-play); }
-  @keyframes stScanY { from { transform: translateY(0); } to { transform: translateY(20px); } }
-  .st-blink { display: inline-block; width: 7px; height: 13px; vertical-align: -2px; margin-left: 4px; border-radius: 1px; background: var(--accent); animation: stBlink 1.1s steps(2, start) infinite; animation-play-state: var(--pane-play); }
-  @keyframes stBlink { to { opacity: 0; } }
-  .st-conduit { position: relative; height: 2px; overflow: hidden; border-radius: 9999px; background: color-mix(in srgb, var(--accent) 20%, var(--rule)); }
-  .st-beam { position: absolute; inset: 0; width: 38%; background: linear-gradient(90deg, transparent, var(--accent), transparent); animation: stBeam 2.6s ease-in-out infinite; animation-play-state: var(--pane-play); }
-  @keyframes stBeam { from { transform: translateX(-120%); } to { transform: translateX(320%); } }
-  .st-bars { display: inline-flex; align-items: flex-end; gap: 3px; height: 16px; }
-  .st-bar { width: 3px; height: 100%; border-radius: 2px; background: var(--accent); transform-origin: bottom; animation: stBar 1.8s ease-in-out infinite alternate; animation-play-state: var(--pane-play); }
-  .st-bar:nth-child(2) { animation-delay: -0.5s; }
-  .st-bar:nth-child(3) { animation-delay: -1.1s; }
-  .st-bar:nth-child(4) { animation-delay: -0.8s; }
-  @keyframes stBar { from { transform: scaleY(0.32); opacity: 0.55; } to { transform: scaleY(1); opacity: 1; } }
-  .st-pulse-dot { position: relative; display: inline-block; width: 7px; height: 7px; border-radius: 9999px; background: var(--pass); }
-  .st-pulse-dot::after { content: ''; position: absolute; inset: -3px; border-radius: 9999px; border: 1.5px solid var(--pass); animation: ping 2.2s ease-out infinite; animation-play-state: var(--pane-play); }
 
   /* Sticky in-page sub-nav (Work): transparent at rest, frosted glass only once stuck under header. */
   nav[data-spy][data-stuck] { background: var(--header); border-color: var(--rule); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
 
-  /* Calm, modern elevated diagram stage: left accent rail + subtle top-left corner glow, translucent over the canvas. */
-  .well { border-left: 2px solid color-mix(in srgb, var(--accent) 55%, var(--rule-strong)); border-radius: 0 8px 8px 0;
+  /* Unified quiet diagram stage: flat --sheet surface with 1px rule and 2px accent rail (no corner glows). */
+  .well { border: 1px solid var(--rule); border-left: 2px solid color-mix(in srgb, var(--accent) 55%, var(--rule-strong)); border-radius: 0 8px 8px 0; background: var(--sheet); }
+  [data-theme=light] .well { border-left-color: color-mix(in srgb, var(--accent) 75%, var(--rule-strong)); background: var(--sheet); }
+  /* CAD / spec-sheet blueprint framing for ADR architecture diagrams (CaseStudy.jsx): crisp 16px grid on flat --sheet. */
+  .blueprint-well {
+    border: 1px solid var(--rule);
+    border-left: 2px solid color-mix(in srgb, var(--accent) 70%, var(--rule-strong));
+    background-color: var(--sheet);
     background-image:
-      radial-gradient(58% 68% at 0% 0%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 72%),
-      linear-gradient(180deg, color-mix(in srgb, var(--sheet) 64%, transparent) 0%, color-mix(in srgb, var(--paper) 48%, transparent) 100%); }
-  [data-theme=light] .well { border-left-color: color-mix(in srgb, var(--accent) 75%, var(--rule-strong));
+      linear-gradient(to right, color-mix(in srgb, var(--ink) 3.5%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in srgb, var(--ink) 3.5%, transparent) 1px, transparent 1px);
+    background-size: 16px 16px;
+  }
+  [data-theme=light] .blueprint-well {
+    background-color: var(--sheet);
     background-image:
-      radial-gradient(58% 68% at 0% 0%, color-mix(in srgb, var(--accent) 5%, transparent), transparent 72%),
-      linear-gradient(180deg, color-mix(in srgb, var(--sheet) 82%, transparent) 0%, color-mix(in srgb, var(--well) 72%, transparent) 100%); }
+      linear-gradient(to right, color-mix(in srgb, var(--ink) 4%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in srgb, var(--ink) 4%, transparent) 1px, transparent 1px);
+    background-size: 16px 16px;
+  }
+  .blueprint-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px solid color-mix(in srgb, var(--rule) 85%, transparent); font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.04em; color: var(--lead); }
 
   /* Motifs (Backdrop.jsx): labelled diagrams placed in the layout. Lines in ink, one highlight in --hi. */
   .motif { color: color-mix(in srgb, var(--ink) 50%, transparent); }
@@ -462,8 +368,8 @@
   .motif[data-step="6"] > .mt-f[data-k="6"],
   .motif[data-step="7"] > .mt-f[data-k="7"] { z-index: 1; opacity: 1; visibility: visible; transition: opacity .35s var(--ease-out); }
   .motif svg { display: block; width: 100%; height: 100%; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-  .mt-text { fill: color-mix(in srgb, var(--ink) 88%, transparent); stroke: none; font: 500 13px var(--font-mono); }
-  .mt-sm { font-size: 11.5px; }
+  .mt-text { fill: color-mix(in srgb, var(--ink) 88%, transparent); stroke: none; font: 500 13px var(--font-sans); }
+  .mt-sm { font-family: var(--font-mono); font-weight: 400; font-size: 11px; }
   .mt-dim { fill: color-mix(in srgb, var(--ink) var(--mt-dim), transparent); }
   .mt-hi { fill: var(--hi); }
   .mt-box { fill: color-mix(in srgb, var(--ink) 4%, transparent); }
@@ -515,47 +421,6 @@
   .mt-step-btn:hover { border-color: var(--hi, var(--accent)); color: var(--ink); }
   .mt-step-btn[aria-pressed="true"] { border-color: var(--hi, var(--accent)); background: color-mix(in srgb, var(--hi, var(--accent)) var(--tint-mix), var(--sheet)); color: var(--hi, var(--accent)); }
   .mt-step-num { font-family: var(--font-mono); font-size: 0.9em; opacity: 0.75; }
-  /* Hero Option A: Exploded 4-Layer Live Full-Stack Trace (components/home/StackTrace.jsx). */
-  .st-wire { stroke: color-mix(in srgb, var(--ink) 18%, transparent); stroke-width: 1; stroke-dasharray: 3 4; }
-  .st-pulse { fill: var(--accent); animation: stRise 3.2s cubic-bezier(.45,0,.3,1) infinite; }
-  .st-pulse-1 { fill: var(--lime); animation-delay: -1.1s; }
-  .st-pulse-2 { fill: var(--coral); animation-delay: -2.2s; }
-  @keyframes stRise { 0% { transform: translateY(0); opacity: 0; } 12% { opacity: 1; } 88% { opacity: 1; } 100% { transform: translateY(-270px); opacity: 0; } }
-  .st-slab { cursor: pointer; transition: transform .42s var(--ease-out), opacity .32s var(--ease-out); }
-  .st-top { fill: color-mix(in srgb, var(--lc) 10%, var(--sheet)); stroke: color-mix(in srgb, var(--lc) 68%, var(--rule-strong)); stroke-width: 1.5; transition: fill .28s, stroke .28s, stroke-width .28s; }
-  .st-side-l { fill: color-mix(in srgb, var(--lc) 14%, var(--paper)); stroke: color-mix(in srgb, var(--lc) 50%, var(--rule-strong)); stroke-width: 1.2; }
-  .st-side-r { fill: color-mix(in srgb, var(--lc) 8%, var(--well)); stroke: color-mix(in srgb, var(--lc) 42%, var(--rule-strong)); stroke-width: 1.2; }
-  .st-inner-hi { fill: color-mix(in srgb, var(--lc) 22%, transparent); stroke: var(--lc); stroke-width: 1.4; }
-  .st-inner-line { stroke: color-mix(in srgb, var(--lc) 70%, var(--ink)); stroke-width: 1.3; fill: none; stroke-linecap: round; }
-  .st-wall-iso { stroke: var(--ink); stroke-width: 2.5; stroke-dasharray: 4 3; opacity: 0.7; }
-  .st-node { fill: var(--sheet); stroke: var(--lc); stroke-width: 1.6; }
-  .st-node-hi { fill: var(--lc); stroke: none; }
-  .st-lattice { stroke: color-mix(in srgb, var(--lc) 45%, transparent); stroke-width: 0.9; }
-  .st-core-ring { fill: color-mix(in srgb, var(--lc) 18%, transparent); stroke: var(--lc); stroke-width: 1.5; }
-  .st-edge-lbl, .st-edge-lbl-r { fill: color-mix(in srgb, var(--ink) 78%, transparent); font: 500 9.5px var(--font-mono); pointer-events: none; }
-  /* Explode & isolate the active layer while subtly separating layers above and below it. */
-  .stack-trace[data-active="0"] .st-slab[data-slab="0"],
-  .stack-trace[data-active="1"] .st-slab[data-slab="1"],
-  .stack-trace[data-active="2"] .st-slab[data-slab="2"],
-  .stack-trace[data-active="3"] .st-slab[data-slab="3"] { opacity: 1; }
-  .stack-trace[data-active="0"] .st-slab[data-slab="0"] .st-top,
-  .stack-trace[data-active="1"] .st-slab[data-slab="1"] .st-top,
-  .stack-trace[data-active="2"] .st-slab[data-slab="2"] .st-top,
-  .stack-trace[data-active="3"] .st-slab[data-slab="3"] .st-top { fill: color-mix(in srgb, var(--lc) 19%, var(--sheet)); stroke: var(--lc); stroke-width: 2.1; }
-  .stack-trace[data-active="0"] .st-slab:not([data-slab="0"]),
-  .stack-trace[data-active="1"] .st-slab:not([data-slab="1"]),
-  .stack-trace[data-active="2"] .st-slab:not([data-slab="2"]),
-  .stack-trace[data-active="3"] .st-slab:not([data-slab="3"]) { opacity: 0.58; }
-  .stack-trace[data-active="0"] .st-slab[data-slab="1"],
-  .stack-trace[data-active="0"] .st-slab[data-slab="2"],
-  .stack-trace[data-active="0"] .st-slab[data-slab="3"] { transform: translateY(-20px); }
-  .stack-trace[data-active="1"] .st-slab[data-slab="2"],
-  .stack-trace[data-active="1"] .st-slab[data-slab="3"] { transform: translateY(-16px); }
-  .stack-trace[data-active="1"] .st-slab[data-slab="0"] { transform: translateY(10px); }
-  .stack-trace[data-active="2"] .st-slab[data-slab="3"] { transform: translateY(-14px); }
-  .stack-trace[data-active="2"] .st-slab[data-slab="0"],
-  .stack-trace[data-active="2"] .st-slab[data-slab="1"] { transform: translateY(10px); }
-  .stack-trace[data-active="3"] .st-slab[data-slab="3"] { transform: translateY(-10px); }
   /* Work page Career Option B: horizontal glowing SVG git log --graph (CareerChart.jsx). */
   .git-grid { stroke: color-mix(in srgb, var(--ink) 7%, transparent); stroke-width: 1; }
   .git-axis { stroke: var(--rule-strong); stroke-width: 1; }
@@ -571,36 +436,7 @@
   .git-node-link:hover .git-dot-pr, .git-node-link:focus-visible .git-dot-pr { transform: scale(1.18); }
   .git-lbl-yr { fill: var(--gc, var(--accent)); font: 600 10.5px var(--font-mono); }
   .git-lbl-t { fill: var(--ink); font: 500 12px var(--font-sans); }
-  /* Work page Stages: unbroken vertical signal-spine & narrative continuity (Stages.jsx). */
-  .stage-list { position: relative; }
-  .stage-chapter { position: relative; }
-  .stage-row { position: relative; display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 16px 20px; padding-block: 24px; }
-  @media (min-width: 1024px) {
-    .stage-row { grid-template-columns: 44px minmax(0, 1.12fr) minmax(0, 0.88fr); gap: 0 36px; align-items: center; padding-block: 30px; }
-  }
-  .stage-rail { position: relative; display: flex; flex-direction: column; align-items: center; align-self: stretch; }
-  .stage-rail::before { content: ''; position: absolute; top: -24px; bottom: -24px; left: 50%; width: 2px; transform: translateX(-50%); background: color-mix(in srgb, var(--accent) 48%, var(--rule-strong)); }
-  .stage-chapter:first-child .stage-rail::before { top: 14px; }
-  .stage-chapter:last-child .stage-rail::before { bottom: auto; height: 22px; }
-  .stage-bridge { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 0 20px; align-items: center; padding-block: 8px 14px; }
-  @media (min-width: 1024px) { .stage-bridge { grid-template-columns: 44px minmax(0, 1fr); gap: 0 36px; padding-block: 10px 18px; } }
-  .stage-bridge-rail { position: relative; display: flex; align-items: center; justify-content: center; align-self: stretch; }
-  .stage-bridge-rail::before { content: ''; position: absolute; top: -12px; bottom: -16px; left: 50%; width: 2px; transform: translateX(-50%); background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 48%, var(--rule-strong)), color-mix(in srgb, var(--rule-strong) 55%, transparent)); }
-  .stage-bridge-dot { position: relative; z-index: 1; width: 6px; height: 6px; border-radius: 9999px; background: color-mix(in srgb, var(--accent) 75%, var(--lead)); box-shadow: 0 0 0 4px var(--paper); }
-  .stage-bridge-text { max-width: 62ch; font-size: var(--text-small); font-style: italic; line-height: 1.5; color: var(--lead); }
-  .stage-node { position: relative; z-index: 1; margin-top: 6px; width: 16px; height: 16px; border-radius: 9999px; border: 2.5px solid var(--accent); background: var(--paper); box-shadow: 0 0 0 4px var(--paper), 0 0 14px color-mix(in srgb, var(--accent) 50%, transparent); transition: transform .25s var(--ease-out), background-color .25s; }
-  .stage-row:hover .stage-node { transform: scale(1.22); background: var(--accent); }
-  .stage-node-now { background: var(--accent); }
-  .stage-node-now::after { content: ''; position: absolute; inset: -6px; border-radius: 9999px; border: 1.5px solid var(--accent); animation: ping 2.4s ease-out infinite; }
-  .stage-idx { margin-top: 10px; font-family: var(--font-mono); font-size: 11px; color: color-mix(in srgb, var(--accent) 85%, var(--lead)); letter-spacing: 0.04em; }
-  .stage-depth { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 12px; color: var(--lead); }
-  .stage-pips { display: inline-flex; gap: 3px; }
-  .stage-pip { width: 10px; height: 4px; border-radius: 2px; background: color-mix(in srgb, var(--ink) 14%, transparent); }
-  .stage-pip-on { background: var(--accent); box-shadow: 0 0 6px color-mix(in srgb, var(--accent) 55%, transparent); }
-  .stage-art { position: relative; grid-column: 2; padding: 8px 0; }
-  @media (min-width: 1024px) { .stage-art { grid-column: 3; padding: 0; } }
-  .stage-art::before { content: ''; position: absolute; inset: 6% 4%; border-radius: 9999px; background: radial-gradient(circle, color-mix(in srgb, var(--accent) 14%, transparent), transparent 70%); pointer-events: none; transition: opacity .35s var(--ease-out); opacity: 0.72; }
-  .stage-row:hover .stage-art::before { opacity: 1; }
+  /* Work page CareerRun stage graphics (components/work/Stages.jsx). */
   .stage-svg { position: relative; z-index: 1; display: block; width: 100%; height: auto; overflow: visible; fill: none; stroke-linecap: round; stroke-linejoin: round; }
   .st-g-faint { stroke: color-mix(in srgb, var(--ink) 16%, transparent); stroke-width: 1.2; }
   .st-g-line { stroke: color-mix(in srgb, var(--accent) 55%, var(--ink)); stroke-width: 1.6; }
@@ -608,8 +444,8 @@
   .st-g-glow { stroke: var(--accent); stroke-width: 2.1; }
   .st-g-fill { fill: color-mix(in srgb, var(--accent) 16%, transparent); stroke: var(--accent); stroke-width: 1.5; }
   .st-g-dot { fill: var(--accent); stroke: none; }
-  .st-g-txt { fill: color-mix(in srgb, var(--ink) 86%, transparent); stroke: none; font: 500 11px var(--font-mono); }
-  .st-g-dim { fill: color-mix(in srgb, var(--ink) 56%, transparent); stroke: none; font: 500 10.5px var(--font-mono); }
+  .st-g-txt { fill: color-mix(in srgb, var(--ink) 86%, transparent); stroke: none; font: 500 11px var(--font-sans); }
+  .st-g-dim { fill: color-mix(in srgb, var(--ink) 56%, transparent); stroke: none; font: 400 10.5px var(--font-mono); }
   .st-g-big { fill: var(--accent); stroke: none; font: 600 18px var(--font-sans); }
   .st-g-pulse { stroke: var(--accent); stroke-width: 2.4; stroke-dasharray: 14 140; animation: stPulse 2.8s linear infinite; }
   .st-g-pulse-2 { animation-delay: -0.95s; }
@@ -617,7 +453,6 @@
   .st-g-ripple { stroke: var(--accent); stroke-width: 1.4; transform-box: fill-box; transform-origin: center; animation: stRipple 2.8s ease-out infinite; }
   .st-g-orbit { stroke: color-mix(in srgb, var(--accent) 42%, transparent); stroke-width: 1.2; stroke-dasharray: 4 5; transform-box: fill-box; transform-origin: center; animation: mtSpin 28s linear infinite; }
   .st-g-fan { transform-box: fill-box; transform-origin: center; animation: mtSpin 5.5s linear infinite; }
-  .stage-row:hover .st-g-fan { animation-duration: 2s; }
   .st-g-pull { stroke: var(--accent); stroke-width: 2.6; stroke-dasharray: 10 90; animation: stPull 2s linear infinite; }
   @keyframes stPulse { from { stroke-dashoffset: 154; } to { stroke-dashoffset: 0; } }
   @keyframes stPull { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 100; } }
@@ -687,41 +522,6 @@
 [data-motion=off] .rot > span:first-child { opacity: 1 !important; }
 
 @layer components {
-  /* Home hero chip (components/home/HeroChip.jsx). --c is each trace's section color. */
-  .chip-trace { fill: none; stroke: color-mix(in srgb, var(--c) 55%, transparent); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: stroke .3s var(--ease-out); }
-  .chip-pad { fill: var(--c); }
-  .chip-comet { fill: none; stroke: var(--c); stroke-width: 3.4; stroke-linecap: round; stroke-dasharray: 14 600; stroke-dashoffset: 614; animation: chipComet 3.2s linear infinite; }
-  .chip-pin { stroke: var(--rule-strong); stroke-width: 3; stroke-linecap: round; }
-  .chip-body { fill: var(--sheet); stroke: var(--rule-strong); stroke-width: 2; }
-  .chip-die { fill: color-mix(in srgb, var(--accent) 12%, var(--sheet)); stroke: var(--accent); stroke-width: 1.5; }
-  .chip-pi { fill: none; stroke: var(--accent); stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
-  .chip-digits { font: 500 11px var(--font-mono); fill: color-mix(in srgb, var(--ink) 70%, transparent); }
-  .chip-ticker { animation: chipTicker 22s linear infinite; }
-  .chip-led { fill: var(--accent); animation: chipLed 2.4s ease-in-out infinite; }
-  .chip-dot { fill: var(--rule-strong); }
-  .chip-silk { font: 500 7.5px var(--font-mono); fill: color-mix(in srgb, var(--ink) 45%, transparent); }
-  .chip-label { font: 500 13px var(--font-mono); }
-  /* Hover powers it up: full-color traces, faster pulses, the LED steady. */
-  .hero-chip:hover .chip-trace { stroke: var(--c); }
-  .hero-chip:hover .chip-comet { animation-duration: 1.5s; }
-  .hero-chip:hover .chip-led { animation: none; }
-  @keyframes chipComet { from { stroke-dashoffset: 614; } to { stroke-dashoffset: 0; } }
-  @keyframes chipTicker { to { transform: translateX(-420px); } }
-  @keyframes chipLed { 50% { opacity: .25; } }
-
-  /* π chip easter egg: clicking the LED overclocks it for a few seconds. */
-  .hero-chip { position: relative; }
-  .chip-led-hit { fill: transparent; cursor: pointer; }
-  .chip-note { position: absolute; left: 50%; bottom: -4px; transform: translate(-50%, 6px); opacity: 0; pointer-events: none; white-space: nowrap;
-    font: 500 12px var(--font-mono); color: var(--accent); transition: opacity .3s var(--ease-out), transform .3s var(--ease-out); }
-  .hero-chip.overclock .chip-note { opacity: 1; transform: translate(-50%, 0); }
-  .hero-chip.overclock .chip-trace { stroke: var(--c); }
-  .hero-chip.overclock .chip-comet { animation-duration: .7s; }
-  .hero-chip.overclock .chip-ticker { animation-duration: 3s; }
-  .hero-chip.overclock .chip-led { animation-duration: .25s; }
-  .hero-chip.overclock .chip-die { animation: chipHeat 4.5s ease-out both; }
-  @keyframes chipHeat { 0% { fill: color-mix(in srgb, var(--accent) 12%, var(--sheet)); } 15%, 70% { fill: color-mix(in srgb, var(--accent) 30%, var(--sheet)); } 100% { fill: color-mix(in srgb, var(--accent) 12%, var(--sheet)); } }
-
   /* The ⌘K jump box (palette.js). */
   .palette { margin: 12vh auto auto; width: min(560px, calc(100vw - 32px)); padding: 0; border: 1px solid var(--rule-strong); border-radius: 10px; background: var(--sheet); color: var(--ink); }
   .palette::backdrop { background: color-mix(in srgb, var(--paper) 70%, transparent); }
@@ -744,8 +544,151 @@
   @view-transition { navigation: auto; }
   header { view-transition-name: site-header; }
   ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .22s; }
+  ::view-transition-group(project-sheet) { animation-duration: .42s; animation-timing-function: cubic-bezier(.22, 1, .36, 1); }
+  ::view-transition-old(project-sheet), ::view-transition-new(project-sheet) { height: 100%; object-fit: contain; }
 }
 html[data-motion=off]::view-transition-group(*), html[data-motion=off]::view-transition-old(*), html[data-motion=off]::view-transition-new(*) { animation: none !important; }
+
+/* Monochrome-restrained Projects Index + Shared-Element Zoom Sheet (Projects.jsx, entry-client.jsx). */
+@layer components {
+  .project-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    text-align: left;
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--sheet) 76%, transparent);
+    transition: border-color .28s var(--ease-out), background-color .28s var(--ease-out), transform .36s var(--ease-out);
+    cursor: pointer;
+  }
+  .project-card:hover, .project-card:focus-visible {
+    border-color: var(--rule-strong);
+    background: color-mix(in srgb, var(--sheet) 96%, transparent);
+    transform: translateY(-2px);
+  }
+  .project-card-preview {
+    border-top: 1px solid color-mix(in srgb, var(--rule) 80%, transparent);
+    background: color-mix(in srgb, var(--paper) 65%, transparent);
+  }
+  /* Calm monochrome restraint inside the index preview: mute bright SVG highlights until zoomed. */
+  .project-card-preview .motif {
+    --hi: var(--ink);
+    color: color-mix(in srgb, var(--ink) 56%, transparent);
+  }
+  .project-card-preview .mt-card-hi,
+  .project-card-preview .mt-box-hi,
+  .project-card-preview .mt-gpu-hi,
+  .project-card-preview .mt-bus-hi {
+    fill: color-mix(in srgb, var(--ink) 7%, var(--sheet));
+    stroke: var(--rule-strong);
+  }
+  .project-card-preview .mt-tok-0,
+  .project-card-preview .mt-tok-1,
+  .project-card-preview .mt-tok-2,
+  .project-card-preview .mt-tok-3 {
+    fill: color-mix(in srgb, var(--ink) 8%, var(--sheet));
+    stroke: var(--rule-strong);
+  }
+  .project-card-arrow {
+    transition: transform .25s var(--ease-out), color .25s var(--ease-out);
+  }
+  .project-card:hover .project-card-arrow,
+  .project-card:focus-visible .project-card-arrow {
+    transform: translateX(4px);
+    color: var(--ink);
+  }
+  .project-sheet {
+    margin: auto;
+    width: min(980px, calc(100vw - 24px));
+    max-height: min(90vh, 920px);
+    padding: 0;
+    border: 1px solid var(--rule-strong);
+    border-radius: 12px;
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow: 0 28px 80px rgb(0 0 0 / 0.45);
+    overflow: hidden;
+  }
+  .project-sheet::backdrop {
+    background: color-mix(in srgb, var(--paper) 82%, transparent);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  .project-sheet-inner {
+    display: flex;
+    flex-direction: column;
+    max-height: min(90vh, 920px);
+  }
+  .project-sheet-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--rule);
+    background: color-mix(in srgb, var(--sheet) 92%, transparent);
+  }
+  .project-sheet-body {
+    overflow-y: auto;
+    padding: 20px 24px 32px;
+    overscroll-behavior: contain;
+  }
+  /* Inside the zoomed sheet, let the article breathe without an extra outer left-spine card. */
+  .project-sheet-body .glass-card {
+    border-left: 0;
+    padding-left: 0;
+    padding-right: 0;
+    background: none;
+  }
+  .project-sheet-body .glass-card::before {
+    display: none;
+  }
+  @media (min-width: 768px) {
+    .project-sheet-bar { padding: 16px 28px; }
+    .project-sheet-body { padding: 28px 32px 36px; }
+  }
+  html:not(.js) [data-project-grid] { display: none; }
+  html:not(.js) [data-project-vault] { display: flex !important; flex-direction: column; gap: 2rem; }
+
+  /* Interactive WebGL2 FLAME vs. GNM 3D head viewer (Projects.jsx, head-viewer.js): flat studio stage. */
+  .head-viewer-stage,
+  .head-preview-stage {
+    background: var(--sheet);
+  }
+  [data-theme="light"] .head-viewer-stage,
+  [data-theme="light"] .head-preview-stage {
+    background: var(--well);
+  }
+  .head-viewer-canvas {
+    cursor: grab;
+    touch-action: pan-y;
+    outline: none;
+  }
+  .head-viewer-canvas[data-dragging="1"] {
+    cursor: grabbing;
+  }
+  .head-mode-btn {
+    min-height: 30px;
+    padding: 0 12px;
+    border-radius: 5px;
+    font-family: var(--font-mono);
+    font-size: var(--text-caption);
+    font-weight: 500;
+    color: var(--lead);
+    cursor: pointer;
+    transition: background-color var(--duration-fast), color var(--duration-fast);
+  }
+  .head-mode-btn:hover {
+    color: var(--ink);
+  }
+  .head-mode-btn[aria-pressed="true"] {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+}
 
 /* Each page's content fades and rises in as it loads (every browser, no JavaScript, no delay to
    navigation). Off under reduced motion and when animations are paused. */
@@ -774,4 +717,68 @@ a.tint:hover, a.tint:focus-visible, a.tint-soft:hover, a.tint-soft:focus-visible
   [data-terrain-hero][data-terrain-ready="1"] [data-terrain-list] { display: none; }
   [data-terrain-hero][data-terrain-ready="1"] .terrain-desktop-only { display: block; }
   [data-terrain-hero][data-terrain-ready="1"] .terrain-replay-btn { display: inline-flex; }
+}
+
+/* Opt-in Inspect / X-Ray layout overlay (Shift+X or footer Inspect toggle). */
+html[data-xray="on"] main section,
+html[data-xray="on"] main article,
+html[data-xray="on"] main figure,
+html[data-xray="on"] header,
+html[data-xray="on"] footer {
+  outline: 1px dashed color-mix(in srgb, var(--accent) 42%, transparent);
+  outline-offset: -1px;
+}
+html[data-xray="on"] main section[id] {
+  position: relative;
+}
+html[data-xray="on"] main section[id]::after {
+  content: '#' attr(id);
+  position: absolute;
+  top: 4px;
+  right: 8px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--paper);
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--rule));
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--accent);
+  pointer-events: none;
+  z-index: 25;
+}
+.xray-hud {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 9999px;
+  border: 1px solid var(--rule-strong);
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.35);
+}
+.xray-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: var(--pass);
+}
+.xray-close {
+  margin-left: 2px;
+  padding: 0 4px;
+  color: var(--lead);
+  cursor: pointer;
+}
+.xray-close:hover {
+  color: var(--accent);
 }

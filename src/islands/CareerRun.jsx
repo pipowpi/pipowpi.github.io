@@ -20,7 +20,7 @@ const STEP_TO_ERA = new Map(STAGE_INDICES.map((stepIdx, eraIdx) => [stepIdx, era
 const CASE_LINK = {
   'era-2': { label: 'Read the Abzooba case study', href: '#abzooba' },
   'era-3': { label: 'Read the Abzooba case study', href: '#abzooba' },
-  'era-4': { label: 'Read the Nvidia case study', href: '#nvidia' },
+  'era-4': { label: 'Read the NVIDIA case study', href: '#nvidia' },
   'era-5': { label: 'See current projects', href: 'projects/' },
 };
 

@@ -7,7 +7,7 @@ import { ROLES, STUDY, NEXT, ERA_TONE, eraYears, eraRole } from './career.js';
 // them (shown when the bar has room), and `focus` the fuller version for screen readers and hover.
 /** @type {Record<string, import('./types.js').ChartExtra>} */
 const CHART = {
-  nvidia: { href: '#nvidia', step: 'switch', cues: ['gpu', 'server', 'shield'], focus: 'RTX CI, KubeVirt, security review', tag: 'RTX CI' },
+  nvidia: { href: '#nvidia', step: 'switch', cues: ['gpu', 'server', 'shield'], focus: 'GPU CI, KubeVirt, VFIO', tag: 'GPU CI' },
   lead: { href: '#abzooba', step: 'promoted', cues: ['layers', 'branch', 'sparkle'], focus: 'MLOps platform, CI/CD, pluggable LLMs', tag: 'MLOps, CI/CD, LLMs' },
   senior: { href: '#era-2', step: 'promoted', cues: ['database', 'server', 'gauge'], focus: 'DataOps, Kubernetes, performance', tag: 'DataOps, K8s' },
   swe: { href: '#era-1', step: 'promoted', cues: ['code', 'server'], focus: 'Backend services and APIs', tag: 'Backend, APIs' },
@@ -66,17 +66,18 @@ export const ERAS = [
   {
     id: 'era-4',
     years: eraYears('era-4'),
-    org: 'Nvidia',
-    title: 'Bring RTX GPUs to CI',
+    org: 'NVIDIA',
+    title: 'GPU CI infrastructure on Kubernetes',
     switch: 'New role and team',
     role: eraRole('era-4'),
-    metric: { value: '0 → 1', label: 'RTX CI' },
+    metric: { value: '0 → 1', label: 'GPU CI' },
     work: [
-      'Designed and built RTX CI: on-demand Windows VMs with passthrough RTX GPUs, running in Kubernetes on bare metal.',
-      'Built a pull-based job query service as an alternative to GitHub’s Actions Runner Controller.',
-      'Set up CI on Nvidia’s unreleased Windows on ARM platform, and led a STRIDE threat analysis.',
+      'Built on-demand Windows VM runners with dedicated GPUs on Kubernetes for automated PyTorch testing.',
+      'Chose a pull-based job service over GitHub’s Actions Runner Controller, so test machines never accepted inbound connections.',
+      'Built PyTorch CI support for NVIDIA DGX Spark.',
+      'Added Prometheus and Grafana observability and improved dashboard responsiveness under concurrent load.',
     ],
-    skills: ['KubeVirt', 'VFIO', 'QEMU/KVM', 'GitHub Actions', 'Prometheus', 'STRIDE'],
+    skills: ['Kubernetes', 'KubeVirt', 'VFIO', 'QEMU/KVM', 'GitHub Actions', 'Prometheus'],
   },
   {
     id: 'era-5',
@@ -85,11 +86,11 @@ export const ERAS = [
     title: 'Go deeper into vision and VLMs',
     pivot: 'Pivot to an MS',
     role: `Graduating ${STUDY.when.split(' - ')[1]}`,
-    metric: { value: '3', label: 'projects in progress' },
+    metric: { value: '3', label: 'Fall 2026 builds' },
     work: [
-      'Adapting the SMIRK 3D face reconstruction model to the GNM head model.',
+      'Built a 3D face reconstruction pipeline from a single photo by replacing FLAME with Google’s open-source GNM head model inside SMIRK.',
       'Built an RV64IMA 2-wide superscalar RISC-V processor in SystemVerilog with Sv48 virtual memory and an AXI4 bridge.',
-      'Building an applied project for the vision-language models course.',
+      'Co-built ShowMe-Bench to test multi-image VLM grounding and abstention across 253 garment detail requests.',
     ],
     skills: ['PyTorch', 'Computer vision', 'VLMs', 'SystemVerilog', 'C++'],
     now: true,
@@ -100,52 +101,24 @@ export const YEAR_TICKS = ['2017', '2019', '2021', '2023', '2025', '2027'];
 
 export const PYTORCH_CI = {
   id: 'pytorch-ci',
-  org: 'Nvidia',
+  org: 'NVIDIA',
   role: 'Senior System Software Engineer',
   dates: 'Jan 2025 - Jun 2026',
-  title: 'RTX CI for PyTorch on Windows',
+  title: 'GPU CI infrastructure for PyTorch on Windows',
   glance: [
-    ['Problem', 'No CI tested PyTorch’s Windows builds on RTX GPUs'],
-    ['My role', 'Designed and built the system, from the Windows VM image to the job query service'],
-    ['Approach', 'Windows VMs in Kubernetes on bare-metal RTX machines, with runners pulling jobs from my own job query service'],
-    ['Stack', 'KubeVirt, VFIO, QEMU, GitHub Actions'],
+    ['Focus', 'Automated Windows GPU testing for PyTorch on bare-metal hardware'],
+    ['My role', 'Designed and built the VM runners and the pull-based job service'],
+    ['Approach', 'On-demand Windows VMs with dedicated GPUs on Kubernetes'],
+    ['Stack', 'Kubernetes, KubeVirt, VFIO, QEMU/KVM, GitHub Actions, Prometheus'],
   ],
-  flow: [
-    { name: 'GitHub Actions', sub: 'A workflow requests an RTX test run' },
-    { name: 'Job query service', sub: 'My alternative to ARC. Queues the job, and a gateway screens it first' },
-    { name: 'Runner pod', sub: 'Asks for work over an outbound connection', link: 'pull' },
-    { name: 'Windows VM', sub: 'KubeVirt with a VFIO GPU runs the tests' },
+  highlights: [
+    { icon: 'gpu', title: 'On-demand test machines', text: 'Replaced shared, long-lived test hosts with Windows VMs created on demand, so every PyTorch test run started from a clean machine.' },
+    { icon: 'server', title: 'A real GPU for every VM', text: 'Each VM gets a physical GPU of its own, so tests exercise real drivers and real hardware rather than emulation.' },
+    { icon: 'branch', title: 'Pull-based job delivery', text: 'Chose a pull model over GitHub’s Actions Runner Controller: test machines ask for work, and never accept inbound connections.' },
+    { icon: 'shield', title: 'DGX Spark and a security review', text: 'Built PyTorch CI support for NVIDIA DGX Spark, and led a STRIDE threat analysis of the CI system.' },
+    { icon: 'gauge', title: 'Observability & query performance', text: 'Instrumented cluster health with Prometheus and Grafana and eliminated dashboard stalls by moving blocking metrics queries to asynchronous execution.' },
   ],
-  phases: [
-    ['Prototype', 'Ran a Windows test workflow from a private fork of PyTorch on one internal machine.'],
-    ['Sandboxed design', 'Moved jobs off the host machines and into Windows VMs running inside Kubernetes pods on Linux.'],
-    ['GPU passthrough', 'Configured VFIO, KubeVirt and QEMU with a teammate, so that each VM gets a physical RTX GPU.'],
-    ['On-demand VMs', 'Built a custom Windows image and a workflow that starts a fresh VM for each job.'],
-    ['Job query service', 'Built an organization-local alternative to ARC, from which runners pull their jobs.'],
-    ['Cluster operations', 'Added monitoring and logging, and restricted traffic with Kubernetes network policies.'],
-    ['End to end', 'Connected the pieces so that a GitHub workflow starts a VM, runs the job and tests the PyTorch build.'],
-    ['Out-of-tree CI', 'Redesigned the core service for PyTorch’s move to out-of-tree CI, without pipeline downtime.'],
-    ['Windows on ARM', 'Brought the same CI to Nvidia’s unreleased Windows on ARM platform, working with PyTorch core developers on cross-compilation.'],
-    ['Security review', 'Led a STRIDE threat analysis and applied its findings through network policies and a pre-execution gateway.'],
-  ],
-  keyPiece: {
-    title: 'The job query service',
-    text: 'The usual way to run self-hosted GitHub runners on Kubernetes is the Actions Runner Controller (ARC). Instead, I wrote an organization-local job query service. Runners ask it for work over outbound connections, so the RTX machines never accept inbound traffic, and a gateway checks each job before it runs.',
-    points: [
-      'Organization-local alternative to GitHub’s Actions Runner Controller (ARC).',
-      'Runners pull work over outbound-only connections so bare-metal RTX hosts accept zero inbound traffic.',
-      'A pre-execution gateway screens each job before it boots inside an isolated Windows VM.',
-    ],
-  },
-  also: {
-    title: 'Also: dashboard load time from over 10 minutes to under a second',
-    text: 'Traced slow Grafana dashboards to a bottleneck in their Prometheus queries, and moved query execution to run asynchronously.',
-  },
-  reading: [
-    ['Push or pull', 'writing/push-or-pull/'],
-    ['GPU passthrough', 'writing/gpu-passthrough/'],
-    ['STRIDE threat model', 'writing/stride-threat-model/'],
-  ],
+  also: ['Bare-metal Kubernetes', 'KubeVirt', 'VFIO', 'QEMU/KVM', 'GitHub Actions', 'Prometheus & Grafana'],
 };
 
 export const XPRESSO = {
@@ -162,7 +135,7 @@ export const XPRESSO = {
   ],
   flow: [
     { name: 'Data sources', sub: 'SQL, NoSQL and cloud storage connectors' },
-    { name: 'DataOps', sub: 'Versioning on Pachyderm, MinIO storage, Airflow', highlight: true },
+    { name: 'DataOps', sub: 'Versioning on Pachyderm, MinIO & WS chunked transfer', highlight: true },
     { name: 'Experiments', sub: 'Tracking and governance with MLflow, DVC' },
     { name: 'Serving', sub: 'ONNX Runtime and FastAPI services' },
     { name: 'Deploy', sub: 'Kubernetes, multi-tool CI/CD' },
@@ -186,3 +159,34 @@ export const XPRESSO = {
   ],
   also: ['Multi-tenant isolation', 'MLOps governance standards', 'DevOps and MLOps training sessions', 'Databricks deployment'],
 };
+
+export const WORK_SUMMARIES = [
+  {
+    id: 'nvidia',
+    slug: 'rtx-ci',
+    org: PYTORCH_CI.org,
+    dates: PYTORCH_CI.dates,
+    role: PYTORCH_CI.role,
+    title: PYTORCH_CI.title,
+    summary: 'GPU-backed CI for PyTorch on Windows: on-demand Windows VMs with dedicated GPUs, pull-based job delivery, and PyTorch CI support for NVIDIA DGX Spark.',
+    metrics: [
+      ['0 → 1', 'GPU CI for PyTorch'],
+      ['Pull-based', 'Job delivery'],
+      ['DGX Spark', 'PyTorch CI support'],
+    ],
+  },
+  {
+    id: 'abzooba',
+    slug: 'xpresso',
+    org: XPRESSO.org,
+    dates: XPRESSO.dates,
+    role: XPRESSO.role,
+    title: XPRESSO.title,
+    summary: 'End-to-end MLOps platform covering dataset versioning, experiment tracking, model serving and deployment, where I grew into core architect and built the DataOps layer.',
+    metrics: [
+      ['75%', 'Less inference compute'],
+      ['6x', 'Faster builds'],
+      ['3x', 'Tool integrations'],
+    ],
+  },
+];

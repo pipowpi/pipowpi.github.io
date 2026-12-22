@@ -64,9 +64,9 @@ function resetOut() {
   fs.rmSync(OUT, { recursive: true, force: true });
   fs.mkdirSync(OUT, { recursive: true });
   fs.writeFileSync(path.join(OUT, MARKER), 'Made by scripts/build.mjs. This folder is deleted and rebuilt on every build.\n');
-  for (const dir of ['assets/fonts', 'assets/img', 'assets/files'].filter((d) => fs.existsSync(path.join(ROOT, d)))) {
-    // Fonts ship as WOFF2 only (the site's CSS references nothing else); license texts come along.
-    fs.cpSync(path.join(ROOT, dir), path.join(OUT, dir), { recursive: true, filter: (src) => !src.endsWith('.woff') });
+  for (const dir of ['assets/fonts', 'assets/img', 'assets/files', 'assets/meshes'].filter((d) => fs.existsSync(path.join(ROOT, d)))) {
+    // Fonts ship as WOFF2 only; meshes ship as packed .bin buffers (raw .obj stays source-only).
+    fs.cpSync(path.join(ROOT, dir), path.join(OUT, dir), { recursive: true, filter: (src) => !src.endsWith('.woff') && !src.endsWith('.obj') });
   }
   fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
 }
@@ -238,10 +238,11 @@ function page({ head, body, root, data, css, jsHref }) {
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 ${head}
 <link rel="icon" href="${root}assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="${root}assets/fonts/bitter-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="${root}assets/fonts/fira-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${root}assets/fonts/baumans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${root}assets/fonts/story-script-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${root}assets/fonts/plus-jakarta-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <style>${inlineCss}</style>
-<script>(function(){var d=document.documentElement,t='dark',s=null;d.classList.add('js');try{if(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches){t='light';}s=localStorage.getItem('gkk-theme');if(s==='light'||s==='dark'){t=s;}if(localStorage.getItem('gkk-motion')==='off'){d.setAttribute('data-motion','off');}}catch(e){}d.setAttribute('data-theme',t);var c=t==='dark'?'#121316':'#F4F4F2';document.querySelectorAll('meta[name=theme-color]').forEach(function(m){m.setAttribute('content',c);});})();</script>
+<script>(function(){var d=document.documentElement,t='dark',s=null;d.classList.add('js');try{if(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches){t='light';}s=localStorage.getItem('gkk-theme');if(s==='light'||s==='dark'){t=s;}if(localStorage.getItem('gkk-motion')==='off'){d.setAttribute('data-motion','off');}}catch(e){}d.setAttribute('data-theme',t);var c=t==='dark'?'#0A0A0B':'#F7F6F3';document.querySelectorAll('meta[name=theme-color]').forEach(function(m){m.setAttribute('content',c);});})();</script>
 </head>
 <body>
 <div id="root">${body}</div>
@@ -272,8 +273,13 @@ async function build() {
     commitUrl: ci && repo && sha ? `https://github.com/${repo}/commit/${sha}` : '',
     runUrl: ci && repo && process.env.GITHUB_RUN_ID ? `https://github.com/${repo}/actions/runs/${process.env.GITHUB_RUN_ID}` : '',
   }) + '\n');
-  // Which optional files exist (the resume PDF), so pages only link to files that are there.
-  write('src/generated/files.json', JSON.stringify({ resume: fs.existsSync(path.join(ROOT, 'assets/files/Gopi-Krishna-Kanugula-Resume.pdf')) }) + '\n');
+  // Which optional files exist (resume PDF and editorial contact sheets), so pages only render files that are present.
+  write('src/generated/files.json', JSON.stringify({
+    resume: fs.existsSync(path.join(ROOT, 'assets/files/Gopi-Krishna-Kanugula-Resume.pdf')),
+    showmeImages: fs.existsSync(path.join(ROOT, 'assets/img/showme-cuff.png')) && fs.existsSync(path.join(ROOT, 'assets/img/showme-neckline.png')),
+    smirkSpecimens: ['smile', 'wink', 'frown'].every((k) =>
+      ['input', 'clay', 'rgb'].every((p) => fs.existsSync(path.join(ROOT, `assets/img/smirk/${k}-${p}.png`)))),
+  }) + '\n');
 
   const [css, js, server] = await Promise.all([buildCss(), buildClient(), loadServer()]);
   const hash = (s) => crypto.createHash('sha256').update(s).digest('hex').slice(0, 10);

@@ -22,7 +22,7 @@ export function initCareerTerrain(still, html) {
 
   const WPS = [
     { id: 'w1', u: 0.34, v: 0.70, tone: 'teal', era: '2017 - 2024 · Abzooba' },
-    { id: 'w2', u: 0.58, v: 0.56, tone: 'lime', era: '2025 - 2026 · Nvidia' },
+    { id: 'w2', u: 0.58, v: 0.56, tone: 'lime', era: '2025 - 2026 · NVIDIA' },
     { id: 'w3', u: 0.85, v: 0.44, tone: 'accent', era: '2026 - 2027 · Stony Brook' },
   ];
 

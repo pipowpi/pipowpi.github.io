@@ -20,12 +20,12 @@ export const ERA_STORY = {
   },
   'era-4': {
     tone: 'lime', idx: '04', hash: 'e25f90', depth: 4, layer: 'GPU Infrastructure & Virtualization',
-    narrative: 'Moving to Nvidia meant starting from zero on bare-metal Kubernetes. I designed and built RTX CI: ephemeral Windows VMs with VFIO physical RTX GPU passthrough, fed by an outbound-only job query service I wrote instead of ARC. I also brought the pipeline to Nvidia’s unreleased Windows on ARM platform and led a STRIDE threat analysis.',
+    narrative: 'Moving to NVIDIA meant starting from zero on bare-metal Kubernetes. I designed and built RTX CI: on-demand Windows VMs with dedicated GPUs, fed by a pull-based job service in place of GitHub’s Actions Runner Controller. I also added PyTorch CI support for NVIDIA DGX Spark and led a STRIDE threat analysis of the system.',
     bridge: 'After building the infrastructure that trains and tests models, I wanted to stop treating the models as a black box.',
   },
   'era-5': {
     tone: 'accent', idx: '05', hash: 'g26d77', depth: 5, layer: 'Models & Silicon',
-    narrative: 'That brought me to Stony Brook for an MS in Computer Science. I built a 2-wide superscalar RISC-V processor in SystemVerilog, and I’m adapting the SMIRK 3D face reconstruction model to the GNM head model alongside an applied vision-language models project before returning to industry in June 2027.',
+    narrative: 'That brought me to Stony Brook for an MS in Computer Science. I built a 2-wide superscalar RISC-V processor in SystemVerilog, built a 3D face reconstruction pipeline using Google’s open-source GNM head model, and co-built ShowMe-Bench for multi-image VLM grounding before returning to industry in June 2027.',
     bridge: null,
   },
 };
@@ -134,23 +134,16 @@ export function StageArt({ id }) {
         </svg>
       );
 
-    case 'era-4': // Nvidia RTX CI: GitHub -> Pre-run Gateway -> Job Query <- pull across NetPol <- KubeVirt Win VM + VFIO RTX
+    case 'era-4': // RTX CI, conceptual only: GitHub -> job service <- pull <- on-demand Windows VM with a GPU. No internal details.
       return (
         <svg viewBox="0 0 360 206" className="stage-svg" aria-hidden="true">
           <rect x="6" y="18" width="112" height="44" rx="6" className="st-g-fill" />
           <text x="16" y="37" className="st-g-txt">GitHub Actions</text>
-          <text x="16" y="52" className="st-g-dim">PyTorch · WoA</text>
-          <path d="M62 62 V78" className="st-g-line" />
-          <rect x="6" y="78" width="112" height="44" rx="6" className="st-g-fill" />
-          <text x="16" y="97" className="st-g-txt">Pre-run Gateway</text>
-          <text x="16" y="112" className="st-g-dim">STRIDE screen</text>
-          <path d="M62 122 V138" className="st-g-line" />
+          <text x="16" y="52" className="st-g-dim">PyTorch · Win</text>
+          <path d="M62 62 V138" className="st-g-line" />
           <rect x="6" y="138" width="112" height="50" rx="6" className="st-g-fill" />
-          <text x="16" y="159" className="st-g-txt">Job Query Svc</text>
-          <text x="16" y="175" className="st-g-dim">ARC alternative</text>
-
-          <line x1="146" y1="12" x2="146" y2="194" className="st-g-faint" strokeDasharray="5 5" />
-          <text x="146" y="203" textAnchor="middle" className="st-g-dim">NetPol</text>
+          <text x="16" y="159" className="st-g-txt">Job service</text>
+          <text x="16" y="175" className="st-g-dim">pull-based</text>
 
           <path d="M174 162 H118" className="st-g-line" />
           <path d="M174 162 H118" className="st-g-pull" />
@@ -158,14 +151,14 @@ export function StageArt({ id }) {
 
           <rect x="174" y="14" width="180" height="174" rx="8" className="st-g-fill" />
           <rect x="174" y="14" width="180" height="174" rx="8" className="st-g-glow" />
-          <text x="264" y="34" textAnchor="middle" className="st-g-txt">Bare-Metal K8s · 0 Inbound</text>
+          <text x="264" y="34" textAnchor="middle" className="st-g-txt">Kubernetes · GPU hosts</text>
 
           <rect x="186" y="46" width="156" height="50" rx="6" className="st-g-fill" />
-          <text x="196" y="66" className="st-g-txt">KubeVirt Windows VM</text>
-          <text x="196" y="83" className="st-g-dim">1 VM / job · QEMU/KVM</text>
+          <text x="196" y="66" className="st-g-txt">Windows VM</text>
+          <text x="196" y="83" className="st-g-dim">on demand</text>
 
           <path d="M264 96 V112" className="st-g-line" />
-          <text x="298" y="108" className="st-g-dim">VFIO</text>
+          <text x="298" y="108" className="st-g-dim">GPU</text>
 
           <g transform="translate(186 112)">
             <rect x="0" y="0" width="156" height="62" rx="6" className="st-g-fill" />

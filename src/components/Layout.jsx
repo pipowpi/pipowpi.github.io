@@ -1,17 +1,12 @@
 import { SITE, NAV, SECTION_TONE } from '../data/site.js';
+import { POSTS } from '../data/posts.js';
 import { RESUME } from '../data/assets.js';
 import BUILD from '../generated/build.json';
 import { Button, Icon, MotionToggle, PiMark, ThemeToggle, Wrap, cn, tone, useHref } from './ui.jsx';
 
-// Single cohesive background: an interactive 60fps Attention Vector Field (entry-client.jsx)
-// whose micro-vectors align toward the cursor or the active Hero stack layer.
+// Subtle ambient radial backdrop; the WebGL2 terrain owns the Home canvas.
 function Backdrop({ page }) {
-  return (
-    <>
-      <canvas className="vector-bg" data-vector-bg data-page={page} aria-hidden="true" />
-      <div className="backdrop-fallback" data-page={page} aria-hidden="true" />
-    </>
-  );
+  return <div className="backdrop-fallback" data-page={page} aria-hidden="true" />;
 }
 
 function Header({ active }) {
@@ -26,7 +21,7 @@ function Header({ active }) {
         <div className="flex items-center gap-1 sm:gap-2">
           <nav aria-label="Main">
             <ul className="flex">
-              {NAV.map((n) => (
+              {NAV.filter((n) => n.key !== 'writing' || POSTS.length > 0).map((n) => (
                 <li key={n.key} style={tone(SECTION_TONE[n.key])}>
                   <a href={href(n.href)} aria-current={active === n.key ? 'page' : undefined}
                     className={cn('relative inline-flex min-h-10 items-center px-2 text-small font-medium sm:px-3 sm:text-body',
@@ -76,7 +71,7 @@ function FooterResume() {
 function Footer({ full = false }) {
   if (!full) {
     return (
-      <footer className="mt-6 border-t border-rule">
+      <footer className="mt-6 border-t border-rule" data-build-sha={BUILD.ci ? BUILD.sha : 'local'}>
         <Wrap className="flex flex-col gap-5 py-8">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-small">
@@ -92,12 +87,13 @@ function Footer({ full = false }) {
               {RESUME && <FooterResume />}
             </div>
             <div className="flex items-center gap-3">
+              <button type="button" data-xray-toggle aria-pressed="false" title="Toggle layout X-Ray overlay (Shift+X)" className="t-label inline-flex min-h-10 cursor-pointer items-center gap-1.5 font-mono text-lead hover:text-accent">Inspect</button>
               <a href="#main" className="t-label inline-flex min-h-10 items-center text-lead hover:text-accent">Back to top</a>
               <MotionToggle />
             </div>
           </div>
           <div className="flex flex-wrap items-center justify-between gap-2 border-t border-rule/60 pt-4">
-            <p className="text-caption text-lead">{SITE.name}, {SITE.location}</p>
+            <p className="text-caption text-lead">{SITE.name}, {SITE.location} · <span className="text-ink">{SITE.availability}</span></p>
             <BuildStamp />
           </div>
         </Wrap>
@@ -106,11 +102,11 @@ function Footer({ full = false }) {
   }
 
   return (
-    <footer className="mt-6 border-t border-rule">
+    <footer className="mt-6 border-t border-rule" data-build-sha={BUILD.ci ? BUILD.sha : 'local'}>
       <Wrap className="grid grid-cols-1 gap-x-10 gap-y-6 py-12 lg:grid-cols-[180px_minmax(0,1fr)]">
         <h2 className="font-display text-h4 font-semibold leading-tight">Contact</h2>
         <div>
-          <p className="max-w-[24ch] font-display text-h2 font-semibold leading-tight md:text-h1">If you’re hiring, I’d like to hear from you.</p>
+          <p className="max-w-[24ch] font-display text-h2 font-normal leading-tight md:text-h1">If you’re hiring, I’d like to <em className="font-script font-normal tracking-normal text-accent not-italic">hear from you.</em></p>
           <p className="mt-3 max-w-[60ch] text-body text-lead">I’m looking for a full-time role in systems, infrastructure or applied AI starting in June 2027. Email is the fastest way to reach me, and I’m happy to go into more detail on any of the work on this site.</p>
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
             <Button primary href={`mailto:${SITE.email}`} data-track="footer-email"><Icon name="mail" className="size-[18px]" />{SITE.email}</Button>
@@ -125,6 +121,7 @@ function Footer({ full = false }) {
               {SITE.goatcounter && <p className="text-caption text-lead">Visits are counted with GoatCounter: no cookies, nothing personal.</p>}
             </div>
             <div className="flex items-center gap-3">
+              <button type="button" data-xray-toggle aria-pressed="false" title="Toggle layout X-Ray overlay (Shift+X)" className="t-label inline-flex min-h-10 cursor-pointer items-center gap-1.5 font-mono text-lead hover:text-accent">Inspect</button>
               <a href="#main" className="t-label inline-flex min-h-10 items-center text-lead hover:text-accent">Back to top</a>
               <MotionToggle />
             </div>
