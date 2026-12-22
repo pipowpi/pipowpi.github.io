@@ -74,8 +74,8 @@ export const ERAS = [
     work: [
       'Built on-demand Windows VM runners with dedicated GPUs on Kubernetes for automated PyTorch testing.',
       'Built a pull-based job service as an alternative to GitHub’s Actions Runner Controller.',
-      'Built PyTorch CI support for NVIDIA DGX Spark.',
-      'Added Prometheus and Grafana observability and improved dashboard responsiveness under concurrent load.',
+      'Extended Windows GPU CI to deliver Day 0 PyTorch CI support for NVIDIA DGX Spark Windows machines.',
+      'Cut Grafana and Prometheus dashboard load times from over 10 minutes to under a second with asynchronous query execution.',
     ],
     skills: ['Kubernetes', 'Windows VMs', 'GitHub Actions', 'Prometheus', 'Grafana'],
   },
@@ -109,16 +109,15 @@ export const PYTORCH_CI = {
     ['Focus', 'Automated Windows GPU testing for PyTorch'],
     ['My role', 'Designed and built the VM runners and the pull-based job service'],
     ['Approach', 'On-demand Windows VMs with dedicated GPUs on Kubernetes'],
-    ['Stack', 'Kubernetes, Windows VMs, GitHub Actions, Prometheus'],
+    ['Stack', 'Kubernetes, Windows VMs, GitHub Actions'],
   ],
   highlights: [
     { icon: 'gpu', title: 'On-demand test machines', text: 'Replaced shared, long-lived test hosts with Windows VMs created on demand, so every PyTorch test run started from a clean machine.' },
     { icon: 'server', title: 'A real GPU for every VM', text: 'Each VM gets a dedicated GPU of its own, so tests exercise real drivers and real hardware rather than emulation.' },
     { icon: 'branch', title: 'Pull-based job delivery', text: 'Built a pull-based job service as an alternative to GitHub’s Actions Runner Controller to coordinate Windows test runners.' },
-    { icon: 'shield', title: 'DGX Spark and security review', text: 'Built PyTorch CI support for NVIDIA DGX Spark and reviewed the CI system’s security boundaries.' },
-    { icon: 'gauge', title: 'Observability & query performance', text: 'Instrumented cluster health with Prometheus and Grafana and eliminated dashboard stalls by moving blocking metrics queries to asynchronous execution.' },
+    { icon: 'shield', title: 'Day 0 DGX Spark Windows support', text: 'Started with Windows machines running RTX GPUs and extended the platform to deliver Day 0 PyTorch CI support for NVIDIA DGX Spark Windows machines, alongside a security review of the CI boundaries.' },
   ],
-  also: ['Kubernetes', 'Windows VMs', 'GitHub Actions', 'Prometheus & Grafana'],
+  also: ['Kubernetes', 'Windows VMs', 'GitHub Actions', 'Day 0 DGX Spark'],
 };
 
 export const XPRESSO = {
@@ -168,11 +167,11 @@ export const WORK_SUMMARIES = [
     dates: PYTORCH_CI.dates,
     role: PYTORCH_CI.role,
     title: PYTORCH_CI.title,
-    summary: 'GPU-backed CI for PyTorch on Windows: on-demand Windows VMs with dedicated GPUs, pull-based job delivery, and PyTorch CI support for NVIDIA DGX Spark.',
+    summary: 'Started as GPU-backed CI for PyTorch on Windows machines and extended to deliver Day 0 PyTorch CI support for NVIDIA DGX Spark Windows machines.',
     metrics: [
-      ['0 → 1', 'GPU CI for PyTorch'],
+      ['0 → 1', 'Windows GPU CI'],
       ['Pull-based', 'Job delivery'],
-      ['DGX Spark', 'PyTorch CI support'],
+      ['Day 0', 'DGX Spark Windows CI'],
     ],
   },
   {

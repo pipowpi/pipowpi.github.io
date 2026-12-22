@@ -28,7 +28,7 @@ export function PostList({ posts, detail = false, compact = false, className = '
               </span>
             )}
             <span className="min-w-0">
-              <span className={cn('flex items-center gap-2.5 font-display font-semibold text-ink group-hover:text-accent', detail ? 'text-h4' : 'text-title', 'leading-snug')}><i aria-hidden="true" className="inline-block size-2.5 shrink-0 rounded-sm bg-accent" />{p.title}</span>
+              <span className={cn('flex items-center gap-2.5 text-ink group-hover:text-accent leading-snug', detail ? 'font-display text-h4 font-normal' : 'font-sans text-title font-semibold tracking-[-0.015em]')}><i aria-hidden="true" className="inline-block size-2.5 shrink-0 rounded-sm bg-accent" />{p.title}</span>
               <span className="mt-1 block max-w-[62ch] text-body leading-relaxed text-lead">{p.summary}</span>
               {detail && (
                 <span className="mt-2.5 flex flex-wrap items-center gap-1.5">

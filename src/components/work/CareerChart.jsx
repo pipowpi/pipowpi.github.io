@@ -96,7 +96,7 @@ export function CareerChart() {
       <div className="flex flex-col gap-2 border-t border-rule bg-sheet/85 px-5 py-4 md:flex-row md:items-center md:justify-between md:px-6" data-git-inspector>
         <div className="min-w-0">
           <p className="flex flex-wrap items-center gap-2.5 font-mono text-caption">
-            <span data-gi-branch className="font-semibold text-accent">{defaultNode.branch}</span>
+            <span data-gi-branch className="font-medium text-accent">{defaultNode.branch}</span>
             <span data-gi-hash className="text-lead">commit {defaultNode.hash}</span>
             <span data-gi-year className="text-lead">· {defaultNode.year}</span>
           </p>

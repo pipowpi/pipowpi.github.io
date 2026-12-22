@@ -12,7 +12,7 @@ export default function Work() {
       <Wrap>
         <PageHead
           eyebrow={<><span className="text-accent">01 / WORK</span> · 2017 - 2027 · Industry &amp; Systems</>}
-          title={<>From product code to <em className="font-script font-normal tracking-normal text-accent not-italic">GPU infrastructure.</em></>}
+          title={<>From product code to <em className="font-script italic font-normal tracking-[-0.01em] text-accent">GPU infrastructure.</em></>}
           aside={(
             <div className="flex flex-col items-start gap-3 lg:items-end">
               <dl className="grid w-full grid-cols-3 gap-x-6 border-t border-rule pt-3 sm:w-auto lg:border-t-0 lg:pt-0">
@@ -38,7 +38,7 @@ export default function Work() {
         <Wrap>
           <div className="mb-6 flex flex-wrap items-baseline justify-between gap-2">
             <div>
-              <h2 id="career-title" className="font-display text-h4 font-normal leading-tight text-ink">Career</h2>
+              <h2 id="career-title" className="font-display text-h4 font-semibold leading-tight tracking-[-0.02em] text-ink">Career</h2>
               <p className="mt-1 text-caption leading-snug text-lead">{enDash('2017 - 2027')}</p>
             </div>
             <span className="font-mono text-caption text-lead">Interactive stage · click any role to inspect</span>

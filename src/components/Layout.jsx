@@ -16,7 +16,7 @@ function Header({ active }) {
       <Wrap className="flex items-center justify-between gap-3 py-3">
         <a className="flex items-center gap-3 text-ink" href={href('')} aria-label={`${SITE.name}, home`}>
           <span className="inline-flex size-9 items-center justify-center rounded-md bg-accent text-on-accent"><PiMark className="size-6" /></span>
-          <span className="hidden font-display text-large font-semibold md:inline" translate="no">{SITE.name}</span>
+          <span className="hidden font-sans text-large font-semibold tracking-[-0.015em] md:inline" translate="no">{SITE.name}</span>
         </a>
         <div className="flex items-center gap-1 sm:gap-2">
           <nav aria-label="Main">
@@ -104,9 +104,9 @@ function Footer({ full = false }) {
   return (
     <footer className="mt-6 border-t border-rule" data-build-sha={BUILD.ci ? BUILD.sha : 'local'}>
       <Wrap className="grid grid-cols-1 gap-x-10 gap-y-6 py-12 lg:grid-cols-[180px_minmax(0,1fr)]">
-        <h2 className="font-display text-h4 font-semibold leading-tight">Contact</h2>
+        <h2 className="font-display text-h4 font-semibold leading-tight tracking-[-0.02em]">Contact</h2>
         <div>
-          <p className="max-w-[24ch] font-display text-h2 font-normal leading-tight md:text-h1">If you’re hiring, I’d like to <em className="font-script font-normal tracking-normal text-accent not-italic">hear from you.</em></p>
+          <p className="max-w-[24ch] font-display text-h2 font-semibold leading-tight tracking-[-0.028em] md:text-h1">If you’re hiring, I’d like to <em className="font-script italic font-normal tracking-[-0.01em] text-accent">hear from you.</em></p>
           <p className="mt-3 max-w-[60ch] text-body text-lead">I’m looking for a full-time role in systems, infrastructure or applied AI starting in June 2027. Email is the fastest way to reach me, and I’m happy to go into more detail on any of the work on this site.</p>
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
             <Button primary href={`mailto:${SITE.email}`} data-track="footer-email"><Icon name="mail" className="size-[18px]" />{SITE.email}</Button>

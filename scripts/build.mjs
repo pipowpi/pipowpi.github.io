@@ -238,9 +238,9 @@ function page({ head, body, root, data, css, jsHref }) {
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 ${head}
 <link rel="icon" href="${root}assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="${root}assets/fonts/baumans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="${root}assets/fonts/story-script-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${root}assets/fonts/plus-jakarta-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${root}assets/fonts/plus-jakarta-sans-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${root}assets/fonts/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
 <style>${inlineCss}</style>
 <script>(function(){var d=document.documentElement,t='dark',s=null;d.classList.add('js');try{if(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches){t='light';}s=localStorage.getItem('gkk-theme');if(s==='light'||s==='dark'){t=s;}if(localStorage.getItem('gkk-motion')==='off'){d.setAttribute('data-motion','off');}}catch(e){}d.setAttribute('data-theme',t);var c=t==='dark'?'#0A0A0B':'#F7F6F3';document.querySelectorAll('meta[name=theme-color]').forEach(function(m){m.setAttribute('content',c);});})();</script>
 </head>
@@ -278,7 +278,7 @@ async function build() {
     resume: fs.existsSync(path.join(ROOT, 'assets/files/Gopi-Krishna-Kanugula-Resume.pdf')),
     showmeImages: fs.existsSync(path.join(ROOT, 'assets/img/showme-cuff.png')) && fs.existsSync(path.join(ROOT, 'assets/img/showme-neckline.png')),
     smirkSpecimens: ['smile', 'wink', 'frown'].every((k) =>
-      ['input', 'clay', 'rgb'].every((p) => fs.existsSync(path.join(ROOT, `assets/img/smirk/${k}-${p}.png`)))),
+      ['input', 'clay', 'rgb'].every((p) => fs.existsSync(path.join(ROOT, `assets/img/smirk/${k}-${p}.webp`)))),
   }) + '\n');
 
   const [css, js, server] = await Promise.all([buildCss(), buildClient(), loadServer()]);

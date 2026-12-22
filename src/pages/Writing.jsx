@@ -30,7 +30,7 @@ function Upcoming() {
       {UPCOMING.map((p) => (
         <li key={p.slug} className="grid grid-cols-1 gap-x-6 gap-y-1.5 border-t border-rule py-5 md:grid-cols-[minmax(0,1fr)_auto]" style={tone(topicTone(p.tags[0]))}>
           <span className="min-w-0">
-            <span className="flex items-center gap-2.5 font-display text-h4 font-semibold leading-snug text-ink"><i aria-hidden="true" className="inline-block size-2.5 shrink-0 rounded-sm bg-accent" />{p.title}</span>
+            <span className="flex items-center gap-2.5 font-display text-h4 font-semibold leading-snug tracking-[-0.02em] text-ink"><i aria-hidden="true" className="inline-block size-2.5 shrink-0 rounded-sm bg-accent" />{p.title}</span>
             <span className="mt-1 block max-w-[62ch] text-body leading-relaxed text-lead">{p.summary}</span>
             <span className="mt-2.5 flex flex-wrap gap-1.5">{p.tags.map((t) => <Chip key={t} variant="accent" style={tone(topicTone(t))}>{t}</Chip>)}</span>
           </span>
@@ -50,7 +50,7 @@ export default function Writing() {
       <Wrap>
         <PageHead
           eyebrow={<><span className="text-accent">04 / WRITING</span> · Lab Notes</>}
-          title={<>Notes and <em className="font-script font-normal tracking-normal text-accent not-italic">explainers</em></>}
+          title={<>Notes and <em className="font-script italic font-normal tracking-[-0.01em] text-accent">explainers</em></>}
         >
           Technical notes on systems I’ve built or studied, written in plain language for engineers who want the reasoning as well as the result.
         </PageHead>

@@ -1,35 +1,68 @@
 import { PYTORCH_CI, XPRESSO } from '../data/work.js';
 import { Layout } from '../components/Layout.jsx';
-import { DiagramSteps, StaticDiagram } from '../components/Diagram.jsx';
 import { Icon, Tag, Wrap, enDash, tone, useHref } from '../components/ui.jsx';
 
-// Concise, resume-level engineering overviews for industry work.
-// Color-matched full-bleed masthead bands carry each role's hue straight from Home's 3D terrain.
+// Concise, NDA-safe engineering overviews for industry work.
+// Instead of exposing internal topologies, each page pairs a 4-pillar black-box flow
+// (Gap, Constraints, Ownership, Outcome) with an interactive Before/After outcome shift.
 const CASES = {
   'rtx-ci': {
     index: '01.1',
     hue: 'lime',
     data: PYTORCH_CI,
-    summary: 'PyTorch had no CI that tested its Windows builds on GPUs. I designed and built one: Windows VMs with dedicated GPUs, created on demand on Kubernetes and fed by a pull-based job service. I also built PyTorch CI support for NVIDIA DGX Spark.',
+    summary: 'PyTorch had no CI that tested its Windows builds on GPUs. I designed and built one for Windows machines with dedicated GPUs on Kubernetes, fed by a pull-based job service, and extended it to deliver Day 0 PyTorch CI support for NVIDIA DGX Spark Windows machines.',
     outcomes: [
       { value: '0 → 1', label: 'GPU CI for PyTorch on Windows', ctx: 'Designed and built from scratch' },
       { value: 'Pull-based', label: 'Job delivery', ctx: 'Chosen over GitHub’s Actions Runner Controller' },
-      { value: 'DGX Spark', label: 'PyTorch CI support', ctx: 'On NVIDIA’s desktop AI system' },
+      { value: 'Day 0', label: 'DGX Spark Windows CI', ctx: 'Extended PyTorch CI support at launch' },
     ],
-    diagrams: [
+    pillars: [
       {
-        id: 'dispatch',
-        label: 'Pull Dispatch',
-        diagram: 'jobquery',
-        aspect: 'aspect-[470/240]',
-        caption: 'GitHub workflow runs enter a pull-based job service, and runners poll outbound to launch a fresh Windows VM with a dedicated GPU.',
+        step: '01',
+        kicker: 'Gap',
+        title: 'No Windows GPU CI',
+        text: 'PyTorch lacked automated CI coverage to validate Windows builds on real GPU hardware.',
       },
       {
-        id: 'isolation',
-        label: 'GPU VM Isolation',
-        diagram: 'gpuvm',
-        aspect: 'aspect-[460/240]',
-        caption: 'Each job runs inside an ephemeral Windows VM on Kubernetes with a dedicated physical GPU isolated from the Linux host.',
+        step: '02',
+        kicker: 'Constraints',
+        title: 'Isolation & reliability',
+        text: 'Clean runner state per job, real GPU access without emulation, and strict cluster boundaries.',
+      },
+      {
+        step: '03',
+        kicker: 'Ownership',
+        title: 'End-to-end delivery',
+        text: 'Designed the Windows VM runner lifecycle, pull-based job delivery, and security review.',
+      },
+      {
+        step: '04',
+        kicker: 'Outcome',
+        title: 'Day 0 platform coverage',
+        text: 'Shipped 0 → 1 Windows GPU CI for PyTorch and extended it for Day 0 DGX Spark Windows support.',
+      },
+    ],
+    shiftNote: 'Internal cluster design stays private. Toggle Before / After to inspect the capability shift.',
+    shifts: [
+      {
+        label: 'Windows GPU CI',
+        before: { scale: 0.06, text: 'No automated coverage' },
+        after: { scale: 1, text: 'Automated 0 → 1 CI' },
+      },
+      {
+        label: 'Runner lifecycle',
+        before: { scale: 0.24, text: 'Shared, long-lived hosts' },
+        after: { scale: 1, text: 'Fresh VM per job' },
+      },
+      {
+        label: 'Job delivery',
+        before: { scale: 0.30, text: 'Inbound runner controller' },
+        after: { scale: 1, text: 'Pull-based job service' },
+      },
+      {
+        label: 'DGX Spark (Windows)',
+        before: { scale: 0.06, text: 'No launch CI lane' },
+        after: { scale: 1, text: 'Day 0 PyTorch CI support' },
       },
     ],
     next: { slug: 'xpresso', org: XPRESSO.org, title: XPRESSO.title },
@@ -40,100 +73,149 @@ const CASES = {
     data: XPRESSO,
     summary: 'Grew from software engineer to core architect and technical lead on Xpresso.ai, an end-to-end MLOps platform covering data versioning, experiment tracking, model serving and multi-tenant Kubernetes deployment.',
     outcomes: XPRESSO.stats,
-    diagrams: [
+    pillars: [
       {
-        id: 'dataops',
-        label: 'DataOps & Lineage',
-        diagram: 'dataops',
-        aspect: 'aspect-[460/220]',
-        caption: 'SQL, NoSQL, and cloud connectors stream chunked uploads over WebSockets into content-addressed Pachyderm commits on MinIO.',
+        step: '01',
+        kicker: 'Gap',
+        title: 'Fragmented ML workflow',
+        text: 'Slow container builds, framework-specific serving silos, and file-transfer timeouts slowed teams down.',
       },
       {
-        id: 'serving',
-        label: 'FastAPI + ONNX',
-        diagram: 'fastapionnx',
-        aspect: 'aspect-[460/236]',
-        caption: 'Replacing synchronous Flask workers and mixed runtimes with async FastAPI and ONNX Runtime doubled throughput and cut compute by 75%.',
+        step: '02',
+        kicker: 'Constraints',
+        title: 'Scale & multi-tenancy',
+        text: 'Enterprise workloads across time zones needing strict isolation, lineage, and lower compute cost.',
       },
       {
-        id: 'devops',
-        label: 'K8s & CI/CD',
-        diagram: 'mlops',
-        aspect: 'aspect-[460/236]',
-        caption: 'Multi-stage Docker caching sped up builds 6x and dynamic Kubernetes ingress cut load-balancer overhead by 75%.',
+        step: '03',
+        kicker: 'Ownership',
+        title: 'Core architect & lead',
+        text: 'Owned three core microservices, the DataOps layer, CI/CD expansion, and mentored four engineers.',
+      },
+      {
+        step: '04',
+        kicker: 'Outcome',
+        title: 'Faster & leaner platform',
+        text: 'Cut inference compute and LB overhead by 75%, sped up builds 6x, and doubled API throughput.',
+      },
+    ],
+    shiftNote: 'Proprietary platform internals stay private. Toggle Before / After to inspect verified outcome shifts.',
+    shifts: [
+      {
+        label: 'Container builds',
+        before: { scale: 0.17, text: '1x baseline' },
+        after: { scale: 1, text: '6x faster builds' },
+      },
+      {
+        label: 'API throughput',
+        before: { scale: 0.50, text: '1x baseline (Flask)' },
+        after: { scale: 1, text: '2x throughput (FastAPI)' },
+      },
+      {
+        label: 'Inference compute',
+        before: { scale: 1, text: '4x baseline load' },
+        after: { scale: 0.25, text: '75% less compute' },
+      },
+      {
+        label: 'Load balancer overhead',
+        before: { scale: 1, text: 'Baseline overhead' },
+        after: { scale: 0.25, text: '75% lower overhead' },
+      },
+      {
+        label: 'Serving standardization',
+        before: { scale: 0.30, text: 'Mixed runtimes' },
+        after: { scale: 0.95, text: '95% on ONNX Runtime' },
       },
     ],
     next: { slug: 'rtx-ci', org: PYTORCH_CI.org, title: PYTORCH_CI.title },
   },
 };
 
-function ArchitectureWorkbench({ entry }) {
-  if (!entry.diagrams?.length) return null;
+function ImpactOverview({ entry }) {
   return (
     <section
-      aria-labelledby="arch-title"
-      data-arch-deck
+      aria-labelledby="overview-title"
+      data-shift-deck
+      data-shift-state="after"
       style={tone(entry.hue)}
       className="border-b border-rule bg-well py-10 md:py-12"
     >
       <Wrap className="max-w-[920px]">
-        <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <h2 id="arch-title" className="font-display text-h3 font-normal text-ink">System architecture</h2>
-            <p className="mt-1 text-caption text-lead">Switch views and step through each stage of the pipeline.</p>
-          </div>
-          {entry.diagrams.length > 1 && (
-            <div className="inline-flex flex-wrap gap-1.5 rounded-lg border border-rule bg-sheet p-1" role="tablist" aria-label="Architecture views">
-              {entry.diagrams.map((d, i) => (
-                <button
-                  key={d.id}
-                  type="button"
-                  role="tab"
-                  id={`arch-tab-${d.id}`}
-                  aria-selected={i === 0 ? 'true' : 'false'}
-                  aria-controls={`arch-panel-${d.id}`}
-                  data-arch-tab={d.id}
-                  className="arch-tab"
-                >
-                  {d.label}
-                </button>
-              ))}
-            </div>
-          )}
+        {/* Option 2: 4-Pillar Black-Box Flow */}
+        <div className="mb-5 flex flex-wrap items-baseline justify-between gap-2">
+          <h2 id="overview-title" className="font-display text-h3 font-semibold tracking-[-0.022em] text-ink">Project shape</h2>
+          <span className="font-mono text-caption text-lead">NDA-safe overview · internals omitted</span>
         </div>
 
-        {entry.diagrams.map((d, i) => (
-          <div
-            key={d.id}
-            role="tabpanel"
-            id={`arch-panel-${d.id}`}
-            aria-labelledby={`arch-tab-${d.id}`}
-            data-arch-panel={d.id}
-            hidden={i !== 0}
-          >
-            <figure className="well blueprint-well overflow-hidden px-4 py-4 md:px-6 md:py-5">
-              <div className="blueprint-bar" aria-hidden="true">
-                <span>{`${entry.data.org.toUpperCase()} · ${d.label.toUpperCase()}`}</span>
-                <span className="text-accent">CLICK STEPS TO INSPECT</span>
+        <ol className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4" aria-label="Project overview flow">
+          {entry.pillars.map((p, i) => (
+            <li
+              key={p.kicker}
+              className="relative flex flex-col justify-between rounded-lg border border-rule border-l-2 border-l-accent bg-sheet p-4"
+            >
+              <div>
+                <p className="flex items-center justify-between gap-2 font-mono text-caption">
+                  <span className="text-accent">{p.step} / {p.kicker.toUpperCase()}</span>
+                  {i < entry.pillars.length - 1 && (
+                    <span aria-hidden="true" className="hidden text-lead lg:inline">→</span>
+                  )}
+                </p>
+                <h3 className="mt-2 font-sans text-title font-semibold leading-snug tracking-[-0.015em] text-ink">{p.title}</h3>
+                <p className="mt-1.5 text-small leading-relaxed text-lead">{p.text}</p>
               </div>
-              <div className="-mx-4 overflow-x-auto px-4 py-2 md:mx-0 md:px-0" tabIndex={0} role="region" aria-label={`${d.label} diagram`}>
-                <StaticDiagram
-                  name={d.diagram}
-                  tone={entry.hue}
-                  interactive
-                  className={`mx-auto ${d.aspect} w-full min-w-[420px] max-w-[540px]`}
-                />
-              </div>
-              <div className="mt-3 border-t border-rule/70 pt-3.5">
-                <DiagramSteps name={d.diagram} tone={entry.hue} className="justify-center" />
-                <figcaption className="mt-3 text-center text-caption leading-relaxed text-lead">
-                  <span className="t-label mb-1 block text-accent md:hidden" aria-hidden="true">Swipe to see the full diagram →</span>
-                  {d.caption}
-                </figcaption>
-              </div>
-            </figure>
+            </li>
+          ))}
+        </ol>
+
+        {/* Option 1: Interactive Before / After Shift Panel */}
+        <div className="mt-6 rounded-xl border border-rule bg-sheet p-5 md:p-6">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-rule pb-4">
+            <div>
+              <h3 className="font-sans text-title font-semibold tracking-[-0.015em] text-ink">Before &amp; after shift</h3>
+              <p className="mt-0.5 text-caption text-lead">{entry.shiftNote}</p>
+            </div>
+            <div className="inline-flex rounded-lg border border-rule bg-well p-1" role="group" aria-label="Compare before and after state">
+              <button
+                type="button"
+                data-shift-btn="before"
+                aria-pressed="false"
+                className="shift-btn"
+              >
+                Before
+              </button>
+              <button
+                type="button"
+                data-shift-btn="after"
+                aria-pressed="true"
+                className="shift-btn"
+              >
+                After
+              </button>
+            </div>
           </div>
-        ))}
+
+          <ul className="mt-4 divide-y divide-rule/70">
+            {entry.shifts.map((row) => (
+              <li key={row.label} className="grid grid-cols-1 gap-2 py-3.5 sm:grid-cols-[190px_minmax(0,1fr)_200px] sm:items-center sm:gap-4">
+                <span className="text-small font-medium text-ink">{row.label}</span>
+                <div className="relative h-2.5 w-full overflow-hidden rounded-full bg-well" aria-hidden="true">
+                  <div
+                    className="shift-bar-fill shift-bar-before"
+                    style={{ transform: `scaleX(${row.before.scale})` }}
+                  />
+                  <div
+                    className="shift-bar-fill shift-bar-after"
+                    style={{ transform: `scaleX(${row.after.scale})` }}
+                  />
+                </div>
+                <div className="font-mono text-caption sm:text-right">
+                  <span className="shift-txt-before text-lead">{row.before.text}</span>
+                  <span className="shift-txt-after font-medium text-accent">{row.after.text}</span>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
       </Wrap>
     </section>
   );
@@ -157,10 +239,10 @@ export default function CaseStudy({ slug }) {
               </a>
             </nav>
 
-            <p className="mt-5 font-mono text-caption text-lead">
-              <span className="scene-kicker font-medium">{entry.index} / {c.org.toUpperCase()}</span> · {enDash(c.dates)} · {c.role}
+            <p className="t-kicker mt-5 text-lead">
+              <span className="scene-kicker">{entry.index} / {c.org}</span> · {enDash(c.dates)} · {c.role}
             </p>
-            <h1 className="mt-2.5 font-display text-h2 font-normal leading-[1.1] tracking-tight text-ink md:text-h1">
+            <h1 className="mt-2.5 font-display text-h2 font-semibold leading-[1.08] tracking-[-0.028em] text-ink md:text-h1">
               {c.title}
             </h1>
             <p className="mt-4 max-w-[66ch] text-large leading-relaxed text-lead">{entry.summary}</p>
@@ -180,13 +262,13 @@ export default function CaseStudy({ slug }) {
           </Wrap>
         </header>
 
-        <ArchitectureWorkbench entry={entry} />
+        <ImpactOverview entry={entry} />
 
         {/* Key Contributions on calm --paper */}
         <Wrap className="max-w-[920px]">
           <section aria-labelledby="details-title" className="py-10 md:py-14">
             <div className="mb-8">
-              <h2 id="details-title" className="font-display text-h3 font-normal text-ink">Key contributions</h2>
+              <h2 id="details-title" className="font-display text-h3 font-semibold tracking-[-0.022em] text-ink">Key contributions</h2>
               <p className="mt-1.5 text-small text-lead">Core systems responsibilities and public open-source technologies shipped in production.</p>
             </div>
             <ul className="grid grid-cols-1 gap-x-10 gap-y-7 md:grid-cols-2">
@@ -215,7 +297,7 @@ export default function CaseStudy({ slug }) {
             <a href={href(`work/${entry.next.slug}/`)} className="group inline-flex min-h-11 items-center gap-3 text-right">
               <span>
                 <span className="block font-mono text-caption text-lead">Next overview · {entry.next.org}</span>
-                <span className="mt-0.5 block font-display text-title font-normal text-ink group-hover:text-accent">{entry.next.title}</span>
+                <span className="mt-0.5 block font-sans text-title font-semibold tracking-[-0.015em] text-ink group-hover:text-accent">{entry.next.title}</span>
               </span>
               <Icon name="arrow" className="size-5 shrink-0 text-accent transition-transform group-hover:translate-x-0.5" />
             </a>

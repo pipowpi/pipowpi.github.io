@@ -10,9 +10,7 @@
 @font-face { font-family: 'IBM Plex Mono'; src: url('fonts/ibm-plex-mono-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
 @font-face { font-family: 'IBM Plex Mono'; src: url('fonts/ibm-plex-mono-500.woff2') format('woff2'); font-weight: 500; font-display: swap; }
 /* Baumans draws V like a U (RISC-V read as RISC-U), so V falls through to the next font in the stack. */
-@font-face { font-family: 'Baumans'; src: url('fonts/baumans-400.woff2') format('woff2'); font-weight: 400 700; font-display: swap; unicode-range: U+0000-0055, U+0057-FFFF; }
-@font-face { font-family: 'Story Script'; src: url('fonts/story-script-400.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
-@font-face { font-family: 'Kaushan Script'; src: url('fonts/kaushan-script-400.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
+/* Display uses self-hosted Plus Jakarta Sans (600) with optical tracking; editorial accents use native serif italic. */
 
 /* "Graphite" palette: cool charcoal with amber as the one action color, plus four stage colors
    (pink, teal, coral, lime) that tell career stages and projects apart. Dark is the default;
@@ -22,7 +20,7 @@
   --paper: #0A0A0B;      /* Deep Obsidian */
   --sheet: #131417;      /* Quiet Card Surface */
   --ink: #F5F5F4;
-  --lead: #9B9CA1;
+  --lead: #B8BAC0;       /* Lifted for crisp small-text legibility on dark surfaces */
   --rule: #222328;
   --rule-strong: #32343C;
   --accent: #F5A623;     /* Studio Amber: actions, links, focus */
@@ -30,25 +28,25 @@
   --wash: #231D13;
   --pass: #8BD17C;       /* Build passed */
   --run: #F5A623;
-  --queue: #8A8C91;
+  --queue: #A3A6AE;
   --pink: #FF8FB1;       /* Stage colors (timeline & stack only) */
   --teal: #38C9B0;
   --coral: #FF6B57;
   --lime: #C3E26B;
   --term-bg: #08090B;
   --term-ink: #F5F5F4;
-  --term-dim: #9B9CA1;
+  --term-dim: #B4B6BC;
   --term-run: #F5A623;
   --header: rgba(10, 10, 11, 0.82);
   --wash-o: 14%;
   --tint-mix: 14%;
   --well: #0E0F12;
   --well-shade: rgb(0 0 0 / 0.42);
-  --mt-dim: 68%;
+  --mt-dim: 72%;
   /* Project scenes: teal, lime and coral at one OKLCH lightness and chroma (bg L 0.215), so no scene outweighs another. */
-  --scene-teal-bg: #081E19; --scene-teal-ink: #E5F2EE; --scene-teal-lead: #A4BEB7; --scene-teal-kicker: #69DCC5; --scene-teal-rule: #213833; --scene-teal-panel: #112823;
-  --scene-coral-bg: #261411; --scene-coral-ink: #F8EBE9; --scene-coral-lead: #CAB1AC; --scene-coral-kicker: #FFA99A; --scene-coral-rule: #412D2A; --scene-coral-panel: #301D1A;
-  --scene-lime-bg: #171C0B; --scene-lime-ink: #EDF0E5; --scene-lime-lead: #B4BBA6; --scene-lime-kicker: #B8D07D; --scene-lime-rule: #303524; --scene-lime-panel: #202515;
+  --scene-teal-bg: #081E19; --scene-teal-ink: #E5F2EE; --scene-teal-lead: #B8D0CA; --scene-teal-kicker: #69DCC5; --scene-teal-rule: #213833; --scene-teal-panel: #112823;
+  --scene-coral-bg: #261411; --scene-coral-ink: #F8EBE9; --scene-coral-lead: #D8C2BD; --scene-coral-kicker: #FFA99A; --scene-coral-rule: #412D2A; --scene-coral-panel: #301D1A;
+  --scene-lime-bg: #171C0B; --scene-lime-ink: #EDF0E5; --scene-lime-lead: #C6CDB9; --scene-lime-kicker: #B8D07D; --scene-lime-rule: #303524; --scene-lime-panel: #202515;
   --scene-link: #F5A623;
   color-scheme: dark;
 }
@@ -125,33 +123,38 @@
   --text-title: 18px;
   --text-h4: 20px;
   --text-h3: 23px;
-  --text-h2: 28px;
-  --text-h1: 34px;
-  --text-display: 56px;
-  --font-display: 'Baumans', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
-  --font-script: 'Story Script', 'Kaushan Script', cursive;
+  --text-h2: clamp(1.5rem, 1.25rem + 0.7vw, 1.85rem);
+  --text-h1: clamp(1.85rem, 1.35rem + 1.4vw, 2.35rem);
+  --text-display: clamp(2.25rem, 1.45rem + 2.5vw, 3.65rem);
+  --font-display: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-script: ui-serif, 'New York', 'Iowan Old Style', Georgia, serif;
   --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 }
 
-/* Text roles from the design system. Big stats use Baumans; body and labels use Plus Jakarta Sans. */
-@utility t-stat { font-family: var(--font-display); font-size: 36px; font-weight: 400; line-height: 1; font-variant-numeric: tabular-nums lining-nums; }
-@utility t-metric { font-family: var(--font-display); font-size: 26px; font-weight: 400; line-height: 1; font-variant-numeric: tabular-nums lining-nums; }
+/* Text roles from the design system. Big stats use IBM Plex Mono; eyebrows use Architectural Sans. */
+@utility t-stat { font-family: var(--font-mono); font-size: 34px; font-weight: 500; line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums lining-nums; }
+@utility t-metric { font-family: var(--font-mono); font-size: 25px; font-weight: 500; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums lining-nums; }
+@utility t-kicker { font-family: var(--font-sans); font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: 0.11em; text-transform: uppercase; font-variant-numeric: tabular-nums lining-nums; }
 @utility t-meta { font-family: var(--font-sans); font-size: 14px; line-height: 1.45; font-variant-numeric: tabular-nums lining-nums; }
 @utility t-label { font-family: var(--font-sans); font-size: 13px; font-weight: 500; line-height: 1.4; font-variant-numeric: tabular-nums lining-nums; }
 @utility t-chip { font-family: var(--font-sans); font-size: 13px; font-weight: 500; line-height: 1.5; font-variant-numeric: tabular-nums lining-nums; }
 
 @layer base {
   /* scroll-padding keeps anchors and keyboard focus clear of the sticky header. */
-  html { background: var(--paper); accent-color: var(--accent); scrollbar-color: var(--rule-strong) var(--paper); caret-color: var(--accent); scroll-padding-top: 80px; -webkit-tap-highlight-color: color-mix(in srgb, var(--accent) 18%, transparent); }
+  html { background: var(--paper); accent-color: var(--accent); scrollbar-color: var(--rule-strong) var(--paper); caret-color: var(--accent); scroll-padding-top: 80px; font-synthesis: none; -webkit-tap-highlight-color: color-mix(in srgb, var(--accent) 18%, transparent); }
+  html, [data-theme="dark"] { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  [data-theme="light"] { -webkit-font-smoothing: auto; -moz-osx-font-smoothing: auto; }
   @media (pointer: fine) { html { overscroll-behavior: none; } }
   a, button, summary { touch-action: manipulation; }
   body {
     background: transparent; color: var(--ink);
     font-family: var(--font-sans); font-size: 16px; line-height: 1.6;
-    -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+    text-rendering: auto;
   }
+  h1, h2, h3 { text-rendering: optimizeLegibility; }
   h1, h2, h3, h4 { text-wrap: balance; }
+  .font-mono { font-variant-numeric: tabular-nums lining-nums; font-feature-settings: "zero" 1; }
   p { text-wrap: pretty; }
   ::selection { background: var(--accent); color: var(--on-accent); }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
@@ -210,12 +213,12 @@
   @media (min-width: 1024px) { .dash-run-yx { mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='1'%3E%3Crect width='4' height='1'/%3E%3C/svg%3E") 0 0 / 7px 100% repeat-x; } }
 
   /* Article body */
-  .prose-post h2 { font-family: var(--font-display); font-size: 22px; font-weight: 650; line-height: 1.25; margin-top: 44px; color: var(--ink); }
+  .prose-post h2 { font-family: var(--font-display); font-size: 22px; font-weight: 400; line-height: 1.25; margin-top: 44px; color: var(--ink); }
   .prose-post p { font-size: 17px; line-height: 1.7; color: var(--ink); margin-top: 16px; }
   .prose-post code { font-family: var(--font-mono); font-size: .95em; background: var(--wash); border-radius: 4px; padding: 1px 5px; }
   .prose-post pre { font-family: var(--font-mono); font-size: 15px; line-height: 1.6; background: var(--term-bg); color: var(--term-ink); border-radius: 6px; padding: 16px 18px; margin-top: 20px; overflow-x: auto; }
   .prose-post pre code { background: none; padding: 0; font-size: inherit; color: inherit; }
-  .prose-post h3 { font-family: var(--font-display); font-size: 19px; font-weight: 650; line-height: 1.3; margin-top: 32px; color: var(--ink); }
+  .prose-post h3 { font-family: var(--font-display); font-size: 19px; font-weight: 400; line-height: 1.3; margin-top: 32px; color: var(--ink); }
   .prose-post ul, .prose-post ol { margin-top: 16px; padding-left: 1.3em; font-size: 17px; line-height: 1.7; color: var(--ink); }
   .prose-post ul { list-style: disc; } .prose-post ol { list-style: decimal; }
   .prose-post li + li { margin-top: 6px; }
@@ -434,7 +437,7 @@
   .git-dot-pr { fill: var(--paper); stroke: var(--gc, var(--accent)); stroke-width: 2.2; stroke-dasharray: 3 2.5; transition: transform .18s var(--ease-out); transform-box: fill-box; transform-origin: center; }
   .git-node-link:hover .git-dot, .git-node-link:focus-visible .git-dot { fill: var(--gc, var(--accent)); transform: scale(1.22); }
   .git-node-link:hover .git-dot-pr, .git-node-link:focus-visible .git-dot-pr { transform: scale(1.18); }
-  .git-lbl-yr { fill: var(--gc, var(--accent)); font: 600 10.5px var(--font-mono); }
+  .git-lbl-yr { fill: var(--gc, var(--accent)); font: 500 10.5px var(--font-mono); }
   .git-lbl-t { fill: var(--ink); font: 500 12px var(--font-sans); }
   /* Work page CareerRun stage graphics (components/work/Stages.jsx). */
   .stage-svg { position: relative; z-index: 1; display: block; width: 100%; height: auto; overflow: visible; fill: none; stroke-linecap: round; stroke-linejoin: round; }
@@ -622,13 +625,26 @@ html[data-motion=off]::view-transition-group(*), html[data-motion=off]::view-tra
     max-height: min(90vh, 920px);
   }
   .project-sheet-bar {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
     padding: 14px 20px;
     border-bottom: 1px solid var(--rule);
-    background: color-mix(in srgb, var(--sheet) 92%, transparent);
+    background: var(--sheet);
+  }
+  .project-sheet-progress {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: var(--accent);
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+    transition: transform 280ms var(--ease-out);
+    pointer-events: none;
   }
   .project-sheet-body {
     overflow-y: auto;
@@ -697,6 +713,39 @@ html[data-motion=off]::view-transition-group(*), html[data-motion=off]::view-tra
   .riscv-cycle-btn:hover { color: var(--ink); border-color: var(--rule); }
   .riscv-cycle-btn[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
   .riscv-cell[data-active="1"] { border-color: color-mix(in srgb, var(--accent) 70%, transparent); background: color-mix(in srgb, var(--accent) 12%, var(--sheet)); color: var(--accent); font-weight: 600; }
+
+  /* Lecture Scribe 32 GB Memory Envelope Scrubber & Projects status filter (Projects.jsx, entry-client.jsx). */
+  .mem-stage-btn {
+    cursor: pointer;
+    transition: border-color var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out);
+  }
+  .mem-stage-btn:hover {
+    border-color: var(--rule-strong);
+  }
+  .mem-stage-btn[aria-pressed="true"] {
+    border-color: color-mix(in srgb, var(--accent) 65%, var(--rule));
+    background: color-mix(in srgb, var(--accent) 10%, var(--sheet));
+  }
+  .mem-bar-fill {
+    transform-origin: 0 50%;
+    transition: transform 360ms var(--ease-out);
+  }
+  .project-filterable {
+    transition: opacity var(--duration-base) var(--ease-out), border-color .28s var(--ease-out), background-color .28s var(--ease-out), transform .36s var(--ease-out);
+  }
+  .project-filterable[data-filter-state="dim"] {
+    opacity: 0.34;
+  }
+
+  /* Interactive ShowMe-Bench evaluation mode filter (ShowMeChart.jsx, entry-client.jsx). */
+  [data-showme-chart][data-showme-mode="one"] .showme-mark-two,
+  [data-showme-chart][data-showme-mode="one"] .showme-mark-oracle,
+  [data-showme-chart][data-showme-mode="one"] .showme-mark-link { opacity: 0.16; }
+  [data-showme-chart][data-showme-mode="two"] .showme-mark-one,
+  [data-showme-chart][data-showme-mode="two"] .showme-mark-oracle { opacity: 0.2; }
+  [data-showme-chart][data-showme-mode="oracle"] .showme-mark-one,
+  [data-showme-chart][data-showme-mode="oracle"] .showme-mark-two,
+  [data-showme-chart][data-showme-mode="oracle"] .showme-mark-link { opacity: 0.16; }
 
 }
 
@@ -802,10 +851,10 @@ html[data-xray="on"] main section[id]::after {
   background-color: color-mix(in srgb, var(--accent) 5%, transparent);
 }
 
-/* CaseStudy Architecture Workbench tabs (CaseStudy.jsx). */
-.arch-tab {
+/* CaseStudy Before / After shift panel (CaseStudy.jsx, entry-client.jsx). */
+.shift-btn {
   min-height: 40px;
-  padding: 0 14px;
+  padding: 0 16px;
   border-radius: 6px;
   font-family: var(--font-mono);
   font-size: var(--text-caption);
@@ -814,12 +863,33 @@ html[data-xray="on"] main section[id]::after {
   cursor: pointer;
   transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
 }
-.arch-tab:hover {
+.shift-btn:hover {
   color: var(--ink);
 }
-.arch-tab[aria-selected="true"] {
+.shift-btn[aria-pressed="true"] {
   background: var(--ink);
   color: var(--paper);
+}
+.shift-bar-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  transform-origin: 0 50%;
+  transition: transform 420ms var(--ease-out), opacity var(--duration-fast) var(--ease-out);
+}
+.shift-bar-before {
+  background: var(--rule-strong);
+}
+.shift-bar-after {
+  background: var(--accent);
+}
+[data-shift-deck][data-shift-state="after"] .shift-bar-before,
+[data-shift-deck][data-shift-state="after"] .shift-txt-before {
+  display: none;
+}
+[data-shift-deck][data-shift-state="before"] .shift-bar-after,
+[data-shift-deck][data-shift-state="before"] .shift-txt-after {
+  display: none;
 }
 
 /* Zero-modal copy-email toast (entry-client.jsx). */
@@ -844,4 +914,40 @@ html[data-xray="on"] main section[id]::after {
 .copy-toast[data-show="1"] {
   opacity: 1;
   transform: translate(-50%, 0);
+}
+
+/* Interactive filter pills (About Focus Lens & Projects status filter). */
+.stack-lens-btn {
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 9999px;
+  border: 1px solid var(--rule-strong);
+  background: var(--sheet);
+  color: var(--lead);
+  font-family: var(--font-sans);
+  font-size: var(--text-caption);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+  text-box: trim-both cap alphabetic;
+  cursor: pointer;
+  transition: border-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out);
+}
+.stack-lens-btn:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+.stack-lens-btn[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+.stack-domain {
+  transition: opacity var(--duration-base) var(--ease-out), border-color var(--duration-base) var(--ease-out);
+}
+.stack-domain[data-lens-state="dim"] {
+  opacity: 0.34;
+}
+.stack-domain[data-lens-state="match"] {
+  border-bottom-color: var(--accent);
 }

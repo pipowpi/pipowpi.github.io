@@ -2,6 +2,12 @@
 /** @type {import('./types.js').Project} */
 export const HEAD = {
   id: 'head-reconstruction',
+  tier: 'flagship',
+  domain: 'vision',
+  domainLabel: 'Vision & 3D',
+  year: '2026',
+  proof: '17,821 GNM verts · 0 FLAME deps at inference',
+  repoLabel: 'Full ablations, metrics & code on GitHub',
   icon: 'face',
   tone: 'accent',
   badge: 'cse 527 · flagship',
@@ -46,6 +52,12 @@ export const HEAD = {
 export const COURSE = [
   {
     id: 'riscv',
+    tier: 'featured',
+    domain: 'systems',
+    domainLabel: 'Systems & Hardware',
+    year: '2026',
+    proof: 'RV64IMA · 2-wide superscalar · Sv48 PTW · Verilator',
+    repoLabel: 'RTL & Verilator harness on GitHub',
     icon: 'cpu',
     tone: 'coral',
     badge: 'cse 502 · rtl',
@@ -89,13 +101,25 @@ export const COURSE = [
   },
   {
     id: 'vlm',
+    tier: 'featured',
+    domain: 'multimodal',
+    domainLabel: 'Multimodal & LLMs',
+    year: '2026',
+    proof: '400 annotated requests · 7 VLMs · +26 pts two-step',
+    repoLabel: 'Benchmark, code & full report on GitHub',
     icon: 'eye',
-    tone: 'teal',
+    tone: 'lime',
     badge: 'cse 590 · benchmark',
     context: 'CSE 590 Vision-Language Models · Stony Brook',
     status: 'done',
     title: 'ShowMe-Bench: multi-image grounding & abstention',
     tagline: 'Built with two teammates to test how well vision-language models handle fine-grained visual questions across multiple product photos. I focused on building the dataset, annotating 400 requests across 100 product families, before we evaluated seven models on the final 253-request test set across 134 families.',
+    glance: [
+      ['Annotation', '400 requests across 100 product families'],
+      ['Test split', '253 requests across 134 DeepFashion families'],
+      ['Models', '7 VLMs (Claude, Qwen3-VL, Migician, InternVL3.5)'],
+      ['Key gain', '+26.0 pts on Qwen3-VL-4B with two-step grounding'],
+    ],
     halves: [
       {
         title: 'Can it show you?',
@@ -116,6 +140,12 @@ export const COURSE = [
       { model: 'Migician', short: 'Migician', oneStep: 23.9, twoStep: 30.3, oracle: 33.8 },
       { model: 'InternVL3.5-8B', short: 'InternVL3.5', oneStep: 1.4, twoStep: 9.9, oracle: 7.7 },
     ],
+    findings: [
+      ['Multi-image selection bottleneck', 'Asking open models to choose the right photo and regress a box in one pass drops Qwen3-VL-4B to 26.1% and Qwen3-VL-8B to 20.4% G@0.5.'],
+      ['Two-step recovers two-thirds of the gap', 'Splitting the task into photo selection followed by single-image localization lifts Qwen3-VL-4B to 52.1% (+26.0) and Qwen3-VL-8B to 46.5% (+26.1).'],
+      ['Abstention remains unsolved', 'When a garment part is partially visible but never clear enough to trace, most models still draw a confident box instead of abstaining.'],
+      ['Dataset & annotation ownership', 'Designed and annotated 400 fine-grained multi-image requests in Label Studio across 100 product families before evaluating seven models on the final test set.'],
+    ],
     tags: ['Python', 'PyTorch', 'Qwen3-VL', 'Claude', 'Label Studio', 'DeepFashion'],
     repo: 'https://github.com/ismailahmedansari/showmebench',
   },
@@ -125,6 +155,12 @@ export const COURSE = [
 export const PERSONAL = [
   {
     id: 'lecture-scribe',
+    tier: 'featured',
+    domain: 'multimodal',
+    domainLabel: 'Multimodal & LLMs',
+    year: '2026',
+    proof: '32 GB unified memory · Qwen3.6 27B + Qwen3-VL · local-first',
+    repoLabel: 'Architecture & code on GitHub',
     icon: 'book',
     tone: 'teal',
     badge: 'local-first · 32 gb unified memory',
@@ -169,6 +205,11 @@ export const PERSONAL = [
   },
   {
     id: 'stump-the-llm',
+    tier: 'ledger',
+    domain: 'multimodal',
+    domainLabel: 'Multimodal & LLMs',
+    year: '2026',
+    proof: 'Adversarial repo + automated test harness',
     icon: 'code',
     tone: 'accent',
     context: 'Hackathon follow-up · Post-semester',
@@ -185,6 +226,11 @@ export const PERSONAL = [
   },
   {
     id: 'my-cats-way-of-life',
+    tier: 'ledger',
+    domain: 'vision',
+    domainLabel: 'Vision & 3D',
+    year: '2026',
+    proof: 'Local home-camera detection, tracking & VLM diary',
     icon: 'eye',
     tone: 'accent',
     context: 'Personal · Home camera, fully local',

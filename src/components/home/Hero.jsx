@@ -152,8 +152,8 @@ export function Hero() {
               {SITE.availability}
             </p>
           </div>
-          <h1 className="mt-4 font-display text-h1 font-normal leading-[1.08] tracking-tight md:text-display">
-            {HERO.titleLead} <em className="font-script font-normal tracking-normal text-accent not-italic">{HERO.titleAccent}</em>
+          <h1 className="mt-4 font-display text-h1 font-semibold leading-[1.06] tracking-[-0.032em] md:text-display">
+            {HERO.titleLead} <em className="font-script italic font-normal tracking-[-0.01em] text-accent">{HERO.titleAccent}</em>
           </h1>
           <div className="mt-7 flex flex-wrap items-center gap-3">
             <Button primary href={href('work/')} data-track="hero-work">See my work</Button>
@@ -174,8 +174,8 @@ export function Hero() {
                 style={{ '--wc': `var(--${wp.tone})` }}
                 className="block border-l-2 border-[var(--wc)] pl-3.5 transition-opacity hover:opacity-100"
               >
-                <span className="font-mono text-caption font-semibold text-[var(--wc)]">{wp.years} · {wp.org}</span>
-                <strong className="mt-0.5 block font-display text-body font-semibold text-ink">{wp.title}</strong>
+                <span className="font-mono text-caption font-medium text-[var(--wc)]">{wp.years} · {wp.org}</span>
+                <strong className="mt-0.5 block font-sans text-body font-semibold tracking-[-0.015em] text-ink">{wp.title}</strong>
                 <span className="mt-0.5 block text-caption text-lead">{wp.sub}</span>
               </a>
             </li>
@@ -186,7 +186,7 @@ export function Hero() {
         <div className="pointer-events-auto mt-8 hidden flex-wrap items-center justify-between gap-4 border-t border-rule/50 pt-3 font-mono text-caption text-lead lg:flex">
           <div className="flex flex-wrap items-center gap-2.5" aria-label="Active milestone stack">
             <Icon name="terminal" className="size-3.5 shrink-0 text-accent" />
-            <span data-terrain-era className="font-semibold text-accent">{WAYPOINTS[2].years} · {WAYPOINTS[2].org}</span>
+            <span data-terrain-era className="font-medium text-accent">{WAYPOINTS[2].years} · {WAYPOINTS[2].org}</span>
             <span className="text-rule-strong" aria-hidden="true">/</span>
             {WAYPOINTS.map((wp, idx) => (
               <div
@@ -225,10 +225,10 @@ export function Hero() {
             className="hero-pin pointer-events-auto absolute opacity-0"
           >
             <span className={wp.side === 'left-above' ? 'hero-pin-inner-left' : 'hero-pin-inner-right'}>
-              <span className="font-mono text-caption font-semibold text-[var(--wc)]">
+              <span className="font-mono text-caption font-medium text-[var(--wc)]">
                 {wp.years} · {wp.org} <span className="hero-pin-arrow" aria-hidden="true">↗</span>
               </span>
-              <strong className="mt-0.5 block font-display text-large font-semibold leading-snug text-ink">{wp.title}</strong>
+              <strong className="mt-0.5 block font-sans text-large font-semibold leading-snug tracking-[-0.015em] text-ink">{wp.title}</strong>
               <span className="hero-pin-sub mt-0.5 block text-caption leading-snug text-lead">{wp.sub}</span>
             </span>
           </a>

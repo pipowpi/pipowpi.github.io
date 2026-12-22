@@ -130,15 +130,13 @@ function copyEmail(email) {
 }
 window.__copyEmail = copyEmail;
 
-function selectArchTab(tab) {
-  const deck = tab?.closest('[data-arch-deck]');
+function selectShiftState(btn) {
+  const deck = btn?.closest('[data-shift-deck]');
   if (!deck) return;
-  const id = tab.dataset.archTab;
-  deck.querySelectorAll('[data-arch-tab]').forEach((b) => {
-    b.setAttribute('aria-selected', String(b === tab));
-  });
-  deck.querySelectorAll('[data-arch-panel]').forEach((panel) => {
-    panel.hidden = panel.dataset.archPanel !== id;
+  const state = btn.dataset.shiftBtn;
+  deck.dataset.shiftState = state;
+  deck.querySelectorAll('[data-shift-btn]').forEach((b) => {
+    b.setAttribute('aria-pressed', String(b === btn));
   });
 }
 
@@ -149,8 +147,24 @@ document.addEventListener('click', (e) => {
     copyEmail(mailLink.getAttribute('href') || '');
     return;
   }
-  const archTab = e.target.closest('[data-arch-tab]');
-  if (archTab) { selectArchTab(archTab); return; }
+  const shiftBtn = e.target.closest('[data-shift-btn]');
+  if (shiftBtn) { selectShiftState(shiftBtn); return; }
+  const stackLens = e.target.closest('[data-stack-lens]');
+  if (stackLens) {
+    const scope = stackLens.closest('[data-stack-scope]');
+    if (scope) {
+      const id = stackLens.dataset.stackLens;
+      const domains = (stackLens.dataset.lensDomains || '').split(',').filter(Boolean);
+      scope.querySelectorAll('[data-stack-lens]').forEach((b) => {
+        b.setAttribute('aria-pressed', String(b === stackLens));
+      });
+      scope.querySelectorAll('[data-stack-domain]').forEach((el) => {
+        if (id === 'all' || !domains.length) delete el.dataset.lensState;
+        else el.dataset.lensState = domains.includes(el.dataset.stackDomain) ? 'match' : 'dim';
+      });
+    }
+    return;
+  }
   const theme = e.target.closest('[data-theme-toggle]');
   if (theme) {
     const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
@@ -210,6 +224,52 @@ document.addEventListener('click', (e) => {
     }
     return;
   }
+  const memBtn = e.target.closest('[data-mem-stage]');
+  if (memBtn) {
+    const box = memBtn.closest('[data-mem-scrubber]');
+    if (box) {
+      box.querySelectorAll('[data-mem-stage]').forEach((b) => b.setAttribute('aria-pressed', String(b === memBtn)));
+      const bar = box.querySelector('[data-mem-bar]');
+      if (bar && memBtn.dataset.memScale) bar.style.transform = `scaleX(${memBtn.dataset.memScale})`;
+      const res = box.querySelector('[data-mem-resident]');
+      if (res && memBtn.dataset.memRes) res.textContent = memBtn.dataset.memRes;
+      const dsk = box.querySelector('[data-mem-disk]');
+      if (dsk && memBtn.dataset.memDsk) dsk.textContent = memBtn.dataset.memDsk;
+    }
+    return;
+  }
+  const showmeMode = e.target.closest('[data-showme-mode-btn]');
+  if (showmeMode) {
+    const chart = showmeMode.closest('[data-showme-chart]');
+    if (chart) {
+      const mode = showmeMode.dataset.showmeModeBtn;
+      chart.dataset.showmeMode = mode;
+      chart.querySelectorAll('[data-showme-mode-btn]').forEach((b) => b.setAttribute('aria-pressed', String(b === showmeMode)));
+      const note = chart.querySelector('[data-showme-note]');
+      if (note && showmeMode.dataset.modeNote) note.textContent = showmeMode.dataset.modeNote;
+    }
+    return;
+  }
+  const domFilter = e.target.closest('[data-project-domain-filter]');
+  if (domFilter) {
+    const domain = domFilter.dataset.projectDomainFilter;
+    document.querySelectorAll('[data-project-domain-filter]').forEach((b) => b.setAttribute('aria-pressed', String(b === domFilter)));
+    const items = [...document.querySelectorAll('[data-project-item]')];
+    let shown = 0;
+    items.forEach((el) => {
+      const match = domain === 'all' || el.dataset.projectDomain === domain;
+      el.hidden = !match;
+      if (match) shown += 1;
+    });
+    document.querySelectorAll('[data-project-tier]').forEach((tier) => {
+      if (tier.matches('[data-project-item]')) return;
+      const anyVisible = [...tier.querySelectorAll('[data-project-item]')].some((el) => !el.hidden);
+      tier.hidden = !anyVisible;
+    });
+    const countEl = document.querySelector('[data-project-count]');
+    if (countEl) countEl.textContent = `Showing ${shown} of ${items.length} builds`;
+    return;
+  }
   const riscvBtn = e.target.closest('[data-riscv-cycle]');
   if (riscvBtn) {
     const trace = riscvBtn.closest('[data-riscv-trace]');
@@ -249,12 +309,12 @@ if (!/Mac|iPhone|iPad/.test(navigator.userAgentData?.platform || navigator.platf
 }
 function openPalette() { import('./palette.js').then((m) => m.openPalette()); }
 document.addEventListener('keydown', (e) => {
-  const archTab = e.target.closest('[data-arch-tab]');
-  if (archTab && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
-    const tabs = [...archTab.closest('[data-arch-deck]').querySelectorAll('[data-arch-tab]')];
-    const idx = tabs.indexOf(archTab);
-    const next = tabs[(idx + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
-    if (next) { e.preventDefault(); selectArchTab(next); next.focus(); }
+  const shiftBtn = e.target.closest('[data-shift-btn]');
+  if (shiftBtn && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+    const btns = [...shiftBtn.closest('[data-shift-deck]').querySelectorAll('[data-shift-btn]')];
+    const idx = btns.indexOf(shiftBtn);
+    const next = btns[(idx + (e.key === 'ArrowRight' ? 1 : -1) + btns.length) % btns.length];
+    if (next) { e.preventDefault(); selectShiftState(next); next.focus(); }
     return;
   }
   const typing = e.target.closest('input, textarea, select, [contenteditable]');
@@ -426,9 +486,15 @@ function initProjectZoom() {
   if (!dialog || !body || !vault) return;
 
   const cards = [...document.querySelectorAll('[data-project-card]')];
-  const ids = cards.map((c) => c.dataset.projectCard);
+  const allIds = cards.map((c) => c.dataset.projectCard);
+  const activeIds = () => {
+    const visible = cards.filter((c) => !c.closest('[hidden]')).map((c) => c.dataset.projectCard);
+    return visible.length ? visible : allIds;
+  };
   const prevBtn = dialog.querySelector('[data-project-prev]');
   const nextBtn = dialog.querySelector('[data-project-next]');
+  const hud = dialog.querySelector('[data-project-hud]');
+  const progress = dialog.querySelector('[data-project-progress]');
   let activeId = null;
   let opener = null;
 
@@ -460,10 +526,18 @@ function initProjectZoom() {
     activeId = id;
     syncHash(id);
     body.scrollTop = 0;
-    const idx = ids.indexOf(id);
-    if (prevBtn) prevBtn.disabled = ids.length <= 1;
-    if (nextBtn) nextBtn.disabled = ids.length <= 1;
+    const list = activeIds().includes(id) ? activeIds() : allIds;
+    const idx = list.indexOf(id);
+    if (prevBtn) prevBtn.disabled = list.length <= 1;
+    if (nextBtn) nextBtn.disabled = list.length <= 1;
     dialog.dataset.activeIndex = String(idx);
+    if (hud && idx >= 0) {
+      const title = next?.querySelector('[data-detail-title]')?.textContent?.trim() || '';
+      hud.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(list.length).padStart(2, '0')}${title ? ` · ${title}` : ''}`;
+    }
+    if (progress && idx >= 0) {
+      progress.style.transform = `scaleX(${(idx + 1) / Math.max(list.length, 1)})`;
+    }
     watchDiagrams();
     watchLoops();
     requestAnimationFrame(() => initHeadViewers(body));
@@ -506,6 +580,13 @@ function initProjectZoom() {
     else finish();
   };
 
+  const stepModal = (delta) => {
+    if (!activeId) return;
+    const list = activeIds().includes(activeId) ? activeIds() : allIds;
+    const idx = (list.indexOf(activeId) + delta + list.length) % list.length;
+    mountDetail(list[idx]);
+  };
+
   document.addEventListener('click', (e) => {
     const openBtn = e.target.closest('[data-project-open]');
     if (openBtn) {
@@ -517,13 +598,11 @@ function initProjectZoom() {
       return;
     }
     if (e.target.closest('[data-project-prev]') && activeId) {
-      const idx = (ids.indexOf(activeId) - 1 + ids.length) % ids.length;
-      mountDetail(ids[idx]);
+      stepModal(-1);
       return;
     }
     if (e.target.closest('[data-project-next]') && activeId) {
-      const idx = (ids.indexOf(activeId) + 1) % ids.length;
-      mountDetail(ids[idx]);
+      stepModal(1);
     }
   });
 
@@ -537,16 +616,16 @@ function initProjectZoom() {
     if (e.target.closest('input, textarea, select, [data-head-canvas]')) return;
     if (e.key === 'ArrowLeft') {
       e.preventDefault();
-      mountDetail(ids[(ids.indexOf(activeId) - 1 + ids.length) % ids.length]);
+      stepModal(-1);
     } else if (e.key === 'ArrowRight') {
       e.preventDefault();
-      mountDetail(ids[(ids.indexOf(activeId) + 1) % ids.length]);
+      stepModal(1);
     }
   });
 
   const openFromHash = () => {
     const hashId = location.hash.slice(1);
-    if (hashId && ids.includes(hashId)) {
+    if (hashId && allIds.includes(hashId)) {
       if (dialog.open) mountDetail(hashId);
       else openProject(hashId);
     } else if (!hashId && dialog.open) {

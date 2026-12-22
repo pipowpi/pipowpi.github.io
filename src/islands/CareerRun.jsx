@@ -18,9 +18,9 @@ const STAGE_INDICES = CAREER_STEPS.map((s, i) => (s.kind === 'stage' ? i : -1)).
 const STEP_TO_ERA = new Map(STAGE_INDICES.map((stepIdx, eraIdx) => [stepIdx, eraIdx]));
 
 const CASE_LINK = {
-  'era-2': { label: 'Read the Abzooba case study', href: '#abzooba' },
-  'era-3': { label: 'Read the Abzooba case study', href: '#abzooba' },
-  'era-4': { label: 'Read the NVIDIA case study', href: '#nvidia' },
+  'era-2': { label: 'Inspect Xpresso.ai architecture', href: 'work/xpresso/' },
+  'era-3': { label: 'Inspect Xpresso.ai architecture', href: 'work/xpresso/' },
+  'era-4': { label: 'Inspect NVIDIA GPU CI architecture', href: 'work/rtx-ci/' },
   'era-5': { label: 'See current projects', href: 'projects/' },
 };
 
@@ -60,7 +60,7 @@ function StagePanel({ era, href }) {
     <div id={era.id} style={tone(meta.tone)} className="grid grid-cols-1 gap-7 py-5 [contain:layout_style] md:py-7 lg:min-h-[340px] lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-center lg:gap-10">
       <div className="min-w-0">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[color-mix(in_srgb,var(--accent)_45%,var(--rule))] px-2.5 py-0.5 font-mono text-caption font-semibold text-accent">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[color-mix(in_srgb,var(--accent)_45%,var(--rule))] px-2.5 py-0.5 font-mono text-caption font-medium text-accent">
             <span aria-hidden="true" className={cn('inline-block size-1.5 rounded-full', era.now ? 'bg-run' : 'bg-pass')} />
             stage {meta.idx}/05 · {era.now ? 'running' : 'passed'}
           </span>
@@ -80,7 +80,7 @@ function StagePanel({ era, href }) {
 
         <div className="mt-3 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
           <div>
-            <h3 className="font-display text-h3 font-semibold leading-snug text-ink">{era.title}</h3>
+            <h3 className="font-display text-h3 font-semibold leading-snug tracking-[-0.022em] text-ink">{era.title}</h3>
             <p className="mt-0.5 text-small text-lead">{era.role}</p>
           </div>
           {era.metric && (
@@ -182,29 +182,10 @@ export default function CareerRun() {
     return () => { mo.disconnect(); cancel(); };
   }, []);
 
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || motionOff() || !('IntersectionObserver' in window)) return undefined;
-    if (/^#era-[1-5]$/.test(window.location.hash)) return undefined;
-    setAt(-1);
-    setPlayed(false);
-    let started = false;
-    let visible = false;
-    const maybeStart = () => {
-      if (started || !visible || document.hidden) return;
-      started = true;
-      io.disconnect();
-      document.removeEventListener('visibilitychange', maybeStart);
-      timers.current.push(setTimeout(() => play(), 400));
-    };
-    const io = new IntersectionObserver((entries) => {
-      visible = entries.some((e) => e.isIntersecting);
-      maybeStart();
-    }, { threshold: 0.55 });
-    io.observe(el);
-    document.addEventListener('visibilitychange', maybeStart);
-    return () => { io.disconnect(); document.removeEventListener('visibilitychange', maybeStart); };
-  }, []);
+  const onPipelineKeyDown = (e) => {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); setShowAll(false); stepEra(-1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); setShowAll(false); stepEra(1); }
+  };
 
   const activeEraIdx = eraIndexForStep(at);
   const activeEra = ERAS[activeEraIdx] || ERAS[ERAS.length - 1];
@@ -233,7 +214,7 @@ export default function CareerRun() {
         <CareerWalk at={at} className="mx-auto block h-auto w-full max-w-[680px]" />
       </div>
 
-      <ol data-at={at} className="grid grid-cols-1 border-b border-rule/70 py-5 md:py-6 xl:grid-cols-[repeat(3,minmax(0,1fr))_92px_minmax(0,1fr)_92px_repeat(2,minmax(0,1fr))]" aria-label="Career so far, as a build run">
+      <ol data-at={at} onKeyDown={onPipelineKeyDown} className="grid grid-cols-1 border-b border-rule/70 py-5 md:py-6 xl:grid-cols-[repeat(3,minmax(0,1fr))_92px_minmax(0,1fr)_92px_repeat(2,minmax(0,1fr))]" aria-label="Career so far, as a build run">
         {CAREER_STEPS.map((s, i) => {
           const st = stepState(i, at);
           const next = CAREER_STEPS[i + 1];

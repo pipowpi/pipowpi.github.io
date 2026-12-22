@@ -25,10 +25,10 @@ export function SelectedWork({ trackPrefix = 'selected', compact = false } = {})
           )}
         >
           <div className="min-w-0">
-            <p className="font-mono text-caption text-lead">
-              <span className="font-medium text-accent">{c.org}</span> · {enDash(c.dates)}
+            <p className="t-kicker text-lead">
+              <span className="text-accent">{c.org}</span> · {enDash(c.dates)}
             </p>
-            <h3 className="mt-2 font-display text-h3 font-normal leading-tight text-ink">
+            <h3 className="mt-2 font-display text-h3 font-semibold leading-tight tracking-[-0.022em] text-ink">
               <a
                 href={href(`work/${c.slug}/`)}
                 data-track={`${trackPrefix}-${c.slug}`}
@@ -79,7 +79,7 @@ function SmirkGrid() {
           ['clay', `GNM clay render of the ${f}`],
           ['rgb', `Reconstruction of the ${f}`],
         ].map(([k, alt]) => (
-          <img key={`${f}-${k}`} src={href(`assets/img/smirk/${f}-${k}.png`)} alt={alt} width={224} height={224} loading="lazy" decoding="async"
+          <img key={`${f}-${k}`} src={href(`assets/img/smirk/${f}-${k}.webp`)} alt={alt} width={224} height={224} loading="lazy" decoding="async"
             className="aspect-square w-full rounded-md object-cover" />
         )))}
       </div>
@@ -112,8 +112,8 @@ export function NowProjects() {
         <article key={p.id} data-hue={p.hue} className="scene py-14 md:py-20">
           <Wrap className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-14">
             <div className={cn('min-w-0', i % 2 && 'lg:order-2')}>
-              <p className="scene-kicker font-mono text-caption uppercase tracking-[0.06em]">{p.kicker}</p>
-              <h3 className="mt-3 font-display text-h1 leading-[1.05] md:text-display">
+              <p className="t-kicker scene-kicker">{p.kicker}</p>
+              <h3 className="mt-3 font-display text-h1 font-semibold leading-[1.06] tracking-[-0.03em] md:text-display">
                 <a href={href(`projects/#${p.id}`)} data-track={`now-${p.id}`} className="hover:text-accent">{p.title}</a>
               </h3>
               <p className="mt-4 max-w-[46ch] text-large leading-relaxed text-lead">{p.text}</p>

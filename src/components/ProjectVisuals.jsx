@@ -201,7 +201,7 @@ export function RiscvTraceStrip({ compact = false, className }) {
   return (
     <div data-riscv-trace data-active-cycle="2" className={cn('overflow-hidden rounded-xl border border-rule bg-paper', className)}>
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-rule px-4 py-2.5 font-mono text-caption">
-        <span className="font-semibold text-ink">Dual-issue cycle scrubber · click C1–C5</span>
+        <span className="font-medium text-ink">Dual-issue cycle scrubber · click C1–C5</span>
         <span className="inline-flex items-center gap-1.5 text-pass">
           <span aria-hidden="true" className="inline-block size-1.5 rounded-full bg-pass" />
           <span>DUAL_ISSUE = 1 · BP_ENABLE = 1</span>
@@ -274,7 +274,7 @@ export function LectureScribeVisual({ compact = false, className }) {
             <span>Board keyframe</span>
             <span>14:18</span>
           </div>
-          <p className="mt-1 font-display text-large text-ink">
+          <p className="mt-1 font-sans text-large font-semibold tracking-[-0.015em] text-ink">
             &Sigma;<sub>i</sub> a<sub>i</sub> x<sub>i</sub> <span className="rounded bg-coral/15 px-1 text-coral">=</span> b
           </p>
         </div>
@@ -295,7 +295,7 @@ export function LectureScribeVisual({ compact = false, className }) {
         </div>
         <div className="rounded-md border border-rule/80 bg-paper px-3 py-2.5">
           <p className="font-mono text-caption text-lead">Constraint 2.1</p>
-          <p className="mt-1 font-display text-large text-ink">
+          <p className="mt-1 font-sans text-large font-semibold tracking-[-0.015em] text-ink">
             &Sigma;<sub>i</sub> a<sub>i</sub> x<sub>i</sub> <span className="rounded bg-pass/15 px-1 text-pass">&le;</span> b
           </p>
         </div>
@@ -339,8 +339,8 @@ export function SmirkSpecimenStrip({ className }) {
   const hasImages = Boolean(files.smirkSpecimens);
 
   return (
-    <div data-smirk-strip data-smirk-view="grid" className={cn('overflow-hidden rounded-xl border border-rule bg-paper', className)}>
-      {/* Case tabs + 3-up / Wipe view toggle */}
+    <div data-smirk-strip data-smirk-view={hasImages ? 'wipe' : 'grid'} className={cn('overflow-hidden rounded-xl border border-rule bg-paper', className)}>
+      {/* Case tabs + Wipe / 3-up view toggle */}
       <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-rule px-4 py-2.5 font-mono text-caption">
         <div className="inline-flex flex-wrap items-center gap-1 rounded-md border border-rule bg-sheet p-0.5" role="tablist" aria-label="Reconstruction examples">
           {SMIRK_CASES.map((c, idx) => (
@@ -360,8 +360,8 @@ export function SmirkSpecimenStrip({ className }) {
 
         {hasImages && (
           <div className="inline-flex items-center gap-1 rounded-md border border-rule bg-sheet p-0.5" role="group" aria-label="Comparison view">
-            <button type="button" data-smirk-view-btn="grid" aria-pressed="true" className="head-mode-btn">3-up</button>
-            <button type="button" data-smirk-view-btn="wipe" aria-pressed="false" className="head-mode-btn">Wipe</button>
+            <button type="button" data-smirk-view-btn="wipe" aria-pressed="true" className="head-mode-btn">Wipe</button>
+            <button type="button" data-smirk-view-btn="grid" aria-pressed="false" className="head-mode-btn">3-up</button>
           </div>
         )}
       </div>
@@ -369,7 +369,7 @@ export function SmirkSpecimenStrip({ className }) {
       {SMIRK_CASES.map((c, idx) => (
         <div key={c.id} data-smirk-panel={c.id} hidden={idx !== 0}>
           {/* 3-up studio contact sheet */}
-          <div data-smirk-grid className="grid grid-cols-3 gap-1.5 bg-paper p-2 sm:gap-2 sm:p-3">
+          <div data-smirk-grid hidden={hasImages} className="grid grid-cols-3 gap-1.5 bg-paper p-2 sm:gap-2 sm:p-3">
             {[
               ['01 INPUT', 'input', `Input photo for ${c.label}`],
               ['02 GNM CLAY', 'clay', `Predicted 3D GNM clay mesh for ${c.label}`],
@@ -381,7 +381,7 @@ export function SmirkSpecimenStrip({ className }) {
                 </span>
                 {hasImages ? (
                   <img
-                    src={href(`assets/img/smirk/${c.id}-${part}.png`)}
+                    src={href(`assets/img/smirk/${c.id}-${part}.webp`)}
                     alt={alt}
                     width={384}
                     height={384}
@@ -391,7 +391,7 @@ export function SmirkSpecimenStrip({ className }) {
                   />
                 ) : (
                   <div className="flex aspect-square w-full flex-col items-center justify-center gap-1.5 p-3 text-center font-mono text-caption text-lead">
-                    <span className="text-ink/70">{c.id}-{part}.png</span>
+                    <span className="text-ink/70">{c.id}-{part}.webp</span>
                     <span className="text-lead/70">awaiting render</span>
                   </div>
                 )}
@@ -401,10 +401,10 @@ export function SmirkSpecimenStrip({ className }) {
 
           {/* Direct-manipulation Photo <-> 3D Clay split-wipe curtain */}
           {hasImages && (
-            <div data-smirk-wipe hidden className="bg-paper p-3 sm:p-4">
+            <div data-smirk-wipe className="bg-paper p-3 sm:p-4">
               <div className="smirk-wipe-stage relative mx-auto aspect-square w-full max-w-[320px] select-none overflow-hidden rounded-lg border border-rule" style={{ '--wipe': '50%' }}>
                 <img
-                  src={href(`assets/img/smirk/${c.id}-clay.png`)}
+                  src={href(`assets/img/smirk/${c.id}-clay.webp`)}
                   alt={`Predicted 3D GNM clay mesh for ${c.label}`}
                   width={384}
                   height={384}
@@ -413,7 +413,7 @@ export function SmirkSpecimenStrip({ className }) {
                   className="block size-full object-cover"
                 />
                 <img
-                  src={href(`assets/img/smirk/${c.id}-input.png`)}
+                  src={href(`assets/img/smirk/${c.id}-input.webp`)}
                   alt={`Input photo overlay for ${c.label}`}
                   width={384}
                   height={384}

@@ -1,4 +1,4 @@
-import { BIO, TOOLBOX, FACTS } from '../data/about.js';
+import { BIO, EDUCATION, FACTS, PRINCIPLES, TOOLBOX } from '../data/about.js';
 import { Layout } from '../components/Layout.jsx';
 import { BrandIcon } from '../components/BrandIcons.jsx';
 import { Icon, PiMark, Section, Stat, Wrap, cn, tone, useHref } from '../components/ui.jsx';
@@ -13,6 +13,14 @@ const DOMAIN_PROOF = {
   sys: ['RV64IMA CPU & Xpresso.ai', 'projects/#riscv'],
   sec: ['GPU CI security review', 'work/rtx-ci/'],
 };
+
+const FOCUS_LENSES = [
+  { id: 'all', label: 'All areas', domains: [] },
+  { id: 'gpu-infra', label: 'GPU Infrastructure', domains: ['sandbox', 'cicd', 'iac', 'sec'] },
+  { id: 'ml-systems', label: 'ML Systems', domains: ['mlops', 'sys', 'cicd', 'iac'] },
+  { id: 'multimodal', label: 'Multimodal AI', domains: ['ml', 'agents', 'sys'] },
+  { id: 'agents', label: 'Agent Harnesses', domains: ['agents', 'mlops', 'sys', 'sec'] },
+];
 
 const INSPIRATION = [
   {
@@ -46,28 +54,30 @@ export default function About() {
       <Wrap>
         <header className="grid grid-cols-1 gap-7 pt-8 pb-7 md:pt-10 md:pb-8 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,280px)] lg:items-center lg:gap-10">
           <div className="flex flex-col">
-            <p className="inline-flex items-center gap-2 font-mono text-caption text-lead">
+            <p className="t-kicker inline-flex items-center gap-2 text-lead">
               <PiMark className="size-4 text-accent" />
-              <span><span className="text-accent">03 / ABOUT</span> · Software &amp; Systems Engineer</span>
+              <span><span className="text-accent">03 / About</span> · Software &amp; Systems Engineer</span>
             </p>
-            <h1 className="mt-2 font-display text-h2 font-normal leading-[1.12] tracking-tight md:text-h1">
-              Hi, I’m <span className="font-script font-normal tracking-normal text-accent">Gopi.</span>
+            <h1 className="mt-2 font-display text-h2 font-semibold leading-[1.1] tracking-[-0.028em] md:text-h1">
+              Hi, I’m <em className="font-script italic font-normal tracking-[-0.01em] text-accent">Gopi.</em>
             </h1>
             <div className="mt-3 max-w-[60ch] text-body leading-relaxed text-lead">
               {BIO.map((para, i) => <p key={i} className={cn(i > 0 && 'mt-3')}>{para}</p>)}
             </div>
 
-            <ul className="mt-5 flex flex-wrap gap-2 font-mono text-caption" aria-label="Core focus areas">
-              {['GPU Infrastructure', 'ML Systems', 'Multimodal AI', 'Agent Harnesses'].map((tag) => (
-                <li key={tag} className="rounded-md border border-rule bg-sheet/80 px-2.5 py-1 text-ink">
-                  {tag}
-                </li>
-              ))}
-            </ul>
-
             <dl id="numbers" className="mt-6 grid grid-cols-2 gap-x-6 gap-y-4 border-y border-rule py-5 sm:grid-cols-4">
               {FACTS.map((f) => <Stat key={f.label} value={f.n} label={f.label} tone={f.tone} size="metric" />)}
             </dl>
+
+            <ul className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2" aria-label="Education">
+              {EDUCATION.map((ed) => (
+                <li key={ed.title} className="border-l-2 border-rule pl-3.5">
+                  <p className="font-mono text-caption text-accent">{ed.date}</p>
+                  <p className="mt-0.5 text-small font-semibold text-ink">{ed.title}</p>
+                  <p className="text-caption text-lead">{ed.place}</p>
+                </li>
+              ))}
+            </ul>
           </div>
 
           <figure className="overflow-hidden rounded-md border border-rule bg-sheet/60 p-3.5 lg:ml-auto lg:w-full">
@@ -75,7 +85,7 @@ export default function About() {
               {['dark', 'light'].map((t) => (
                 <img key={t} src={href(`assets/img/gopi-${t}-640.webp`)}
                   srcSet={`${href(`assets/img/gopi-${t}-320.webp`)} 320w, ${href(`assets/img/gopi-${t}-640.webp`)} 640w`}
-                  sizes="(min-width: 1024px) 280px, 220px" width="640" height="800" loading="lazy" decoding="async"
+                  sizes="(min-width: 1024px) 280px, 220px" width="640" height="800" fetchPriority="high" decoding="async"
                   alt="Illustration of Gopi in glasses and a black hoodie, in front of an amber circle"
                   className={cn('h-auto w-full object-cover', t === 'dark' ? 'hidden dark:block' : 'hidden light:block')} />
               ))}
@@ -87,48 +97,82 @@ export default function About() {
           </figure>
         </header>
 
-        <Section id="toolbox" wide label="Technical stack" note="Where each tool was actually used">
-          <ul className="grid grid-cols-1 gap-x-10 gap-y-8 border-t border-rule pt-6 md:grid-cols-2">
-            {TOOLBOX.map((g) => {
-              const proof = DOMAIN_PROOF[g.id];
-              return (
-                <li key={g.id} style={tone(g.tone)} className="flex flex-col justify-between gap-4 border-b border-rule pb-7">
-                  <div>
-                    <div className="flex flex-wrap items-baseline justify-between gap-2">
-                      <h3 className="font-display text-title font-semibold leading-snug text-ink">
-                        <span className="mr-2 font-mono text-caption font-medium text-accent">{g.num}</span>
-                        {g.k}
-                      </h3>
-                      {proof && (
-                        <a
-                          href={href(proof[1])}
-                          className="inline-flex min-h-7 items-center gap-1 font-mono text-caption text-lead underline decoration-rule-strong underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
-                        >
-                          <span>{proof[0]}</span>
-                          <span aria-hidden="true">→</span>
-                        </a>
-                      )}
-                    </div>
-                    <p className="mt-2 max-w-[54ch] text-small leading-relaxed text-lead">{g.summary}</p>
-                  </div>
+        <Section id="principles" wide label="How I work" note="Habits from 8+ years in production">
+          <ol className="grid grid-cols-1 gap-x-10 gap-y-7 border-t border-rule pt-6 md:grid-cols-2">
+            {PRINCIPLES.map((p, i) => (
+              <li key={p.title} className="flex flex-col gap-2 border-b border-rule pb-6">
+                <p className="font-mono text-caption text-accent">{String(i + 1).padStart(2, '0')}</p>
+                <h3 className="font-sans text-title font-semibold leading-snug tracking-[-0.015em] text-ink">{p.title}</h3>
+                <p className="max-w-[54ch] text-small leading-relaxed text-lead">{p.text}</p>
+              </li>
+            ))}
+          </ol>
+        </Section>
 
-                  <ul className="flex flex-wrap gap-1.5" aria-label={`${g.k} toolset`}>
-                    {g.tools.map((t) => (
-                      <li key={t.name}>
-                        <span
-                          translate="no"
-                          className="inline-flex items-center gap-1.5 rounded border border-rule bg-sheet/75 px-2.5 py-1 font-mono text-caption text-ink"
-                        >
-                          <BrandIcon name={t.icon} className="size-3.5 shrink-0 text-accent" />
-                          <span>{t.name}</span>
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </li>
-              );
-            })}
-          </ul>
+        <Section id="toolbox" wide label="Technical stack" note="Filter by focus area or trace any domain to shipped work">
+          <div data-stack-scope>
+            <div className="mb-6 flex flex-wrap items-center gap-2" role="group" aria-label="Filter technical stack by focus area">
+              {FOCUS_LENSES.map((lens, i) => (
+                <button
+                  key={lens.id}
+                  type="button"
+                  data-stack-lens={lens.id}
+                  data-lens-domains={lens.domains.join(',')}
+                  aria-pressed={i === 0 ? 'true' : 'false'}
+                  className="stack-lens-btn"
+                >
+                  {lens.label}
+                </button>
+              ))}
+            </div>
+
+            <ul className="grid grid-cols-1 gap-x-10 gap-y-8 border-t border-rule pt-6 md:grid-cols-2">
+              {TOOLBOX.map((g) => {
+                const proof = DOMAIN_PROOF[g.id];
+                return (
+                  <li
+                    key={g.id}
+                    data-stack-domain={g.id}
+                    style={tone(g.tone)}
+                    className="stack-domain flex flex-col justify-between gap-4 border-b border-rule pb-7"
+                  >
+                    <div>
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <h3 className="font-sans text-title font-semibold leading-snug tracking-[-0.015em] text-ink">
+                          <span className="mr-2 font-mono text-caption font-medium text-accent">{g.num}</span>
+                          {g.k}
+                        </h3>
+                        {proof && (
+                          <a
+                            href={href(proof[1])}
+                            className="inline-flex min-h-10 items-center gap-1 font-mono text-caption text-lead underline decoration-rule-strong underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
+                          >
+                            <span>{proof[0]}</span>
+                            <span aria-hidden="true">→</span>
+                          </a>
+                        )}
+                      </div>
+                      <p className="mt-2 max-w-[54ch] text-small leading-relaxed text-lead">{g.summary}</p>
+                    </div>
+
+                    <ul className="flex flex-wrap gap-1.5" aria-label={`${g.k} toolset`}>
+                      {g.tools.map((t) => (
+                        <li key={t.name}>
+                          <span
+                            translate="no"
+                            className="inline-flex items-center gap-1.5 rounded border border-rule bg-sheet/75 px-2.5 py-1 font-mono text-caption text-ink"
+                          >
+                            <BrandIcon name={t.icon} className="size-3.5 shrink-0 text-accent" />
+                            <span>{t.name}</span>
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
         </Section>
       </Wrap>
 
@@ -137,7 +181,7 @@ export default function About() {
         <Wrap>
           <div className="mb-7 flex flex-wrap items-center justify-between gap-4">
             <div>
-              <h2 id="inspiration-title" className="font-display text-h4 font-normal leading-tight text-ink">What inspires me</h2>
+              <h2 id="inspiration-title" className="font-display text-h4 font-semibold leading-tight tracking-[-0.02em] text-ink">What inspires me</h2>
               <p className="mt-1.5 text-caption leading-snug text-lead">Stories I come back to</p>
             </div>
             <span lang="ja" aria-hidden="true" className="inari-wm-aside hidden select-none font-display font-normal sm:flex">
@@ -169,8 +213,8 @@ export default function About() {
                   </div>
                   <div className="flex flex-col justify-between p-3 sm:p-4 md:p-5">
                     <div>
-                      <p className="scene-kicker font-mono text-caption">{m.meta}</p>
-                      <h3 className="mt-1 font-script text-h3 font-normal leading-tight tracking-normal text-ink group-hover:text-accent sm:mt-1.5 sm:text-h2">
+                      <p className="t-kicker scene-kicker">{m.meta}</p>
+                      <h3 className="mt-1 font-script italic text-h3 font-normal leading-tight tracking-[-0.01em] text-ink group-hover:text-accent sm:mt-1.5 sm:text-h2">
                         {m.title}
                       </h3>
                       <p className="mt-2 text-small leading-relaxed text-lead sm:mt-2.5">{m.takeaway}</p>

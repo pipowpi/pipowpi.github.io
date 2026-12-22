@@ -114,7 +114,7 @@ export function Section({ id, label, note, aside, wide = false, tight = false, c
     <section id={id} aria-labelledby={titleId} className={cn('grid grid-cols-1 gap-x-10 gap-y-5 border-t border-rule', tight ? 'py-6 md:py-8' : 'py-10 md:py-14', !wide && 'lg:grid-cols-[180px_minmax(0,1fr)]', className)}>
       <div className={cn(aside && 'flex flex-wrap items-center justify-between gap-4')}>
         <div>
-          <h2 id={titleId} className="font-display text-h4 font-normal leading-tight text-ink">{label}</h2>
+          <h2 id={titleId} className="font-display text-h4 font-semibold leading-tight tracking-[-0.02em] text-ink">{label}</h2>
           {note && <p className="mt-1.5 text-caption leading-snug text-lead">{note}</p>}
         </div>
         {aside}
@@ -130,8 +130,8 @@ export function PageHead({ eyebrow, title, children, aside, art }) {
   return (
     <header className={cn('grid grid-cols-1 gap-6 pt-8 pb-7 md:pt-10 md:pb-8', art ? 'lg:grid-cols-[minmax(0,1fr)_minmax(0,320px)] lg:items-center lg:gap-12' : 'lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end')}>
       <div>
-        {eyebrow && <p className="font-mono text-caption text-lead">{eyebrow}</p>}
-        <h1 className={cn('font-display text-h2 font-normal leading-[1.12] tracking-tight text-ink md:text-h1', eyebrow && 'mt-2')}>{title}</h1>
+        {eyebrow && <p className="t-kicker text-lead">{eyebrow}</p>}
+        <h1 className={cn('font-display text-h2 font-semibold leading-[1.1] tracking-[-0.028em] text-ink md:text-h1', eyebrow && 'mt-2')}>{title}</h1>
         {children && <div className="mt-2.5 max-w-[64ch] text-body leading-relaxed text-lead">{children}</div>}
         {art && aside && <div className="mt-4">{aside}</div>}
       </div>

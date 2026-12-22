@@ -28,7 +28,7 @@ export default function Styleguide() {
             {SIZES.map(([n, px]) => (
               <li key={n} className="flex items-baseline gap-4 border-t border-rule pt-3">
                 <span className="w-28 shrink-0 font-mono text-caption text-lead">{`text-${n} ${px}`}</span>
-                <span className={`text-${n} ${px >= 20 ? 'font-display font-semibold' : ''} leading-tight text-ink`}>Ship it on Friday</span>
+                <span className={`text-${n} ${px >= 20 ? 'font-display font-normal' : ''} leading-tight text-ink`}>Ship it on Friday</span>
               </li>
             ))}
           </ul>
