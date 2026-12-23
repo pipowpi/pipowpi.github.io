@@ -210,8 +210,36 @@ const CUSTOM_MARKS = {
   ),
 };
 
-export function BrandIcon({ name, className = 'size-4' }) {
+export function BrandIconSprite({ names = [] }) {
+  const unique = [...new Set(names)].filter((n) => SI_MAP[n] || CUSTOM_MARKS[n]);
+  if (!unique.length) return null;
+  return (
+    <svg className="pointer-events-none absolute size-0 overflow-hidden" aria-hidden="true">
+      <defs>
+        {unique.map((name) => {
+          const si = SI_MAP[name];
+          return (
+            <g key={name} id={`bi-${name}`}>
+              {si ? <path d={si.path} fill="currentColor" /> : CUSTOM_MARKS[name]}
+            </g>
+          );
+        })}
+      </defs>
+    </svg>
+  );
+}
+
+export function BrandIcon({ name, className = 'size-4', sprite = false }) {
   const si = SI_MAP[name];
+  const custom = CUSTOM_MARKS[name];
+  if (!si && !custom) return null;
+  if (sprite) {
+    return (
+      <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+        <use href={`#bi-${name}`} />
+      </svg>
+    );
+  }
   if (si) {
     return (
       <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden="true">
@@ -219,13 +247,9 @@ export function BrandIcon({ name, className = 'size-4' }) {
       </svg>
     );
   }
-  const custom = CUSTOM_MARKS[name];
-  if (custom) {
-    return (
-      <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
-        {custom}
-      </svg>
-    );
-  }
-  return null;
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+      {custom}
+    </svg>
+  );
 }

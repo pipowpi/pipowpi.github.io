@@ -1,6 +1,6 @@
 import { BIO, EDUCATION, FACTS, NOW, TOOLBOX } from '../data/about.js';
 import { Layout } from '../components/Layout.jsx';
-import { BrandIcon } from '../components/BrandIcons.jsx';
+import { BrandIcon, BrandIconSprite } from '../components/BrandIcons.jsx';
 import { Icon, PiMark, Section, Stat, Wrap, cn, tone, useHref } from '../components/ui.jsx';
 
 const DOMAIN_PROOF = {
@@ -140,6 +140,7 @@ export default function About() {
 
 
         <Section id="toolbox" wide label="Technical stack" note="Filter by focus area or search any tool to trace shipped work">
+          <BrandIconSprite names={[...CORE_STACK.map((t) => t.icon), ...TOOLBOX.flatMap((g) => g.tools.map((t) => t.icon))]} />
           <div className="mb-7 rounded-xl border border-rule bg-sheet/50 p-4 md:p-5">
             <p className="t-kicker text-accent">Core daily stack</p>
             <ul className="mt-3 flex flex-wrap gap-2" aria-label="Core daily stack">
@@ -149,7 +150,7 @@ export default function About() {
                     translate="no"
                     className="inline-flex items-center gap-2 rounded-md border border-rule-strong bg-sheet px-3 py-1.5 font-mono text-small font-medium text-ink"
                   >
-                    <BrandIcon name={t.icon} className="size-4 shrink-0 text-accent" />
+                    <BrandIcon name={t.icon} sprite className="size-4 shrink-0 text-accent" />
                     <span>{t.name}</span>
                   </span>
                 </li>
@@ -231,7 +232,7 @@ export default function About() {
                             data-tool-chip={t.name.toLowerCase()}
                             className="tool-chip inline-flex items-center gap-1.5 rounded border border-rule bg-sheet/75 px-2.5 py-1 font-mono text-caption text-ink"
                           >
-                            <BrandIcon name={t.icon} className="size-3.5 shrink-0 text-accent" />
+                            <BrandIcon name={t.icon} sprite className="size-3.5 shrink-0 text-accent" />
                             <span>{t.name}</span>
                           </span>
                         </li>

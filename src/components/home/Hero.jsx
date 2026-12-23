@@ -163,7 +163,32 @@ export function Hero() {
         </div>
 
         {/* Default visible career list: shown on mobile/tablet and as the desktop fallback until WebGL2 is ready */}
-        <ol data-terrain-list className="pointer-events-auto mt-10 grid grid-cols-1 gap-4 sm:grid-cols-3" aria-label="Career terrain waypoints">
+        <div data-terrain-list className="pointer-events-auto mt-10 flex flex-col gap-5">
+          {/* Lightweight static SVG elevation contour + career ridge for mobile/tablet (zero WebGL battery cost) */}
+          <svg
+            viewBox="0 0 360 76"
+            className="block h-auto w-full lg:hidden"
+            fill="none"
+            aria-hidden="true"
+          >
+            <defs>
+              <linearGradient id="mob-ridge-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="var(--teal)" />
+                <stop offset="52%" stopColor="var(--lime)" />
+                <stop offset="100%" stopColor="var(--accent)" />
+              </linearGradient>
+            </defs>
+            <path d="M6 68 Q90 56 172 44 T354 22" stroke="var(--rule)" strokeWidth="1" strokeDasharray="3 4" />
+            <path d="M6 74 Q112 64 198 54 T354 34" stroke="var(--rule)" strokeWidth="1" opacity="0.6" />
+            <path d="M24 58 C95 54, 130 42, 184 36 C238 30, 278 24, 332 14" stroke="url(#mob-ridge-grad)" strokeWidth="2.2" strokeLinecap="round" />
+            <circle cx="24" cy="58" r="4" fill="var(--paper)" stroke="var(--teal)" strokeWidth="2" />
+            <circle cx="184" cy="36" r="4" fill="var(--paper)" stroke="var(--lime)" strokeWidth="2" />
+            <circle cx="332" cy="14" r="4.5" fill="var(--accent)" />
+            <text x="24" y="47" fontFamily="var(--font-mono)" fontSize="9" fill="var(--teal)">Abzooba</text>
+            <text x="184" y="25" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="9" fill="var(--lime)">NVIDIA</text>
+            <text x="332" y="31" textAnchor="end" fontFamily="var(--font-mono)" fontSize="9" fill="var(--accent)">Stony Brook</text>
+          </svg>
+          <ol className="grid grid-cols-1 gap-4 sm:grid-cols-3" aria-label="Career terrain waypoints">
           {WAYPOINTS.map((wp) => (
             <li key={wp.id}>
               <a
@@ -181,6 +206,7 @@ export function Hero() {
             </li>
           ))}
         </ol>
+        </div>
 
         {/* Dedicated desktop bottom dock: displays active milestone's tool-stack icons cleanly with zero overlap */}
         <div className="pointer-events-auto mt-8 hidden flex-wrap items-center justify-between gap-4 border-t border-rule/50 pt-3 font-mono text-caption text-lead lg:flex">

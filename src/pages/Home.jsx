@@ -24,7 +24,7 @@ export default function Home() {
         <Wrap className="flex flex-wrap items-end justify-between gap-4 pb-8 md:pb-10">
           <div>
             <h2 id="now-title" className="font-display text-h4 font-semibold leading-tight tracking-[-0.02em] text-ink">Selected projects</h2>
-            <p className="mt-1.5 text-caption leading-snug text-lead">Fall 2026, Stony Brook University</p>
+            <p className="mt-1.5 text-caption leading-snug text-lead">Research &amp; personal systems</p>
           </div>
           <TextLink href={href('projects/')}>All projects</TextLink>
         </Wrap>
