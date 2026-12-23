@@ -1,28 +1,25 @@
 # Gopi Krishna Kanugula: portfolio
 
-This is my personal site. It has five pages:
+This is my personal site. It has five sections:
 
-- **Home**
-- **Work**: a timeline and two case studies
-- **Projects**: with diagrams
-- **Writing**: posts
-- **About**
+- **Home**: 3D WebGL2 career terrain (with a lightweight SVG elevation trail on mobile), selected work, and featured project scenes
+- **Work**: interactive `CareerRun` timeline and two NDA-safe industry overviews (`work/rtx-ci/`, `work/xpresso/`) with Before/After capability shifts
+- **Projects**: 3-tier lab index (flagship Photo/3D Clay wipe scene, full-width interactive lab-instrument rows, scalable Lab Ledger, and a universal `<dialog>` spec sheet with WebGL2 3D head meshes, mode-filtered benchmark charts, RISC-V cycle stepping, and a 32 GB memory envelope scrubber)
+- **Writing**: Markdown lab notes and explainers (hidden from top navigation until posts are published)
+- **About**: bio, stats, education, Right Now & Next status strip, Core daily stack band, collapsing Focus Lens + live tool search across 8 technical domains, and personal inspirations
 
-It's built with React and Tailwind CSS. Every page is prerendered to plain HTML at build time, so it reads fine with JavaScript off. GitHub Actions builds, tests and deploys it on every push to `main`, so the built files are never committed.
+It's built with React 19, Tailwind CSS v4, and esbuild. Every page is prerendered to plain HTML at build time, so it reads fine with JavaScript off. GitHub Actions builds, tests, and deploys it on every push to `main`, so built files are never committed.
 
-There is also a `/styleguide/` page (not linked, not indexed) that shows every color, type size, control and diagram in one place.
+There is also a `/styleguide/` page (not linked, not indexed) that shows every color, type size, control, and diagram in one place.
 
 ## How it works
 
 - **Prerendering.** `scripts/build.mjs` renders each page with React on the server (`src/entry-server.jsx`) and writes plain HTML into `dist/`. Posts are Markdown, converted with `marked`.
-- **Islands.** Most of the site is static HTML. Only two parts run React in the browser: the career run on Home and the post filter on Writing. Each is wrapped in `<Island>` (`src/components/ui.jsx`). `src/entry-client.jsx` is about 1 KB of plain JavaScript: it handles the theme and motion toggles, the phone panels and the diagrams, and loads React (`src/hydrate.jsx`) only when an island comes near the screen. Work, Projects, About and the posts load no React at all.
-- **Jump box.** Press ⌘K, Ctrl+K or "/" (or the search button in the header) to jump to any page, case study, project or post, download the resume, or switch theme. `src/palette.js` loads only the first time it opens; its list is `assets/search.json`, written by the build.
-- **Build stamp.** The footer shows the date and commit of the deployed build, with a link to its GitHub Actions run. Local builds say "Local build".
-- **Diagrams.** Each diagram is prerendered once per animation step, and `entry-client.jsx` shows the steps in turn by changing `data-step`. They animate without React.
-- **Motion.** Animations play while they are on screen and pause when you scroll past them. The footer has a pause button that stops all of them at once, including the career run part way through, and `prefers-reduced-motion` is respected.
-- **Phones.** Long detail (era work lists, case study phases) is folded behind a "Show ..." button below 768px. Without JavaScript it stays open.
-- **Assets.** CSS and JS file names carry a content hash, so browsers can cache them for a long time.
-- **Fonts.** Self-hosted WOFF2 files, and the two that are preloaded (Fira Sans, Bitter) have fallback faces: Arial and Georgia resized with `size-adjust` and `ascent-override` to the real fonts' measurements, so text barely moves when the fonts arrive.
+- **Islands & lazy modules.** Most of the site is static HTML enhanced by `src/entry-client.jsx` (theme and motion toggles, copy-email toast, project modal & domain filters, benchmark/cycle/memory scrubbers, stack search, and diagram stepping). React hydrates only on pages with `<Island>` (`CareerRun` on Work, `PostFilter` on Writing). Heavy visuals (`src/terrain.js` on Home, `src/head-viewer.js` in the SMIRK-GNM modal, `src/palette.js` on ⌘K) load lazily on demand.
+- **Jump box.** Press ⌘K, Ctrl+K, or `/` (or the search button in the header) to jump to any page, overview, project, or post, copy the email address, download the resume, or switch theme. Its index is `assets/search.json`, written at build time.
+- **Build stamp & Inspect.** The footer shows the date and commit of the deployed build (local builds say "Local build") plus an opt-in `Inspect` (Shift+X) layout X-Ray HUD.
+- **Motion.** Animations play while on screen and pause when scrolled past. The footer pause button stops all animations at once, and `prefers-reduced-motion` is respected.
+- **Assets & Fonts.** JS chunks carry content hashes for long-term caching. Fonts are self-hosted WOFF2 (`Plus Jakarta Sans` 400/500/600 and `IBM Plex Mono` 400/500) paired with native editorial serif italics and `font-synthesis: none`.
 - **Theme.** A first visit follows the system's light or dark setting (and keeps following it while it changes). Once the visitor uses the toggle, their choice is remembered.
 - **Visitor counts.** Optional and off by default. Put a GoatCounter site code in `SITE.goatcounter` (`src/data/site.js`) to turn it on. GoatCounter uses no cookies and stores nothing personal. `src/analytics.js` (loaded only when it is on) counts clicks on hero buttons, highlights, case studies and resume links, resume downloads, email and profile links, jump box opens, scroll depth (25 to 100%) and which home sections were seen. The footer says that visits are counted.
 - **SEO.** Each page gets a canonical URL, Open Graph and Twitter tags, and JSON-LD (Person on Home, BlogPosting on posts). The build also writes `sitemap.xml`, `robots.txt` and an RSS feed at `writing/feed.xml`. Drafts are never in any of them. Every page has its own share image (`assets/og/<page>.png`), drawn by `scripts/og.py` from the page's title and section color after the build (CI does this on every run; locally, `npm run og`). Without that step each page uses the default card, `assets/img/og.png` (`python3 scripts/og.py --default` redraws it).
@@ -52,8 +49,8 @@ The build deletes and rebuilds its output folder each time, so it refuses an `OU
 | Home hero, focus areas, career run, terminal lines | `src/data/home.js` |
 | Roles, titles, companies and dates (career chart, stages, Home career run; checked against the resume) | `src/data/career.js` |
 | How the career chart draws each role, stages and case studies | `src/data/work.js` |
-| Projects (milestones, diagrams, checklists) | `src/data/projects.js` |
-| About (bio, principles, now, toolbox, education) | `src/data/about.js` |
+| Projects (tiers, domains, metrics, interactive data) | `src/data/projects.js` |
+| About (bio, now, toolbox, education, facts) | `src/data/about.js` |
 | Blog posts | `content/posts/<slug>.md` (one file per post) |
 | Page layouts | `src/pages/*.jsx` |
 | Shared pieces (sections, buttons, chips, stats, panels) | `src/components/ui.jsx` |

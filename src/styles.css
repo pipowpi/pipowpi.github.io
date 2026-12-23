@@ -730,12 +730,7 @@ html[data-motion=off]::view-transition-group(*), html[data-motion=off]::view-tra
     transform-origin: 0 50%;
     transition: transform 360ms var(--ease-out);
   }
-  .project-filterable {
-    transition: opacity var(--duration-base) var(--ease-out), border-color .28s var(--ease-out), background-color .28s var(--ease-out), transform .36s var(--ease-out);
-  }
-  .project-filterable[data-filter-state="dim"] {
-    opacity: 0.34;
-  }
+
 
   /* Interactive ShowMe-Bench evaluation mode filter (ShowMeChart.jsx, entry-client.jsx). */
   [data-showme-chart][data-showme-mode="one"] .showme-mark-two,
@@ -942,28 +937,13 @@ html[data-xray="on"] main section[id]::after {
   background: var(--ink);
   color: var(--paper);
 }
-.stack-domain {
-  transition: opacity var(--duration-base) var(--ease-out), border-color var(--duration-base) var(--ease-out);
-}
-.stack-domain[data-lens-state="dim"] {
-  opacity: 0.34;
-}
-.stack-domain[data-lens-state="match"] {
-  border-bottom-color: var(--accent);
-}
-.tool-chip,
-.tool-chip-inline {
-  transition: border-color var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out), opacity var(--duration-fast) var(--ease-out);
+.tool-chip {
+  transition: border-color var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out), opacity var(--duration-fast) var(--ease-out);
 }
 .tool-chip[data-tool-match="1"] {
   border-color: var(--accent);
   background-color: color-mix(in srgb, var(--accent) 14%, var(--sheet));
 }
-.tool-chip-inline[data-tool-match="1"] {
-  color: var(--accent);
-  font-weight: 500;
-}
-.tool-chip[data-tool-match="0"],
-.tool-chip-inline[data-tool-match="0"] {
+.tool-chip[data-tool-match="0"] {
   opacity: 0.35;
 }
