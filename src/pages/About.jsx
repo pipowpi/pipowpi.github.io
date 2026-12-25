@@ -16,15 +16,17 @@ const DOMAIN_PROOF = {
 
 const CORE_STACK = [
   { name: 'Python', icon: 'python' },
-  { name: 'C++', icon: 'cpp' },
   { name: 'PyTorch', icon: 'pytorch' },
-  { name: 'CUDA', icon: 'nvidia' },
-  { name: 'ONNX Runtime', icon: 'onnx' },
+  { name: 'Transformers', icon: 'huggingface' },
+  { name: 'LLMs & VLMs', icon: 'vlm' },
+  { name: 'Agent Harnesses', icon: 'agent' },
+  { name: 'MCP', icon: 'mcp' },
+  { name: 'Open-Weight Models', icon: 'meta' },
+  { name: 'Ollama', icon: 'ollama' },
   { name: 'Kubernetes', icon: 'kubernetes' },
   { name: 'Docker', icon: 'docker' },
   { name: 'Terraform', icon: 'terraform' },
   { name: 'GitHub Actions', icon: 'githubactions' },
-  { name: 'SystemVerilog', icon: 'verilog' },
 ];
 
 const FOCUS_LENSES = [
@@ -79,7 +81,7 @@ export default function About() {
               <div className="min-w-0">
                 <p className="t-kicker inline-flex items-center gap-2 text-lead">
                   <PiMark className="size-4 shrink-0 text-accent" />
-                  <span><span className="text-accent">03 / About</span> · Software &amp; Systems Engineer</span>
+                  <span><span className="text-accent">About</span> · Software &amp; Systems Engineer</span>
                 </p>
                 <h1 className="mt-1.5 font-display text-h2 font-semibold leading-[1.1] tracking-[-0.028em] md:text-h1">
                   Hi, I’m <em className="font-script italic font-normal tracking-[-0.01em] text-accent">Gopi.</em>
@@ -125,21 +127,20 @@ export default function About() {
 
         <section id="now" aria-label="Current focus and target roles" className="border-t border-rule py-6 md:py-8">
           <dl className="grid grid-cols-1 gap-5 md:grid-cols-3 md:gap-8">
-            {NOW.slice(0, 2).map((item, i) => (
+            {NOW.slice(0, 2).map((item) => (
               <div key={item.k} style={tone(item.tone)} className="border-l-2 border-l-accent pl-4">
-                <dt className="t-kicker text-accent">0{i + 1} · {item.k}</dt>
+                <dt className="t-kicker text-accent">{item.k}</dt>
                 <dd className="mt-1.5 text-small leading-relaxed text-lead">{item.v}</dd>
               </div>
             ))}
             <div style={tone('teal')} className="border-l-2 border-l-accent pl-4">
-              <dt className="t-kicker text-accent">03 · Next · June 2027</dt>
+              <dt className="t-kicker text-accent">Next · June 2027</dt>
               <dd className="mt-1.5 text-small leading-relaxed text-lead">Full-time roles in systems, GPU &amp; ML infrastructure, or applied AI engineering.</dd>
             </div>
           </dl>
         </section>
 
-
-        <Section id="toolbox" wide label="Technical stack" note="Filter by focus area or search any tool to trace shipped work">
+        <Section id="toolbox" wide label="Technical stack" note="Filter by domain or search any tool">
           <BrandIconSprite names={[...CORE_STACK.map((t) => t.icon), ...TOOLBOX.flatMap((g) => g.tools.map((t) => t.icon))]} />
           <div className="mb-7 rounded-xl border border-rule bg-sheet/50 p-4 md:p-5">
             <p className="t-kicker text-accent">Core daily stack</p>
