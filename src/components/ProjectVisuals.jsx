@@ -201,7 +201,7 @@ export function RiscvTraceStrip({ compact = false, className }) {
   return (
     <div data-riscv-trace data-active-cycle="2" className={cn('overflow-hidden rounded-xl border border-rule bg-paper', className)}>
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-rule px-4 py-2.5 font-mono text-caption">
-        <span className="font-medium text-ink">Dual-issue cycle scrubber · click C1–C5</span>
+        <span className="font-medium text-ink">Dual-issue cycle trace</span>
         <span className="inline-flex items-center gap-1.5 text-pass">
           <span aria-hidden="true" className="inline-block size-1.5 rounded-full bg-pass" />
           <span>DUAL_ISSUE = 1 · BP_ENABLE = 1</span>

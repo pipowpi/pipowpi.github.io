@@ -34,17 +34,17 @@ export const NAV = [
 
 export const PAGE_META = {
   home: { title: SITE.name, description: SITE.description },
-  work: { title: 'Work', description: 'Eight years of systems work at Abzooba and NVIDIA, from DataOps and an MLOps platform to RTX CI for PyTorch, with a career chart and two detailed case studies.' },
+  work: { title: 'Work', description: 'Eight years of systems work at Abzooba and NVIDIA, from DataOps and an MLOps platform to Windows GPU CI for PyTorch.' },
   projects: {
     title: 'Projects',
     description:
-      'Graduate course projects at Stony Brook (3D head reconstruction with the GNM head model, a RISC-V CPU and a vision-language model project) and a planned open-source version of the RTX CI design.',
+      'Graduate course projects at Stony Brook (3D face reconstruction with GNM, ShowMe-Bench, a 2-wide RISC-V CPU) and local-first multimodal AI systems.',
   },
   writing: {
     title: 'Writing',
     description: 'Technical notes on CI/CD, GPU virtualization, threat modeling and vision-language models, written from hands-on work and study.',
   },
-  about: { title: 'About', description: 'Gopi Krishna Kanugula, software and systems engineer: background, working habits, toolbox and education.' },
+  about: { title: 'About', description: 'Gopi Krishna Kanugula, software and systems engineer: background, current focus, technical stack and education.' },
   styleguide: { title: 'Style guide', description: 'Tokens and components used on this site.' },
   404: { title: 'Not found', description: 'Page not found.' },
 };

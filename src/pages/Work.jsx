@@ -11,7 +11,7 @@ export default function Work() {
     <Layout active="work">
       <Wrap>
         <PageHead
-          eyebrow={<><span className="text-accent">01 / WORK</span> · 2017 - 2027 · Industry &amp; Systems</>}
+          eyebrow={<><span className="text-accent">Work</span> · 2017 - 2027 · Industry &amp; Systems</>}
           title={<>From product code to <em className="font-script italic font-normal tracking-[-0.01em] text-accent">GPU infrastructure.</em></>}
           aside={(
             <div className="flex flex-col items-start gap-3 lg:items-end">
@@ -41,7 +41,6 @@ export default function Work() {
               <h2 id="career-title" className="font-display text-h4 font-semibold leading-tight tracking-[-0.02em] text-ink">Career</h2>
               <p className="mt-1 text-caption leading-snug text-lead">{enDash('2017 - 2027')}</p>
             </div>
-            <span className="font-mono text-caption text-lead">Interactive stage · click any role to inspect</span>
           </div>
           <Island name="CareerRun" component={CareerRun} />
         </Wrap>

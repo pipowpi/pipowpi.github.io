@@ -102,7 +102,7 @@ function MemoryEnvelopeScrubber({ p, showOverview = true }) {
 
       <figure data-mem-scrubber className="overflow-hidden rounded-xl border border-rule bg-paper">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-rule px-4 py-2.5 font-mono text-caption">
-          <span className="font-medium text-ink">Stage-isolated execution · click a stage</span>
+          <span className="font-medium text-ink">Stage-isolated execution</span>
           <span className="text-lead">32 GB unified memory ceiling</span>
         </div>
 
@@ -271,7 +271,7 @@ function ProjectStageRow({ p, index }) {
       <div className="flex min-w-0 flex-col">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="t-kicker text-lead">
-            <span className="text-accent">{num} · {p.domainLabel}</span>
+            <span className="text-accent">{p.domainLabel}</span>
             <span className="hidden sm:inline"> · {p.context.split(' · ')[0]}</span>
           </p>
           <span className="inline-flex shrink-0 items-center gap-1.5 font-mono text-caption text-ink">
@@ -302,7 +302,7 @@ function ProjectStageRow({ p, index }) {
             aria-haspopup="dialog"
             className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-md border border-rule-strong bg-sheet px-4 py-2 text-small font-medium text-ink transition-colors hover:border-accent hover:text-accent"
           >
-            <span>Inspect full spec</span>
+            <span>Read build</span>
             <span aria-hidden="true">→</span>
           </button>
           <RepoLink href={p.repo} label="GitHub" />
@@ -343,7 +343,7 @@ function FlagshipHeadScene() {
       <Wrap className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] lg:gap-12">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-3">
-            <span className="t-kicker scene-kicker">01 · {p.domainLabel} · {p.context}</span>
+            <span className="t-kicker scene-kicker">{p.domainLabel} · {p.context}</span>
             <span className="inline-flex items-center gap-1.5 text-caption font-medium text-ink">
               <span aria-hidden="true" className="inline-block size-1.5 rounded-full bg-pass" />
               {statusLabel(p.status)}
@@ -365,7 +365,7 @@ function FlagshipHeadScene() {
               aria-haspopup="dialog"
               className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-md border border-accent bg-accent px-5 py-2.5 text-body font-medium text-on-accent transition-opacity hover:opacity-92"
             >
-              <span>Inspect 3D meshes &amp; full build</span>
+              <span>Explore 3D meshes &amp; notes</span>
               <span aria-hidden="true">→</span>
             </button>
             <RepoLink href={p.repo} label="GitHub" />
@@ -386,7 +386,7 @@ export default function Projects() {
     <Layout active="projects">
       <Wrap>
         <PageHead
-          eyebrow={<><span className="text-accent">02 / Projects</span> · Research &amp; Systems</>}
+          eyebrow={<><span className="text-accent">Projects</span> · Research &amp; Systems</>}
           title={<>Things I’m <em className="font-script italic font-normal tracking-[-0.01em] text-accent">building</em></>}
           aside={(
             <div className="flex flex-col items-start gap-2 lg:items-end">

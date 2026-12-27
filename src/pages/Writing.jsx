@@ -49,7 +49,7 @@ export default function Writing() {
     <Layout active="writing">
       <Wrap>
         <PageHead
-          eyebrow={<><span className="text-accent">04 / WRITING</span> · Lab Notes</>}
+          eyebrow={<><span className="text-accent">Writing</span> · Lab Notes</>}
           title={<>Notes and <em className="font-script italic font-normal tracking-[-0.01em] text-accent">explainers</em></>}
         >
           Technical notes on systems I’ve built or studied, written in plain language for engineers who want the reasoning as well as the result.

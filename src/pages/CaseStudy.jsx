@@ -144,7 +144,6 @@ function ImpactOverview({ entry }) {
         {/* Option 2: 4-Pillar Black-Box Flow */}
         <div className="mb-5 flex flex-wrap items-baseline justify-between gap-2">
           <h2 id="overview-title" className="font-display text-h3 font-semibold tracking-[-0.022em] text-ink">Project shape</h2>
-          <span className="font-mono text-caption text-lead">NDA-safe overview · internals omitted</span>
         </div>
 
         <ol className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4" aria-label="Project overview flow">
@@ -155,7 +154,7 @@ function ImpactOverview({ entry }) {
             >
               <div>
                 <p className="flex items-center justify-between gap-2 font-mono text-caption">
-                  <span className="text-accent">{p.step} / {p.kicker.toUpperCase()}</span>
+                  <span className="text-accent">{p.kicker.toUpperCase()}</span>
                   {i < entry.pillars.length - 1 && (
                     <span aria-hidden="true" className="hidden text-lead lg:inline">→</span>
                   )}
@@ -240,7 +239,7 @@ export default function CaseStudy({ slug }) {
             </nav>
 
             <p className="t-kicker mt-5 text-lead">
-              <span className="scene-kicker">{entry.index} / {c.org}</span> · {enDash(c.dates)} · {c.role}
+              <span className="scene-kicker">{c.org}</span> · {enDash(c.dates)} · {c.role}
             </p>
             <h1 className="mt-2.5 font-display text-h2 font-semibold leading-[1.08] tracking-[-0.028em] text-ink md:text-h1">
               {c.title}
