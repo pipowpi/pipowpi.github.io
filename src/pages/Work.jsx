@@ -9,32 +9,34 @@ export default function Work() {
   const href = useHref();
   return (
     <Layout active="work">
-      <Wrap>
-        <PageHead
-          eyebrow={<><span className="text-accent">Work</span> · 2017 - 2027 · Industry &amp; Systems</>}
-          title={<>From product code to <em className="font-script italic font-normal tracking-[-0.01em] text-accent">GPU infrastructure.</em></>}
-          aside={(
-            <div className="flex flex-col items-start gap-3 lg:items-end">
-              <dl className="grid w-full grid-cols-3 gap-x-6 border-t border-rule pt-3 sm:w-auto lg:border-t-0 lg:pt-0">
-                {[
-                  ['8+', 'years shipping'],
-                  ['5', 'roles'],
-                  ['2', 'flagship systems'],
-                ].map(([val, lbl]) => (
-                  <div key={lbl} className="flex flex-col border-l border-rule pl-4 first:border-l-0 first:pl-0">
-                    <dd className="t-metric text-ink">{val}</dd>
-                    <dt className="mt-1 font-mono text-caption text-lead">{lbl}</dt>
-                  </div>
-                ))}
-              </dl>
-              <p className="text-caption text-lead">Course &amp; personal builds live on <TextLink href={href('projects/')}>Projects</TextLink>.</p>
-            </div>
-          )}
-        />
-      </Wrap>
+      <div className="field-band">
+        <Wrap>
+          <PageHead
+            eyebrow={<><span className="text-accent">Work</span> · 2017 - 2027 · Industry &amp; Systems</>}
+            title={<>From product code to <em className="font-script italic font-normal tracking-[-0.01em] text-accent">GPU infrastructure.</em></>}
+            aside={(
+              <div className="flex flex-col items-start gap-3 lg:items-end">
+                <dl className="grid w-full grid-cols-3 gap-x-6 border-t border-rule pt-3 sm:w-auto lg:border-t-0 lg:pt-0">
+                  {[
+                    ['8+', 'years shipping'],
+                    ['5', 'roles'],
+                    ['2', 'flagship systems'],
+                  ].map(([val, lbl]) => (
+                    <div key={lbl} className="flex flex-col border-l border-rule pl-4 first:border-l-0 first:pl-0">
+                      <dd className="t-metric text-ink">{val}</dd>
+                      <dt className="mt-1 font-mono text-caption text-lead">{lbl}</dt>
+                    </div>
+                  ))}
+                </dl>
+                <p className="text-caption text-lead">Course &amp; personal builds live on <TextLink href={href('projects/')}>Projects</TextLink>.</p>
+              </div>
+            )}
+          />
+        </Wrap>
+      </div>
 
       {/* Full-bleed elevated stage for the interactive career timeline */}
-      <section id="career" aria-labelledby="career-title" className="scroll-mt-[100px] border-y border-rule bg-well py-10 md:py-14">
+      <section id="career" aria-labelledby="career-title" className="band-well scroll-mt-[100px] border-b border-rule py-10 md:py-14">
         <Wrap>
           <div className="mb-6 flex flex-wrap items-baseline justify-between gap-2">
             <div>

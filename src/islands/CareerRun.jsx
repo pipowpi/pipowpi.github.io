@@ -113,7 +113,7 @@ function StagePanel({ era, href }) {
         )}
       </div>
 
-      <div className="well p-4 md:p-5">
+      <div className="well bg-well p-4 md:p-5">
         <StageArt id={era.id} />
       </div>
     </div>
@@ -191,7 +191,7 @@ export default function CareerRun() {
   const activeEra = ERAS[activeEraIdx] || ERAS[ERAS.length - 1];
 
   return (
-    <div ref={ref} className="glass-card py-2 pr-2 md:py-3 md:pr-4">
+    <div ref={ref} className="rounded-xl border border-rule bg-sheet px-4 py-2 shadow-xs md:px-6 md:py-3">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-rule/70 py-3">
         <p className="flex flex-wrap items-center gap-3 text-small">
           <StatusPill status="running">Running</StatusPill>
@@ -204,7 +204,7 @@ export default function CareerRun() {
             <Icon name={played ? 'play' : 'arrow'} className="size-3.5" />{played ? 'Replay' : 'Skip'}
           </button>
           <button type="button" onClick={() => setShowAll((v) => !v)} aria-pressed={showAll}
-            className="t-label inline-flex min-h-10 cursor-pointer items-center rounded-md border border-rule-strong bg-sheet/80 px-3 text-ink transition-colors hover:border-accent hover:text-accent">
+            className="t-label inline-flex min-h-10 cursor-pointer items-center rounded-md border border-rule-strong bg-sheet px-3 text-ink transition-colors hover:border-accent hover:text-accent">
             {showAll ? 'Single stage view' : 'Show all 5 chapters'}
           </button>
         </div>
@@ -288,11 +288,11 @@ export default function CareerRun() {
         {!showAll && (
           <div className="flex items-center gap-2">
             <button type="button" onClick={() => stepEra(-1)}
-              className="t-label inline-flex min-h-10 cursor-pointer items-center rounded-md border border-rule-strong bg-sheet/80 px-3 text-ink transition-colors hover:border-accent hover:text-accent">
+              className="t-label inline-flex min-h-10 cursor-pointer items-center rounded-md border border-rule-strong bg-sheet px-3 text-ink transition-colors hover:border-accent hover:text-accent">
               ← Prev
             </button>
             <button type="button" onClick={() => stepEra(1)}
-              className="t-label inline-flex min-h-10 cursor-pointer items-center rounded-md border border-rule-strong bg-sheet/80 px-3 text-ink transition-colors hover:border-accent hover:text-accent">
+              className="t-label inline-flex min-h-10 cursor-pointer items-center rounded-md border border-rule-strong bg-sheet px-3 text-ink transition-colors hover:border-accent hover:text-accent">
               Next →
             </button>
           </div>

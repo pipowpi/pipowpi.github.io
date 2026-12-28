@@ -15,7 +15,7 @@ export function ShowMeContactSheet({ halves, className }) {
   return (
     <div className={cn('grid grid-cols-1 gap-4 sm:grid-cols-2', className)}>
       {positive && (
-        <div className="flex flex-col justify-between overflow-hidden rounded-xl border border-rule bg-paper">
+        <div className="flex flex-col justify-between overflow-hidden rounded-xl border border-rule bg-sheet">
           <div className="flex items-center justify-between gap-2 border-b border-rule px-4 py-2 font-mono text-caption">
             <span className="truncate text-ink">{positive.title}</span>
             <span className="shrink-0 text-accent">Answerable</span>
@@ -23,7 +23,7 @@ export function ShowMeContactSheet({ halves, className }) {
 
           {hasPhotos ? (
             <div>
-              <div className="relative aspect-[16/8.6] w-full overflow-hidden bg-paper">
+              <div className="relative aspect-[16/8.6] w-full overflow-hidden bg-well">
                 <img
                   src={href('assets/img/showme-cuff.png')}
                   alt="Three studio photos of a white long-sleeve blouse showing gold, one-step, and two-step bounding boxes on the cuff"
@@ -32,7 +32,7 @@ export function ShowMeContactSheet({ halves, className }) {
                   className="h-[112%] w-full object-cover object-top"
                 />
               </div>
-              <div className="grid grid-cols-3 gap-2 border-t border-rule/70 bg-sheet/50 px-3 py-2 font-mono text-caption text-ink">
+              <div className="grid grid-cols-3 gap-2 border-t border-rule/70 bg-well px-3 py-2 font-mono text-caption text-ink">
                 <span>photo 1: shows it</span>
                 <span>photo 2: shows it</span>
                 <span>photo 3: shows it</span>
@@ -47,7 +47,7 @@ export function ShowMeContactSheet({ halves, className }) {
                   one-step answer
                 </span>
                 <span className="inline-flex items-center gap-1.5 text-ink">
-                  <span aria-hidden="true" className="inline-block h-2.5 w-3.5 rounded-xs border-2 border-blue-500" />
+                  <span aria-hidden="true" className="inline-block h-2.5 w-3.5 rounded-xs border-2 border-teal" />
                   two-step answer
                 </span>
               </div>
@@ -79,7 +79,7 @@ export function ShowMeContactSheet({ halves, className }) {
       )}
 
       {abstain && (
-        <div className="flex flex-col justify-between overflow-hidden rounded-xl border border-rule bg-paper">
+        <div className="flex flex-col justify-between overflow-hidden rounded-xl border border-rule bg-sheet">
           <div className="flex items-center justify-between gap-2 border-b border-rule px-4 py-2 font-mono text-caption">
             <span className="truncate text-ink">{abstain.title}</span>
             <span className="shrink-0 text-lead">Insufficient detail</span>
@@ -87,7 +87,7 @@ export function ShowMeContactSheet({ halves, className }) {
 
           {hasPhotos ? (
             <div>
-              <div className="relative aspect-[16/8.6] w-full overflow-hidden bg-paper">
+              <div className="relative aspect-[16/8.6] w-full overflow-hidden bg-well">
                 <img
                   src={href('assets/img/showme-neckline.png')}
                   alt="Three studio photos of a dark dress with an obscured neckline where one-step and two-step models still place boxes despite no valid box existing"
@@ -96,7 +96,7 @@ export function ShowMeContactSheet({ halves, className }) {
                   className="h-[112%] w-full object-cover object-top"
                 />
               </div>
-              <div className="grid grid-cols-3 gap-2 border-t border-rule/70 bg-sheet/50 px-3 py-2 font-mono text-caption text-lead">
+              <div className="grid grid-cols-3 gap-2 border-t border-rule/70 bg-well px-3 py-2 font-mono text-caption text-lead">
                 <span>photo 1: not clear enough</span>
                 <span>photo 2: not clear enough</span>
                 <span>photo 3: not clear enough</span>
@@ -108,7 +108,7 @@ export function ShowMeContactSheet({ halves, className }) {
                   one-step answer
                 </span>
                 <span className="inline-flex items-center gap-1.5 text-ink">
-                  <span aria-hidden="true" className="inline-block h-2.5 w-3.5 rounded-xs border-2 border-blue-500" />
+                  <span aria-hidden="true" className="inline-block h-2.5 w-3.5 rounded-xs border-2 border-teal" />
                   two-step answer
                 </span>
               </div>
@@ -199,7 +199,7 @@ export function RiscvTraceStrip({ compact = false, className }) {
   ];
 
   return (
-    <div data-riscv-trace data-active-cycle="2" className={cn('overflow-hidden rounded-xl border border-rule bg-paper', className)}>
+    <div data-riscv-trace data-active-cycle="2" className={cn('overflow-hidden rounded-xl border border-rule bg-sheet', className)}>
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-rule px-4 py-2.5 font-mono text-caption">
         <span className="font-medium text-ink">Dual-issue cycle trace</span>
         <span className="inline-flex items-center gap-1.5 text-pass">
@@ -240,7 +240,7 @@ export function RiscvTraceStrip({ compact = false, className }) {
                       'riscv-cell rounded border py-1.5 text-center transition-colors',
                       st === '·'
                         ? 'border-rule/60 text-lead/60'
-                        : 'border-rule bg-sheet/70 text-ink',
+                        : 'border-rule bg-well text-ink',
                     )}
                   >
                     {st}
@@ -264,12 +264,12 @@ export function LectureScribeVisual({ compact = false, className }) {
   return (
     <div className={cn('grid grid-cols-1 gap-3 sm:grid-cols-2 sm:items-stretch', className)}>
       {/* Left plate: Cross-modal evidence & flagged conflict */}
-      <div className="flex flex-col justify-between gap-2.5 rounded-lg border border-rule bg-sheet/80 p-3.5">
+      <div className="flex flex-col justify-between gap-2.5 rounded-lg border border-rule bg-sheet p-3.5">
         <div className="flex items-center justify-between gap-2 font-mono text-caption text-lead">
           <span>Captured evidence</span>
           <span className="text-accent">Conflict flagged</span>
         </div>
-        <div className="rounded-md border border-rule/80 bg-paper px-3 py-2.5">
+        <div className="rounded-md border border-rule/80 bg-well px-3 py-2.5">
           <div className="flex items-center justify-between font-mono text-caption text-lead">
             <span>Board keyframe</span>
             <span>14:18</span>
@@ -285,7 +285,7 @@ export function LectureScribeVisual({ compact = false, className }) {
       </div>
 
       {/* Right plate: Rendered verified LaTeX note artifact */}
-      <div className="flex flex-col justify-between gap-2.5 rounded-lg border border-rule bg-sheet/80 p-3.5">
+      <div className="flex flex-col justify-between gap-2.5 rounded-lg border border-rule bg-sheet p-3.5">
         <div className="flex items-center justify-between gap-2 font-mono text-caption">
           <span className="text-ink">{compact ? 'Compiled note' : 'Compiled LaTeX / PDF'}</span>
           <span className="inline-flex items-center gap-1.5 text-pass">
@@ -293,7 +293,7 @@ export function LectureScribeVisual({ compact = false, className }) {
             <span>Verified</span>
           </span>
         </div>
-        <div className="rounded-md border border-rule/80 bg-paper px-3 py-2.5">
+        <div className="rounded-md border border-rule/80 bg-well px-3 py-2.5">
           <p className="font-mono text-caption text-lead">Constraint 2.1</p>
           <p className="mt-1 font-sans text-large font-semibold tracking-[-0.015em] text-ink">
             &Sigma;<sub>i</sub> a<sub>i</sub> x<sub>i</sub> <span className="rounded bg-pass/15 px-1 text-pass">&le;</span> b
@@ -339,10 +339,10 @@ export function SmirkSpecimenStrip({ className }) {
   const hasImages = Boolean(files.smirkSpecimens);
 
   return (
-    <div data-smirk-strip data-smirk-view={hasImages ? 'wipe' : 'grid'} className={cn('overflow-hidden rounded-xl border border-rule bg-paper', className)}>
+    <div data-smirk-strip data-smirk-view={hasImages ? 'wipe' : 'grid'} className={cn('overflow-hidden rounded-xl border border-rule bg-sheet', className)}>
       {/* Case tabs + Wipe / 3-up view toggle */}
       <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-rule px-4 py-2.5 font-mono text-caption">
-        <div className="inline-flex flex-wrap items-center gap-1 rounded-md border border-rule bg-sheet p-0.5" role="tablist" aria-label="Reconstruction examples">
+        <div className="inline-flex flex-wrap items-center gap-1 rounded-md border border-rule bg-well p-0.5" role="tablist" aria-label="Reconstruction examples">
           {SMIRK_CASES.map((c, idx) => (
             <button
               key={c.id}
@@ -359,7 +359,7 @@ export function SmirkSpecimenStrip({ className }) {
         </div>
 
         {hasImages && (
-          <div className="inline-flex items-center gap-1 rounded-md border border-rule bg-sheet p-0.5" role="group" aria-label="Comparison view">
+          <div className="inline-flex items-center gap-1 rounded-md border border-rule bg-well p-0.5" role="group" aria-label="Comparison view">
             <button type="button" data-smirk-view-btn="wipe" aria-pressed="true" className="head-mode-btn">Wipe</button>
             <button type="button" data-smirk-view-btn="grid" aria-pressed="false" className="head-mode-btn">3-up</button>
           </div>
@@ -369,14 +369,14 @@ export function SmirkSpecimenStrip({ className }) {
       {SMIRK_CASES.map((c, idx) => (
         <div key={c.id} data-smirk-panel={c.id} hidden={idx !== 0}>
           {/* 3-up studio contact sheet */}
-          <div data-smirk-grid hidden={hasImages} className="grid grid-cols-3 gap-1.5 bg-paper p-2 sm:gap-2 sm:p-3">
+          <div data-smirk-grid hidden={hasImages} className="grid grid-cols-3 gap-1.5 bg-sheet p-2 sm:gap-2 sm:p-3">
             {[
               ['01 INPUT', 'input', `Input photo for ${c.label}`],
               ['02 GNM CLAY', 'clay', `Predicted 3D GNM clay mesh for ${c.label}`],
               ['03 NEURAL RGB', 'rgb', `Reconstructed RGB output for ${c.label}`],
             ].map(([stamp, part, alt]) => (
-              <div key={part} className="relative overflow-hidden rounded-lg border border-rule bg-sheet/60">
-                <span className="pointer-events-none absolute top-1.5 left-1.5 z-10 rounded bg-paper/85 px-1.5 py-0.5 font-mono text-caption text-ink backdrop-blur-xs">
+              <div key={part} className="relative overflow-hidden rounded-lg border border-rule bg-well">
+                <span className="pointer-events-none absolute top-1.5 left-1.5 z-10 rounded bg-sheet/90 px-1.5 py-0.5 font-mono text-caption text-ink backdrop-blur-xs">
                   {stamp}
                 </span>
                 {hasImages ? (
@@ -401,7 +401,7 @@ export function SmirkSpecimenStrip({ className }) {
 
           {/* Direct-manipulation Photo <-> 3D Clay split-wipe curtain */}
           {hasImages && (
-            <div data-smirk-wipe className="bg-paper p-3 sm:p-4">
+            <div data-smirk-wipe className="bg-sheet p-3 sm:p-4">
               <div className="smirk-wipe-stage relative mx-auto aspect-square w-full max-w-[320px] select-none overflow-hidden rounded-lg border border-rule" style={{ '--wipe': '50%' }}>
                 <img
                   src={href(`assets/img/smirk/${c.id}-clay.webp`)}

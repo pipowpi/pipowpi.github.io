@@ -73,7 +73,7 @@ export function render(route) {
     '<meta name="twitter:card" content="summary_large_image">',
     `<link rel="alternate" type="application/rss+xml" title="${esc(SITE.name)}: writing" href="${route.root}writing/feed.xml">`,
     '<meta name="color-scheme" content="light dark">',
-    '<meta name="theme-color" content="#0A0A0B">',
+    '<meta name="theme-color" content="#0C1210">',
     SITE.goatcounter ? `<script data-goatcounter="https://${SITE.goatcounter}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>` : '',
     ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>` : '',
   ].filter(Boolean).join('\n');

@@ -71,7 +71,7 @@ function FooterResume() {
 function Footer({ full = false }) {
   if (!full) {
     return (
-      <footer className="mt-6 border-t border-rule" data-build-sha={BUILD.ci ? BUILD.sha : 'local'}>
+      <footer className="band-well mt-6 border-t border-rule" data-build-sha={BUILD.ci ? BUILD.sha : 'local'}>
         <Wrap className="flex flex-col gap-5 py-8">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-small">
@@ -102,7 +102,7 @@ function Footer({ full = false }) {
   }
 
   return (
-    <footer className="mt-6 border-t border-rule" data-build-sha={BUILD.ci ? BUILD.sha : 'local'}>
+    <footer className="band-well mt-6 border-t border-rule" data-build-sha={BUILD.ci ? BUILD.sha : 'local'}>
       <Wrap className="grid grid-cols-1 gap-x-10 gap-y-6 py-12 lg:grid-cols-[180px_minmax(0,1fr)]">
         <h2 className="font-display text-h4 font-semibold leading-tight tracking-[-0.02em]">Contact</h2>
         <div>

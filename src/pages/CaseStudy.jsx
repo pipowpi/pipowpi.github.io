@@ -138,7 +138,7 @@ function ImpactOverview({ entry }) {
       data-shift-deck
       data-shift-state="after"
       style={tone(entry.hue)}
-      className="border-b border-rule bg-well py-10 md:py-12"
+      className="band-well border-b border-rule py-10 md:py-12"
     >
       <Wrap className="max-w-[920px]">
         {/* Option 2: 4-Pillar Black-Box Flow */}

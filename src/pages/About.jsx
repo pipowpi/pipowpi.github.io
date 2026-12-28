@@ -66,11 +66,12 @@ export default function About() {
   const href = useHref();
   return (
     <Layout active="about">
-      <Wrap>
-        <header className="grid grid-cols-1 gap-7 pt-8 pb-7 md:pt-10 md:pb-8 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,280px)] lg:items-center lg:gap-10">
-          <div className="flex flex-col">
-            <div className="flex items-center gap-4">
-              <div className="size-16 shrink-0 overflow-hidden rounded-md border border-rule bg-sheet/60 sm:size-20 lg:hidden">
+      <div className="field-band">
+        <Wrap>
+          <header className="grid grid-cols-1 gap-7 pt-8 pb-8 md:pt-10 md:pb-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,280px)] lg:items-center lg:gap-10">
+            <div className="flex flex-col">
+              <div className="flex items-center gap-4">
+                <div className="field-band-card size-16 shrink-0 overflow-hidden rounded-md border sm:size-20 lg:hidden">
                 {['dark', 'light'].map((t) => (
                   <img key={t} src={href(`assets/img/gopi-${t}-320.webp`)}
                     width="320" height="400" fetchPriority="high" decoding="async"
@@ -108,7 +109,7 @@ export default function About() {
             </ul>
           </div>
 
-          <figure className="hidden overflow-hidden rounded-md border border-rule bg-sheet/60 p-3.5 lg:ml-auto lg:block lg:w-full">
+          <figure className="field-band-card hidden overflow-hidden rounded-xl border border-t-2 border-t-field-em p-3.5 lg:ml-auto lg:block lg:w-full">
             <div className="overflow-hidden rounded-md border border-rule/70">
               {['dark', 'light'].map((t) => (
                 <img key={t} src={href(`assets/img/gopi-${t}-640.webp`)}
@@ -124,25 +125,30 @@ export default function About() {
             </figcaption>
           </figure>
         </header>
+        </Wrap>
+      </div>
 
-        <section id="now" aria-label="Current focus and target roles" className="border-t border-rule py-6 md:py-8">
-          <dl className="grid grid-cols-1 gap-5 md:grid-cols-3 md:gap-8">
+      <section id="now" aria-label="Current focus and target roles" className="band-well border-b border-rule py-8 md:py-10">
+        <Wrap>
+          <dl className="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-5">
             {NOW.slice(0, 2).map((item) => (
-              <div key={item.k} style={tone(item.tone)} className="border-l-2 border-l-accent pl-4">
+              <div key={item.k} style={tone(item.tone)} className="rounded-xl border border-rule border-l-3 border-l-accent bg-sheet p-4 md:p-5">
                 <dt className="t-kicker text-accent">{item.k}</dt>
                 <dd className="mt-1.5 text-small leading-relaxed text-lead">{item.v}</dd>
               </div>
             ))}
-            <div style={tone('teal')} className="border-l-2 border-l-accent pl-4">
+            <div style={tone('teal')} className="rounded-xl border border-rule border-l-3 border-l-accent bg-sheet p-4 md:p-5">
               <dt className="t-kicker text-accent">Next · June 2027</dt>
               <dd className="mt-1.5 text-small leading-relaxed text-lead">Full-time roles in systems, GPU &amp; ML infrastructure, or applied AI engineering.</dd>
             </div>
           </dl>
-        </section>
+        </Wrap>
+      </section>
 
-        <Section id="toolbox" wide label="Technical stack" note="Filter by domain or search any tool">
+      <Wrap>
+        <Section id="toolbox" wide label="Technical stack" note="Filter by domain or search any tool" className="border-t-0">
           <BrandIconSprite names={[...CORE_STACK.map((t) => t.icon), ...TOOLBOX.flatMap((g) => g.tools.map((t) => t.icon))]} />
-          <div className="mb-7 rounded-xl border border-rule bg-sheet/50 p-4 md:p-5">
+          <div className="band-well mb-7 rounded-xl border border-rule p-4 md:p-5">
             <p className="t-kicker text-accent">Core daily stack</p>
             <ul className="mt-3 flex flex-wrap gap-2" aria-label="Core daily stack">
               {CORE_STACK.map((t) => (
@@ -195,7 +201,7 @@ export default function About() {
               </p>
             </div>
 
-            <ul className="grid grid-cols-1 gap-x-10 gap-y-5 border-t border-rule pt-5 md:grid-cols-2 md:gap-y-8 md:pt-6">
+            <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5">
               {TOOLBOX.map((g) => {
                 const proof = DOMAIN_PROOF[g.id];
                 return (
@@ -204,7 +210,7 @@ export default function About() {
                     data-stack-domain={g.id}
                     data-stack-text={`${g.k} ${g.summary} ${g.tools.map((t) => t.name).join(' ')}`.toLowerCase()}
                     style={tone(g.tone)}
-                    className="stack-domain flex flex-col justify-between gap-3.5 border-b border-rule pb-5 md:gap-4 md:pb-7"
+                    className="stack-domain flex flex-col justify-between gap-4 rounded-xl border border-rule border-t-2 border-t-accent bg-sheet p-5"
                   >
                     <div>
                       <div className="flex flex-col gap-1 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-2">
@@ -231,7 +237,7 @@ export default function About() {
                           <span
                             translate="no"
                             data-tool-chip={t.name.toLowerCase()}
-                            className="tool-chip inline-flex items-center gap-1.5 rounded border border-rule bg-sheet/75 px-2.5 py-1 font-mono text-caption text-ink"
+                            className="tool-chip inline-flex items-center gap-1.5 rounded border border-rule bg-well px-2.5 py-1 font-mono text-caption text-ink"
                           >
                             <BrandIcon name={t.icon} sprite className="size-3.5 shrink-0 text-accent" />
                             <span>{t.name}</span>

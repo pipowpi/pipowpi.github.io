@@ -117,29 +117,24 @@ export function initCareerTerrain(still, html) {
       float grid = 1.0 - smoothstep(0.0, 1.25, min(gDist.x, gDist.y));
       float gridMask = (1.0 - smoothstep(0.30, 0.55, v_uv.x)) * smoothstep(0.02, 0.14, v_uv.x);
 
-      vec3 slope = mix(vec3(0.098, 0.106, 0.122), vec3(0.91, 0.91, 0.895), u_light);
-      vec3 pink = mix(vec3(1.0, 0.561, 0.694), vec3(0.72, 0.16, 0.37), u_light);
-      vec3 teal = mix(vec3(0.22, 0.788, 0.69), vec3(0.04, 0.48, 0.41), u_light);
-      vec3 lime = mix(vec3(0.765, 0.886, 0.42), vec3(0.35, 0.47, 0.06), u_light);
-      vec3 amber = mix(vec3(1.0, 0.698, 0.141), vec3(0.64, 0.32, 0.0), u_light);
-
-      vec3 eraCol = mix(pink, teal, smoothstep(0.20, 0.44, v_uv.x));
-      eraCol = mix(eraCol, lime, smoothstep(0.46, 0.66, v_uv.x));
-      eraCol = mix(eraCol, amber, smoothstep(0.68, 0.88, v_uv.x));
+      vec3 slope = mix(vec3(0.067, 0.176, 0.141), vec3(0.075, 0.165, 0.486), u_light);
+      vec3 onField = mix(vec3(0.957, 0.949, 0.918), vec3(1.0, 1.0, 1.0), u_light);
+      vec3 fieldEm = mix(vec3(0.961, 0.835, 0.278), vec3(1.0, 0.847, 0.302), u_light);
 
       float focusGlow = exp(-pow((v_uv.x - u_focusU) * 4.5, 2.0));
       float focusDist = abs(v_uv.x - u_focusU);
       float ripple = smoothstep(0.65, 1.0, sin(focusDist * 42.0 - u_time * 3.6)) * exp(-focusDist * 6.0);
       float edgeFade = sin(v_uv.y * 3.14159265) * smoothstep(0.0, 0.08, v_uv.x) * smoothstep(1.0, 0.92, v_uv.x);
 
+      vec3 lineCol = mix(onField, fieldEm, clamp(focusGlow * 0.42 + ripple * 0.35, 0.0, 0.55));
       float lineWeight = max(
-        max(grid * gridMask * 0.28, contour * (0.30 + v_h * 0.42 + focusGlow * 0.25 + ripple * 0.28)),
-        majorContour * (0.40 + focusGlow * 0.40 + ripple * 0.25)
+        max(grid * gridMask * 0.14, contour * (0.14 + v_h * 0.16 + focusGlow * 0.10 + ripple * 0.12)),
+        majorContour * (0.24 + focusGlow * 0.18 + ripple * 0.14)
       );
-      float fillAlpha = clamp(v_h * 0.48, 0.0, 0.60) * edgeFade;
-      float alpha = clamp(max(fillAlpha, lineWeight * edgeFade), 0.0, 1.0);
-      vec3 col = mix(slope, eraCol, clamp(lineWeight / max(0.001, alpha), 0.0, 1.0));
-      col += eraCol * (focusGlow * v_h * 0.14 + ripple * 0.10) * (1.0 - u_light * 0.72);
+      float fillAlpha = clamp(v_h * 0.28, 0.0, 0.34) * edgeFade;
+      float alpha = clamp(max(fillAlpha, lineWeight * edgeFade), 0.0, 0.92);
+      vec3 col = mix(slope, lineCol, clamp(lineWeight / max(0.001, alpha), 0.0, 1.0));
+      col += fieldEm * (focusGlow * v_h * 0.06 + ripple * 0.05);
 
       outColor = vec4(col * alpha, alpha);
     }
@@ -242,7 +237,7 @@ export function initCareerTerrain(still, html) {
     const cur = WPS[activeWpIdx];
     if (cur && eraEl) {
       eraEl.textContent = cur.era;
-      eraEl.style.color = `var(--${cur.tone})`;
+      eraEl.style.color = cur.tone === 'accent' ? 'var(--field-em)' : `var(--field-${cur.tone})`;
     }
     dockEls.forEach((el, idx) => {
       el.classList.toggle('hidden', idx !== activeWpIdx);
@@ -308,49 +303,49 @@ export function initCareerTerrain(still, html) {
         let markup = '';
 
         // 1) ABZOOBA (u=0.34, v=0.70): DB/DVC Cylinder -> K8s MLOps Pod -> ONNX/FastAPI Endpoint
-        markup += `<g class="wp-scene" data-wp-scene="0" style="--wc:var(--teal)" transform="translate(${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)})">`;
+        markup += `<g class="wp-scene" data-wp-scene="0" style="--wc:var(--field-teal)" transform="translate(${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)})">`;
         markup += `<circle class="wp-beacon" cx="0" cy="0" r="10"/>`;
-        markup += `<circle cx="0" cy="0" r="10" fill="var(--teal)" opacity="0.24"/>`;
-        markup += `<path d="M0 0 L-5.5 -8 A6.5 6.5 0 1 1 5.5 -8 Z" fill="var(--teal)"/>`;
-        markup += `<circle cx="0" cy="-11" r="2.4" fill="var(--paper)"/>`;
+        markup += `<circle cx="0" cy="0" r="10" fill="var(--field-teal)" opacity="0.24"/>`;
+        markup += `<path d="M0 0 L-5.5 -8 A6.5 6.5 0 1 1 5.5 -8 Z" fill="var(--field-teal)"/>`;
+        markup += `<circle cx="0" cy="-11" r="2.4" fill="var(--field)"/>`;
         markup += `<g data-wp-offset="0" transform="translate(0 ${(-64 * sceneScale).toFixed(1)}) scale(${sc})"><g class="wp-art" stroke-linecap="round" stroke-linejoin="round">`;
         // Left: MinIO / DVC database cylinder
         markup += `<g transform="translate(-48 1)">`;
-        markup += `<ellipse cx="0" cy="-9" rx="10" ry="3.4" fill="var(--paper)" stroke="var(--pink)" stroke-width="1.4"/>`;
-        markup += `<path d="M-10 -9 V7 A10 3.4 0 0 0 10 7 V-9" fill="var(--paper)" stroke="var(--pink)" stroke-width="1.4"/>`;
+        markup += `<ellipse cx="0" cy="-9" rx="10" ry="3.4" fill="var(--field-sheet)" stroke="var(--pink)" stroke-width="1.4"/>`;
+        markup += `<path d="M-10 -9 V7 A10 3.4 0 0 0 10 7 V-9" fill="var(--field-sheet)" stroke="var(--pink)" stroke-width="1.4"/>`;
         markup += `<path d="M-10 -1 A10 3.4 0 0 0 10 -1" fill="none" stroke="var(--pink)" stroke-width="1.1" opacity="0.65"/>`;
         markup += `<text x="0" y="6.5" text-anchor="middle" font-family="var(--font-mono)" font-size="5.5" font-weight="700" fill="var(--pink)">DVC</text>`;
         markup += `</g>`;
-        markup += `<path d="M-38 1 H-18" stroke="var(--pink)" stroke-width="1.4" opacity="0.55" fill="none"/>`;
-        markup += `<circle class="tr-pkt-in" cx="-44" cy="8" r="2.6" fill="var(--pink)"/>`;
+        markup += `<path d="M-38 1 H-18" stroke="var(--field-pink)" stroke-width="1.4" opacity="0.65" fill="none"/>`;
+        markup += `<circle class="tr-pkt-in" cx="-44" cy="8" r="2.6" fill="var(--field-pink)"/>`;
         // Center: K8s / Docker MLOps pod with live layer bars
-        markup += `<rect x="-18" y="-16" width="38" height="34" rx="4.5" fill="var(--paper)" stroke="var(--teal)" stroke-width="1.6"/>`;
+        markup += `<rect x="-18" y="-16" width="38" height="34" rx="4.5" fill="var(--field-sheet)" stroke="var(--teal)" stroke-width="1.6"/>`;
         markup += `<path d="M-18 -9 H20" stroke="var(--teal)" stroke-width="1" opacity="0.45"/>`;
         markup += `<text x="1" y="-11" text-anchor="middle" font-family="var(--font-mono)" font-size="5.5" font-weight="700" fill="var(--teal)">K8s · MLOps</text>`;
         markup += `<g transform="translate(-12 -4)"><rect class="tr-cell-1" x="0" y="0" width="26" height="4.4" rx="1.5" fill="var(--pink)"/></g>`;
         markup += `<g transform="translate(-12 3)"><rect class="tr-cell-2" x="0" y="0" width="26" height="4.4" rx="1.5" fill="var(--teal)"/></g>`;
         markup += `<g transform="translate(-12 10)"><rect class="tr-cell-3" x="0" y="0" width="26" height="4.4" rx="1.5" fill="var(--teal)"/></g>`;
         // Right: FastAPI / ONNX serving node
-        markup += `<path d="M20 1 H34" stroke="var(--teal)" stroke-width="1.4" opacity="0.55" fill="none"/>`;
-        markup += `<circle class="tr-pkt-out" cx="20" cy="1" r="2.6" fill="var(--teal)"/>`;
-        markup += `<rect x="34" y="-12" width="30" height="26" rx="4" fill="var(--paper)" stroke="var(--teal)" stroke-width="1.5"/>`;
+        markup += `<path d="M20 1 H34" stroke="var(--field-teal)" stroke-width="1.4" opacity="0.65" fill="none"/>`;
+        markup += `<circle class="tr-pkt-out" cx="20" cy="1" r="2.6" fill="var(--field-teal)"/>`;
+        markup += `<rect x="34" y="-12" width="30" height="26" rx="4" fill="var(--field-sheet)" stroke="var(--teal)" stroke-width="1.5"/>`;
         markup += `<text x="49" y="-1" text-anchor="middle" font-family="var(--font-mono)" font-size="6.5" font-weight="700" fill="var(--teal)">ONNX</text>`;
         markup += `<text x="49" y="7" text-anchor="middle" font-family="var(--font-mono)" font-size="5.5" fill="var(--ink)" opacity="0.78">API 2×</text>`;
         markup += `<circle class="tr-api-ok" cx="60" cy="-8" r="2.3" fill="var(--pass)"/>`;
-        markup += `<rect x="-54" y="23" width="112" height="14" rx="7" fill="var(--paper)" fill-opacity="0.9" stroke="var(--teal)" stroke-width="1" stroke-opacity="0.45"/>`;
+        markup += `<rect x="-54" y="23" width="112" height="14" rx="7" fill="var(--field-sheet)" fill-opacity="0.96" stroke="var(--teal)" stroke-width="1" stroke-opacity="0.45"/>`;
         markup += `<text x="2" y="32.5" text-anchor="middle" font-family="var(--font-mono)" font-size="7.5" font-weight="600" fill="var(--teal)">DVC · K8s · ONNX API</text>`;
         markup += `</g></g></g>`;
 
         // 2) NVIDIA (u=0.58, v=0.56): GPU -> Windows VM CI
-        markup += `<g class="wp-scene" data-wp-scene="1" style="--wc:var(--lime)" transform="translate(${pts[1].x.toFixed(1)} ${pts[1].y.toFixed(1)})">`;
+        markup += `<g class="wp-scene" data-wp-scene="1" style="--wc:var(--field-lime)" transform="translate(${pts[1].x.toFixed(1)} ${pts[1].y.toFixed(1)})">`;
         markup += `<circle class="wp-beacon" cx="0" cy="0" r="10"/>`;
-        markup += `<circle cx="0" cy="0" r="10" fill="var(--lime)" opacity="0.24"/>`;
-        markup += `<path d="M0 0 L-5.5 -8 A6.5 6.5 0 1 1 5.5 -8 Z" fill="var(--lime)"/>`;
-        markup += `<circle cx="0" cy="-11" r="2.4" fill="var(--paper)"/>`;
+        markup += `<circle cx="0" cy="0" r="10" fill="var(--field-lime)" opacity="0.24"/>`;
+        markup += `<path d="M0 0 L-5.5 -8 A6.5 6.5 0 1 1 5.5 -8 Z" fill="var(--field-lime)"/>`;
+        markup += `<circle cx="0" cy="-11" r="2.4" fill="var(--field)"/>`;
         markup += `<g data-wp-offset="1" transform="translate(0 ${(-68 * sceneScale).toFixed(1)}) scale(${sc})"><g class="wp-art" stroke-linecap="round" stroke-linejoin="round" stroke="var(--lime)" fill="none">`;
         // Top: Windows VM window with 4-pane glyph + CI bar
         markup += `<g transform="translate(0 -24)">`;
-        markup += `<rect x="-32" y="-14" width="64" height="27" rx="4" fill="var(--paper)" stroke-width="1.5"/>`;
+        markup += `<rect x="-32" y="-14" width="64" height="27" rx="4" fill="var(--field-sheet)" stroke-width="1.5"/>`;
         markup += `<line x1="-32" y1="-6" x2="32" y2="-6" stroke-width="1" opacity="0.5"/>`;
         markup += `<text x="-26" y="-8.5" font-family="var(--font-mono)" font-size="5.5" font-weight="700" fill="var(--lime)" stroke="none">Windows VM · CI</text>`;
         markup += `<rect x="-26" y="-1" width="9" height="9" rx="1" stroke-width="1.1" opacity="0.85"/>`;
@@ -360,31 +355,31 @@ export function initCareerTerrain(still, html) {
         markup += `<g transform="translate(25 3.2)"><circle class="tr-ci-pass" cx="0" cy="0" r="2.6" fill="var(--pass)" stroke="none"/></g>`;
         markup += `</g>`;
         // Middle: GPU to VM link
-        markup += `<line x1="-34" y1="-5" x2="34" y2="-5" stroke-width="1.1" stroke-dasharray="3 2.5" opacity="0.55"/>`;
-        markup += `<line x1="0" y1="6" x2="0" y2="-11" stroke="var(--accent)" stroke-width="1.3" opacity="0.45"/>`;
-        markup += `<circle class="tr-gpu-pkt" cx="0" cy="0" r="2.4" fill="var(--accent)" stroke="none"/>`;
-        markup += `<circle class="tr-gpu-pkt-2" cx="0" cy="0" r="2.2" fill="var(--lime)" stroke="none"/>`;
+        markup += `<line x1="-34" y1="-5" x2="34" y2="-5" stroke="var(--field-lime)" stroke-width="1.1" stroke-dasharray="3 2.5" opacity="0.65"/>`;
+        markup += `<line x1="0" y1="6" x2="0" y2="-11" stroke="var(--field-em)" stroke-width="1.3" opacity="0.55"/>`;
+        markup += `<circle class="tr-gpu-pkt" cx="0" cy="0" r="2.4" fill="var(--field-em)" stroke="none"/>`;
+        markup += `<circle class="tr-gpu-pkt-2" cx="0" cy="0" r="2.2" fill="var(--field-lime)" stroke="none"/>`;
         // Bottom: Dual-fan GPU silhouette
         markup += `<g transform="translate(0 16)">`;
-        markup += `<rect x="-36" y="-12" width="72" height="24" rx="4" fill="var(--paper)" stroke-width="1.6"/>`;
+        markup += `<rect x="-36" y="-12" width="72" height="24" rx="4" fill="var(--field-sheet)" stroke-width="1.6"/>`;
         markup += `<path d="M-36 -7 H-40 V8 H-36 M-24 12 V16 H-8 V12 M-2 12 V16 H14 V12" stroke-width="1.3"/>`;
         markup += `<g transform="translate(-18 0)"><g class="tr-spin"><circle cx="0" cy="0" r="7.5" stroke-width="1.3"/><path d="M-6 0 H6 M0 -6 V6" stroke-width="1.5"/><circle cx="0" cy="-4.5" r="1.4" fill="var(--lime)" stroke="none"/></g></g>`;
         markup += `<g transform="translate(8 0)"><g class="tr-spin"><circle cx="0" cy="0" r="7.5" stroke-width="1.3"/><path d="M-6 0 H6 M0 -6 V6" stroke-width="1.5"/><circle cx="0" cy="-4.5" r="1.4" fill="var(--lime)" stroke="none"/></g></g>`;
         markup += `<text x="27" y="2.5" text-anchor="middle" font-family="var(--font-mono)" font-size="6.5" font-weight="700" fill="var(--lime)" stroke="none">GPU</text>`;
         markup += `</g>`;
-        markup += `<rect x="-54" y="34" width="108" height="14" rx="7" fill="var(--paper)" fill-opacity="0.9" stroke="var(--lime)" stroke-width="1" stroke-opacity="0.45"/>`;
+        markup += `<rect x="-54" y="34" width="108" height="14" rx="7" fill="var(--field-sheet)" fill-opacity="0.96" stroke="var(--lime)" stroke-width="1" stroke-opacity="0.45"/>`;
         markup += `<text x="0" y="43.5" text-anchor="middle" font-family="var(--font-mono)" font-size="7.5" font-weight="600" fill="var(--lime)" stroke="none">GPU · K8s · Win VM</text>`;
         markup += `</g></g></g>`;
 
         // 3) STONY BROOK (u=0.85, v=0.44): 3D Head Mesh + Neural/VLM Attention + RV64IMA Clock Wave
-        markup += `<g class="wp-scene" data-wp-scene="2" style="--wc:var(--accent)" transform="translate(${pts[2].x.toFixed(1)} ${pts[2].y.toFixed(1)})">`;
+        markup += `<g class="wp-scene" data-wp-scene="2" style="--wc:var(--field-em)" transform="translate(${pts[2].x.toFixed(1)} ${pts[2].y.toFixed(1)})">`;
         markup += `<circle class="wp-beacon" cx="0" cy="0" r="10"/>`;
-        markup += `<circle cx="0" cy="0" r="10" fill="var(--accent)" opacity="0.26"/>`;
-        markup += `<path d="M0 0 L-5.5 -8 A6.5 6.5 0 1 1 5.5 -8 Z" fill="var(--accent)"/>`;
-        markup += `<circle cx="0" cy="-11" r="2.4" fill="var(--paper)"/>`;
+        markup += `<circle cx="0" cy="0" r="10" fill="var(--field-em)" opacity="0.26"/>`;
+        markup += `<path d="M0 0 L-5.5 -8 A6.5 6.5 0 1 1 5.5 -8 Z" fill="var(--field-em)"/>`;
+        markup += `<circle cx="0" cy="-11" r="2.4" fill="var(--field)"/>`;
         markup += `<g data-wp-offset="2" transform="translate(${(sbuDx * sceneScale).toFixed(1)} ${(-64 * sceneScale).toFixed(1)}) scale(${sc})"><g class="wp-art" stroke-linecap="round" stroke-linejoin="round">`;
         // Opened research box: 3D Mesh (left) | Neural Net (center) | RISC-V Wave (right)
-        markup += `<rect x="-44" y="2" width="88" height="36" rx="4.5" fill="var(--paper)" stroke="var(--accent)" stroke-width="1.6"/>`;
+        markup += `<rect x="-44" y="2" width="88" height="36" rx="4.5" fill="var(--field-sheet)" stroke="var(--accent)" stroke-width="1.6"/>`;
         markup += `<line x1="-16" y1="2" x2="-16" y2="38" stroke="var(--accent)" stroke-width="0.9" opacity="0.32"/>`;
         markup += `<line x1="18" y1="2" x2="18" y2="38" stroke="var(--accent)" stroke-width="0.9" opacity="0.32"/>`;
         // Left tile: 3D GNM head wireframe
@@ -401,18 +396,18 @@ export function initCareerTerrain(still, html) {
         markup += `<circle cx="-10" cy="12" r="2" fill="var(--ink)" opacity="0.8"/><circle cx="-10" cy="25" r="2" fill="var(--ink)" opacity="0.8"/>`;
         markup += `<circle cx="1" cy="9" r="2" fill="var(--accent)"/><circle cx="1" cy="19" r="2" fill="var(--accent)"/><circle cx="1" cy="28" r="2" fill="var(--accent)"/>`;
         markup += `<circle cx="12" cy="13" r="2" fill="var(--accent)"/><circle cx="12" cy="26" r="2" fill="var(--accent)"/>`;
-        markup += `<circle class="tr-nn-1" cx="-12" cy="12" r="2.2" fill="var(--paper)" stroke="var(--accent)" stroke-width="1.1"/>`;
-        markup += `<circle class="tr-nn-2" cx="-12" cy="25" r="2.2" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.1"/>`;
+        markup += `<circle class="tr-nn-1" cx="-12" cy="12" r="2.2" fill="var(--field-sheet)" stroke="var(--accent)" stroke-width="1.1"/>`;
+        markup += `<circle class="tr-nn-2" cx="-12" cy="25" r="2.2" fill="var(--field-sheet)" stroke="var(--ink)" stroke-width="1.1"/>`;
         markup += `<line class="tr-scan-line" x1="-38" y1="6" x2="14" y2="6" stroke="var(--accent)" stroke-width="1.4" opacity="0.85"/>`;
         // Right tile: RV64IMA clock & pipeline wave
         markup += `<path d="M22 20 V11 H27 V20 H32 V11 H37 V20 H41" fill="none" stroke="var(--accent)" stroke-width="1.3"/>`;
         markup += `<text x="31" y="33" text-anchor="middle" font-family="var(--font-mono)" font-size="5.2" font-weight="700" fill="var(--accent)">RV64</text>`;
         // Floating lid + orbital ring + sparks
-        markup += `<path class="tr-bob" d="M-36 -8 L0 -18 L36 -8 L0 1 Z" fill="var(--paper)" stroke="var(--accent)" stroke-width="1.4"/>`;
-        markup += `<g transform="translate(0 -11)"><g class="tr-orbit"><circle cx="0" cy="0" r="18" stroke="var(--accent)" stroke-width="1.1" stroke-dasharray="4 5" fill="none" opacity="0.7"/><circle cx="18" cy="0" r="2.2" fill="var(--accent)"/><circle cx="-18" cy="0" r="2.2" fill="var(--ink)" opacity="0.75"/></g></g>`;
-        markup += `<rect class="tr-spark" x="-18" y="-21" width="5.5" height="5.5" rx="1" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.2"/>`;
-        markup += `<polygon class="tr-spark tr-spark-2" points="12,-24 17.5,-18.5 12,-13 6.5,-18.5" fill="var(--paper)" stroke="var(--accent)" stroke-width="1.2"/>`;
-        markup += `<rect x="-56" y="43" width="112" height="14" rx="7" fill="var(--paper)" fill-opacity="0.9" stroke="var(--accent)" stroke-width="1" stroke-opacity="0.45"/>`;
+        markup += `<path class="tr-bob" d="M-36 -8 L0 -18 L36 -8 L0 1 Z" fill="var(--field-sheet)" stroke="var(--field-em)" stroke-width="1.4"/>`;
+        markup += `<g transform="translate(0 -11)"><g class="tr-orbit"><circle cx="0" cy="0" r="18" stroke="var(--field-em)" stroke-width="1.1" stroke-dasharray="4 5" fill="none" opacity="0.7"/><circle cx="18" cy="0" r="2.2" fill="var(--field-em)"/><circle cx="-18" cy="0" r="2.2" fill="var(--on-field)" opacity="0.75"/></g></g>`;
+        markup += `<rect class="tr-spark" x="-18" y="-21" width="5.5" height="5.5" rx="1" fill="var(--field-sheet)" stroke="var(--on-field)" stroke-width="1.2"/>`;
+        markup += `<polygon class="tr-spark tr-spark-2" points="12,-24 17.5,-18.5 12,-13 6.5,-18.5" fill="var(--field-sheet)" stroke="var(--field-em)" stroke-width="1.2"/>`;
+        markup += `<rect x="-56" y="43" width="112" height="14" rx="7" fill="var(--field-sheet)" fill-opacity="0.96" stroke="var(--accent)" stroke-width="1" stroke-opacity="0.45"/>`;
         markup += `<text x="0" y="52.5" text-anchor="middle" font-family="var(--font-mono)" font-size="7.5" font-weight="600" fill="var(--accent)">3D Mesh · VLM · RISC-V</text>`;
         markup += `</g></g></g>`;
 

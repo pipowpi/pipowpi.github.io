@@ -7,7 +7,7 @@ const html = document.documentElement;
 // which is remembered in localStorage.
 function setTheme(next) {
   html.setAttribute('data-theme', next);
-  document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute('content', next === 'dark' ? '#0A0A0B' : '#F7F6F3'));
+  document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute('content', next === 'dark' ? '#0C1210' : '#FBFBF9'));
   syncThemeButtons();
 }
 function savedTheme() {

@@ -52,7 +52,7 @@ function HeadMeshViewer({ p }) {
       data-head-viewer
       data-flame-url={href('assets/meshes/flame.bin')}
       data-gnm-url={href('assets/meshes/gnm.bin')}
-      className="head-viewer-stage overflow-hidden rounded-xl border border-rule bg-paper"
+      className="head-viewer-stage overflow-hidden rounded-xl border border-rule bg-sheet"
     >
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-rule px-4 py-2.5 font-mono text-caption">
         <span className="font-medium text-ink">Why swap the mesh? Template topology</span>
@@ -94,19 +94,19 @@ function MemoryEnvelopeScrubber({ p, showOverview = true }) {
   return (
     <div className="flex flex-col gap-5">
       {showOverview && (
-        <div className="rounded-xl border border-rule bg-paper p-4 md:p-5">
+        <div className="rounded-xl border border-rule bg-sheet p-4 md:p-5">
           <p className="mb-3 font-mono text-caption text-lead">How cross-modal verification works</p>
           <LectureScribeVisual />
         </div>
       )}
 
-      <figure data-mem-scrubber className="overflow-hidden rounded-xl border border-rule bg-paper">
+      <figure data-mem-scrubber className="overflow-hidden rounded-xl border border-rule bg-sheet">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-rule px-4 py-2.5 font-mono text-caption">
           <span className="font-medium text-ink">Stage-isolated execution</span>
           <span className="text-lead">32 GB unified memory ceiling</span>
         </div>
 
-        <div className="border-b border-rule/70 bg-sheet/40 px-4 py-3.5 md:px-5">
+        <div className="border-b border-rule/70 bg-well px-4 py-3.5 md:px-5">
           <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-caption">
             <span className="text-ink">Resident: <strong className="font-medium text-accent" data-mem-resident>{firstMem.resident}</strong></span>
             <span className="text-lead" data-mem-disk>{firstMem.disk}</span>
@@ -128,7 +128,7 @@ function MemoryEnvelopeScrubber({ p, showOverview = true }) {
                   data-mem-res={env.resident}
                   data-mem-dsk={env.disk}
                   aria-pressed={idx === 0 ? 'true' : 'false'}
-                  className="mem-stage-btn flex w-full flex-col justify-between rounded-md border border-rule bg-sheet/65 p-3.5 text-left font-mono text-caption"
+                  className="mem-stage-btn flex w-full flex-col justify-between rounded-md border border-rule bg-well p-3.5 text-left font-mono text-caption"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
@@ -171,7 +171,7 @@ function ProjectSheet({ p }) {
       </div>
 
       {p.glance && (
-        <dl className="grid grid-cols-1 gap-4 rounded-xl border border-rule bg-paper p-4 sm:grid-cols-2 lg:grid-cols-4">
+        <dl className="grid grid-cols-1 gap-4 rounded-xl border border-rule bg-sheet p-4 sm:grid-cols-2 lg:grid-cols-4">
           {p.glance.map(([k, v]) => (
             <div key={k} className="flex flex-col gap-1 border-t border-rule pt-3 first:border-t-0 first:pt-0 sm:border-l sm:border-t-0 sm:pl-4 sm:pt-0 sm:first:border-l-0 sm:first:pl-0">
               <dt className="font-mono text-caption text-accent">{k}</dt>
@@ -224,7 +224,7 @@ function ProjectSheet({ p }) {
       )}
 
       {p.plannedNotes && (
-        <dl className="grid grid-cols-1 gap-4 rounded-xl border border-rule bg-paper p-4 sm:grid-cols-3">
+        <dl className="grid grid-cols-1 gap-4 rounded-xl border border-rule bg-sheet p-4 sm:grid-cols-3">
           {p.plannedNotes.map(([k, v]) => (
             <div key={k} className="flex flex-col gap-1 border-t border-rule pt-3 first:border-t-0 first:pt-0 sm:border-l sm:border-t-0 sm:pl-4 sm:pt-0 sm:first:border-l-0 sm:first:pl-0">
               <dt className="font-mono text-caption text-accent">{k}</dt>

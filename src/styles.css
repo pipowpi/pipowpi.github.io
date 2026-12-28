@@ -12,101 +12,136 @@
 /* Baumans draws V like a U (RISC-V read as RISC-U), so V falls through to the next font in the stack. */
 /* Display uses self-hosted Plus Jakarta Sans (600) with optical tracking; editorial accents use native serif italic. */
 
-/* "Graphite" palette: cool charcoal with amber as the one action color, plus four stage colors
-   (pink, teal, coral, lime) that tell career stages and projects apart. Dark is the default;
-   light is opt-in from the toggle. See design-system/gopi-portfolio/MASTER.md. */
+/* "Chalkboard premium" palette: deep graphite room with a board-green hero and chalk-yellow accent
+   in dark mode; crisp whiteboard paper with a marker-blue hero field in light mode. Two main colours
+   plus neutral almost everywhere, with four stage colours reserved for timelines and charts. */
 :root,
 [data-theme="dark"] {
-  --paper: #0A0A0B;      /* Deep Obsidian */
-  --sheet: #131417;      /* Quiet Card Surface */
-  --ink: #F5F5F4;
-  --lead: #B8BAC0;       /* Lifted for crisp small-text legibility on dark surfaces */
-  --rule: #222328;
-  --rule-strong: #32343C;
-  --accent: #F5A623;     /* Studio Amber: actions, links, focus */
-  --on-accent: #140E02;
-  --wash: #231D13;
-  --pass: #8BD17C;       /* Build passed */
-  --run: #F5A623;
-  --queue: #A3A6AE;
-  --pink: #FF8FB1;       /* Stage colors (timeline & stack only) */
-  --teal: #38C9B0;
-  --coral: #FF6B57;
-  --lime: #C3E26B;
-  --term-bg: #08090B;
-  --term-ink: #F5F5F4;
-  --term-dim: #B4B6BC;
-  --term-run: #F5A623;
-  --header: rgba(10, 10, 11, 0.82);
+  --paper: #0C1210;      /* Deep graphite-green room */
+  --sheet: #141C19;      /* Quiet card surface */
+  --well: #101714;
+  --ink: #F2F1EA;        /* Chalk white */
+  --lead: #B3BDB7;
+  --rule: #24302B;
+  --rule-strong: #34433D;
+  --accent: #F5D547;     /* Chalk yellow: links, focus, primary buttons */
+  --on-accent: #1A1A10;
+  --accent-2: #F2A7BC;   /* Chalk pink: sparing highlights only */
+  --wash: #1B2520;
+  --pass: #8FD49A;
+  --run: #F5D547;
+  --queue: #98A59E;
+  /* Home hero field (board-green chalkboard) */
+  --field: #173B2F;
+  --on-field: #F4F2EA;
+  --field-em: #F5D547;
+  --field-btn: #F5D547;
+  --field-btn-on: #173B2F;
+  --field-sheet: #0F2920;
+  --field-pink: #F2A7BC;
+  --field-teal: #8EC5E8;
+  --field-lime: #A8D98A;
+  /* Stage colours (career timeline and charts only) */
+  --pink: #F2A7BC;
+  --teal: #8EC5E8;
+  --coral: #F5D547;
+  --lime: #A8D98A;
+  /* Terminal, header & surfaces */
+  --term-bg: #080D0B;
+  --term-ink: #F2F1EA;
+  --term-dim: #A6B2AC;
+  --term-run: #F5D547;
+  --header: rgba(12, 18, 16, 0.88);
   --wash-o: 14%;
   --tint-mix: 14%;
-  --well: #0E0F12;
-  --well-shade: rgb(0 0 0 / 0.42);
+  --well-shade: rgb(0 0 0 / 0.44);
   --mt-dim: 72%;
-  /* Project scenes: teal, lime and coral at one OKLCH lightness and chroma (bg L 0.215), so no scene outweighs another. */
-  --scene-teal-bg: #081E19; --scene-teal-ink: #E5F2EE; --scene-teal-lead: #B8D0CA; --scene-teal-kicker: #69DCC5; --scene-teal-rule: #213833; --scene-teal-panel: #112823;
-  --scene-coral-bg: #261411; --scene-coral-ink: #F8EBE9; --scene-coral-lead: #D8C2BD; --scene-coral-kicker: #FFA99A; --scene-coral-rule: #412D2A; --scene-coral-panel: #301D1A;
-  --scene-lime-bg: #171C0B; --scene-lime-ink: #EDF0E5; --scene-lime-lead: #C6CDB9; --scene-lime-kicker: #B8D07D; --scene-lime-rule: #303524; --scene-lime-panel: #202515;
-  --scene-link: #F5A623;
+  /* Home project scenes: chalk blue (teal), chalk pink (coral) and chalk green (lime) at OKLCH bg L ~0.215. */
+  --scene-teal-bg: #101D26; --scene-teal-ink: #EDF4F8; --scene-teal-lead: #B5C8D4; --scene-teal-kicker: #8EC5E8; --scene-teal-rule: #243845; --scene-teal-panel: #172732;
+  --scene-coral-bg: #25151C; --scene-coral-ink: #F8EFF2; --scene-coral-lead: #D4B9C3; --scene-coral-kicker: #F2A7BC; --scene-coral-rule: #3E2832; --scene-coral-panel: #301D26;
+  --scene-lime-bg: #142116; --scene-lime-ink: #EEF5EE; --scene-lime-lead: #B8CBB9; --scene-lime-kicker: #A8D98A; --scene-lime-rule: #283C2B; --scene-lime-panel: #1B2C1E;
+  --scene-link: #F5D547;
   color-scheme: dark;
 }
 [data-theme="light"] {
-  --paper: #F7F6F3;      /* Warm Alabaster */
+  --paper: #FBFBF9;      /* Crisp whiteboard paper */
   --sheet: #FFFFFF;
-  --ink: #141413;
-  --lead: #575652;
-  --rule: #E5E3DD;
-  --rule-strong: #CFCBC2;
-  --accent: #9A4306;     /* Rich Burnt Amber (WCAG AA >= 4.8:1 on paper, well, and wash) */
+  --well: #F2F3F0;
+  --ink: #111520;
+  --lead: #4E5563;
+  --rule: #E6E7EA;
+  --rule-strong: #CDD0D6;
+  --accent: #1B3A9E;     /* Marker blue: links, focus, primary buttons */
   --on-accent: #FFFFFF;
-  --wash: #F6ECE0;
-  --pass: #2F7A2B;
-  --run: #9A4306;
-  --queue: #66686D;
-  --pink: #B8285F;
-  --teal: #0B7A6A;
-  --coral: #B3321E;
-  --lime: #4E680C;
-  --term-bg: #141413;
-  --term-ink: #F5F5F4;
-  --term-dim: #A2A3A0;
-  --term-run: #F5A623;
-  --header: rgba(247, 246, 243, 0.84);
+  --accent-2: #D3312A;   /* Marker red: sparing highlights only */
+  --wash: #EDF1FA;
+  --pass: #1E7A3C;
+  --run: #1B3A9E;
+  --queue: #5A6270;
+  /* Home hero field (bold marker blue) */
+  --field: #1B3A9E;
+  --on-field: #FFFFFF;
+  --field-em: #FFD84D;
+  --field-btn: #FFD84D;
+  --field-btn-on: #14286E;
+  --field-sheet: #FFFFFF;
+  --field-pink: #FF9E99;
+  --field-teal: #93C5FD;
+  --field-lime: #86EFAC;
+  /* Stage colours (career timeline and charts only) */
+  --pink: #D3312A;
+  --teal: #1B3A9E;
+  --coral: #6B3FA0;
+  --lime: #1E7A3C;
+  /* Terminal, header & surfaces */
+  --term-bg: #111520;
+  --term-ink: #F2F1EA;
+  --term-dim: #9FA6B5;
+  --term-run: #FFD84D;
+  --header: rgba(251, 251, 249, 0.88);
   --wash-o: 11%;
   --tint-mix: 8%;
-  --well: #EFECE6;
-  --well-shade: rgb(20 20 19 / 0.06);
+  --well-shade: rgb(17 21 32 / 0.06);
   --mt-dim: 62%;
-  /* Project scenes: teal, lime and coral at one OKLCH lightness and chroma (bg L 0.955), so no scene outweighs another. */
-  --scene-teal-bg: #E4F4F0; --scene-teal-ink: #0C2722; --scene-teal-lead: #435F58; --scene-teal-kicker: #006C5B; --scene-teal-rule: #C4DED7; --scene-teal-panel: #F3FCFA;
-  --scene-coral-bg: #FCECE9; --scene-coral-ink: #301B17; --scene-coral-lead: #6A514C; --scene-coral-kicker: #8A4338; --scene-coral-rule: #EBD1CC; --scene-coral-panel: #FFF8F6;
-  --scene-lime-bg: #EEF2E5; --scene-lime-ink: #1F2411; --scene-lime-lead: #555B46; --scene-lime-kicker: #526318; --scene-lime-rule: #D4DBC5; --scene-lime-panel: #F9FBF4;
-  --scene-link: #9C4508;
+  /* Home project scenes: marker blue (teal), marker red (coral) and marker green (lime) at OKLCH bg L ~0.955. */
+  --scene-teal-bg: #ECF1FA; --scene-teal-ink: #111B36; --scene-teal-lead: #424E6B; --scene-teal-kicker: #1B3A9E; --scene-teal-rule: #CDD7EC; --scene-teal-panel: #F7F9FD;
+  --scene-coral-bg: #FAEEED; --scene-coral-ink: #331312; --scene-coral-lead: #694644; --scene-coral-kicker: #B62620; --scene-coral-rule: #ECCFCC; --scene-coral-panel: #FDF7F7;
+  --scene-lime-bg: #ECF5EE; --scene-lime-ink: #12291A; --scene-lime-lead: #415948; --scene-lime-kicker: #1A6E36; --scene-lime-rule: #CCE0D1; --scene-lime-panel: #F6FBF7;
+  --scene-link: #1B3A9E;
   color-scheme: light;
 }
 
-/* Motion tokens: durations and easing shared by every transition and animation (same in both themes). */
+/* Motion tokens & fine paper grain (shared by both themes). */
 :root {
   --ease-out: cubic-bezier(.2, .7, .3, 1);
   --ease-in-out: cubic-bezier(.45, 0, .3, 1);
   --duration-fast: 150ms;
   --duration-base: 300ms;
   --duration-slow: 600ms;
+  --noise: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .06 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
 
 @theme inline {
   --color-paper: var(--paper);
   --color-sheet: var(--sheet);
+  --color-well: var(--well);
   --color-ink: var(--ink);
   --color-lead: var(--lead);
   --color-rule: var(--rule);
   --color-rule-strong: var(--rule-strong);
   --color-accent: var(--accent);
   --color-on-accent: var(--on-accent);
+  --color-accent-2: var(--accent-2);
   --color-wash: var(--wash);
   --color-pass: var(--pass);
   --color-run: var(--run);
   --color-queue: var(--queue);
+  --color-field: var(--field);
+  --color-on-field: var(--on-field);
+  --color-field-em: var(--field-em);
+  --color-field-btn: var(--field-btn);
+  --color-field-btn-on: var(--field-btn-on);
+  --color-field-sheet: var(--field-sheet);
   --color-pink: var(--pink);
   --color-teal: var(--teal);
   --color-coral: var(--coral);
@@ -142,7 +177,7 @@
 
 @layer base {
   /* scroll-padding keeps anchors and keyboard focus clear of the sticky header. */
-  html { background: var(--paper); accent-color: var(--accent); scrollbar-color: var(--rule-strong) var(--paper); caret-color: var(--accent); scroll-padding-top: 80px; font-synthesis: none; -webkit-tap-highlight-color: color-mix(in srgb, var(--accent) 18%, transparent); }
+  html { background-color: var(--paper); background-image: var(--noise); accent-color: var(--accent); scrollbar-color: var(--rule-strong) var(--paper); caret-color: var(--accent); scroll-padding-top: 80px; font-synthesis: none; -webkit-tap-highlight-color: color-mix(in srgb, var(--accent) 18%, transparent); }
   html, [data-theme="dark"] { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
   [data-theme="light"] { -webkit-font-smoothing: auto; -moz-osx-font-smoothing: auto; }
   @media (pointer: fine) { html { overscroll-behavior: none; } }
@@ -165,9 +200,53 @@
   /* A Home project scene: a full-width band tinted from its project's hue. It re-points the site tokens,
      so the visuals inside (chart, trace, diagrams) take the scene's colors in both themes. */
   .scene {
-    background: var(--s-bg); color: var(--s-ink); border-block: 1px solid var(--s-rule);
+    background-color: var(--s-bg); background-image: var(--noise); color: var(--s-ink); border-block: 1px solid var(--s-rule);
     --ink: var(--s-ink); --lead: var(--s-lead); --rule: var(--s-rule); --rule-strong: color-mix(in srgb, var(--s-lead) 45%, var(--s-rule));
-    --sheet: var(--s-panel); --accent: var(--scene-link);
+    --sheet: var(--s-panel); --paper: var(--s-panel); --well: var(--s-bg); --accent: var(--scene-link);
+  }
+  .band-well {
+    background-color: var(--well); background-image: var(--noise);
+  }
+  .band-board {
+    background-color: color-mix(in srgb, var(--field) 42%, var(--paper));
+    background-image: var(--noise);
+  }
+  [data-theme="light"] .band-board {
+    background-color: color-mix(in srgb, var(--field) 6%, var(--paper));
+  }
+  /* Compact Chalkboard masthead band (Work & About): carries the same --field identity as Home
+     while remapping ink/lead/accent/stage tokens so everything stays WCAG AA on the board. */
+  .field-band {
+    background-color: var(--field);
+    background-image: var(--noise);
+    color: var(--on-field);
+    border-bottom: 1px solid var(--rule);
+    --ink: var(--on-field);
+    --lead: color-mix(in srgb, var(--on-field) 84%, var(--field));
+    --accent: var(--field-em);
+    --rule: color-mix(in srgb, var(--on-field) 22%, transparent);
+    --rule-strong: color-mix(in srgb, var(--on-field) 38%, transparent);
+    --sheet: var(--field-sheet);
+    --pink: var(--field-pink);
+    --teal: var(--field-teal);
+    --coral: var(--field-em);
+    --lime: var(--field-lime);
+  }
+  .field-band :focus-visible { outline-color: var(--field-em); }
+  .field-band-card {
+    background: var(--field-sheet);
+    border-color: color-mix(in srgb, var(--on-field) 18%, transparent);
+    --ink: #F2F1EA;
+    --lead: #B3BDB7;
+    --rule: #24302B;
+    --accent: #F5D547;
+  }
+  [data-theme="light"] .field-band-card {
+    border-color: color-mix(in srgb, #111520 12%, transparent);
+    --ink: #111520;
+    --lead: #4E5563;
+    --rule: #E6E7EA;
+    --accent: #1B3A9E;
   }
   .scene + .scene { border-top: 0; }
   .scene[data-hue="teal"] { --s-bg: var(--scene-teal-bg); --s-ink: var(--scene-teal-ink); --s-lead: var(--scene-teal-lead); --s-kicker: var(--scene-teal-kicker); --s-rule: var(--scene-teal-rule); --s-panel: var(--scene-teal-panel); }
@@ -250,38 +329,44 @@
   [data-motion=off] .replay { display: none; }
 
   .read-progress { position: fixed; top: env(safe-area-inset-top, 0px); left: 0; right: 0; height: 3px; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); z-index: 40; }
-  /* Quiet editorial surface: pure --paper on reading pages; subtle top vignette on Home only behind the 3D terrain. */
+  /* Quiet editorial surface: paper grain only, zero competing glows or radial vignettes. */
   body { position: relative; }
   .backdrop-fallback { position: fixed; inset: 0; z-index: -2; pointer-events: none; background: transparent; }
-  .backdrop-fallback[data-page="home"] { background-image: radial-gradient(72% 48% at 62% 14%, color-mix(in srgb, var(--ink) 4%, transparent), transparent 70%); }
-  /* True 3D WebGL2 Career Terrain Hero (Hero.jsx, terrain.js): floats cleanly over backdrop-fallback. */
-  .hero-stage { background: transparent; contain: layout paint; }
-  .hero-fade { background: linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--paper) 38%, transparent) 100%); }
-  .terrain-trail-glow { fill: none; stroke: url(#terrain-trail-grad); stroke-width: 9; stroke-linecap: round; opacity: 0.24; }
+  /* True 3D WebGL2 Career Terrain Hero (Hero.jsx, terrain.js): full-width --field with fine paper grain. */
+  .hero-stage { background-color: var(--field); background-image: var(--noise); color: var(--on-field); border-bottom: 1px solid var(--rule); contain: layout paint; }
+  .hero-stage :focus-visible { outline-color: var(--field-em); }
+  .hero-muted { color: color-mix(in srgb, var(--on-field) 82%, var(--field)); }
+  .hero-btn-primary { background: var(--field-btn); color: var(--field-btn-on); border-color: var(--field-btn); }
+  .hero-btn-primary:hover { filter: brightness(1.04); }
+  .hero-btn-secondary { background: transparent; color: var(--on-field); border-color: color-mix(in srgb, var(--on-field) 42%, transparent); }
+  .hero-btn-secondary:hover { border-color: var(--field-em); color: var(--field-em); }
+  .hero-card { background: var(--field-sheet); border: 1px solid color-mix(in srgb, var(--on-field) 18%, transparent); color: var(--ink); }
+  [data-theme="light"] .hero-card { border-color: color-mix(in srgb, var(--ink) 12%, transparent); }
+  .hero-dock { border-top: 1px solid color-mix(in srgb, var(--on-field) 22%, transparent); color: color-mix(in srgb, var(--on-field) 82%, var(--field)); }
+  .terrain-trail-glow { fill: none; stroke: url(#terrain-trail-grad); stroke-width: 8; stroke-linecap: round; opacity: 0.2; }
   .terrain-trail-core { fill: none; stroke: url(#terrain-trail-grad); stroke-width: 2.6; stroke-linecap: round; opacity: 0.96; }
-  .terrain-trail-comet { fill: none; stroke: var(--ink); stroke-width: 3.2; stroke-linecap: round; stroke-dasharray: 18 900; animation: trailComet 5.4s linear infinite; opacity: 0.9; }
-  .terrain-trail-flight { fill: none; stroke: var(--accent); stroke-width: 1.9; stroke-dasharray: 4 5; opacity: 0.78; }
-  .terrain-trail-future { fill: none; stroke: var(--ink); stroke-width: 1.3; stroke-dasharray: 2 6; opacity: 0.25; }
+  .terrain-trail-comet { fill: none; stroke: var(--on-field); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 18 900; animation: trailComet 5.4s linear infinite; opacity: 0.9; }
+  .terrain-trail-flight { fill: none; stroke: var(--field-em); stroke-width: 1.9; stroke-dasharray: 4 5; opacity: 0.85; }
+  .terrain-trail-future { fill: none; stroke: var(--on-field); stroke-width: 1.3; stroke-dasharray: 2 6; opacity: 0.34; }
   @keyframes trailComet { from { stroke-dashoffset: 918; } to { stroke-dashoffset: 0; } }
-  .hero-pin { left: 0; top: 0; max-width: 280px; text-decoration: none; text-shadow: 0 1px 8px var(--paper); transition: opacity .45s var(--ease-out); }
-  .hero-pin-inner-right { display: block; transform: translate(14px, 12px); padding: 7px 11px; border-left: 2px solid color-mix(in srgb, var(--wc) 48%, transparent); border-radius: 7px; background: color-mix(in srgb, var(--paper) 88%, transparent); transition: background-color .4s var(--ease-out), border-color .4s var(--ease-out), transform .4s var(--ease-out), box-shadow .4s var(--ease-out); }
-  .hero-pin-inner-left { display: block; transform: translate(calc(-100% - 36px), -92%); text-align: right; padding: 7px 11px; border-right: 2px solid color-mix(in srgb, var(--wc) 48%, transparent); border-radius: 7px; background: color-mix(in srgb, var(--paper) 88%, transparent); transition: background-color .4s var(--ease-out), border-color .4s var(--ease-out), transform .4s var(--ease-out), box-shadow .4s var(--ease-out); }
+  .hero-pin { left: 0; top: 0; max-width: 280px; text-decoration: none; transition: opacity .45s var(--ease-out); }
+  .hero-pin-inner-right { display: block; transform: translate(14px, 12px); padding: 8px 12px; border: 1px solid color-mix(in srgb, var(--on-field) 16%, transparent); border-left: 3px solid var(--wc); border-radius: 7px; background: var(--field-sheet); color: var(--ink); transition: border-color .3s var(--ease-out), transform .35s var(--ease-out), box-shadow .35s var(--ease-out); }
+  .hero-pin-inner-left { display: block; transform: translate(calc(-100% - 36px), -92%); text-align: right; padding: 8px 12px; border: 1px solid color-mix(in srgb, var(--on-field) 16%, transparent); border-right: 3px solid var(--wc); border-radius: 7px; background: var(--field-sheet); color: var(--ink); transition: border-color .3s var(--ease-out), transform .35s var(--ease-out), box-shadow .35s var(--ease-out); }
   [data-theme="light"] .hero-pin-inner-right,
-  [data-theme="light"] .hero-pin-inner-left { background: color-mix(in srgb, var(--sheet) 88%, transparent); }
+  [data-theme="light"] .hero-pin-inner-left { border-color: color-mix(in srgb, var(--ink) 12%, transparent); border-left-color: var(--wc); }
+  [data-theme="light"] .hero-pin-inner-left { border-left-color: color-mix(in srgb, var(--ink) 12%, transparent); border-right-color: var(--wc); }
   .hero-pin-sub { display: none; }
   .hero-pin[data-state="active"] .hero-pin-sub,
   .hero-pin:hover .hero-pin-sub,
   .hero-pin:focus-visible .hero-pin-sub { display: block; }
-  .hero-pin[data-state="active"] .hero-pin-inner-right { border-left-color: var(--wc); background: color-mix(in srgb, var(--wc) 11%, color-mix(in srgb, var(--paper) 94%, transparent)); box-shadow: 0 10px 28px color-mix(in srgb, var(--wc) 16%, transparent); transform: translate(14px, 8px); }
-  .hero-pin[data-state="active"] .hero-pin-inner-left { border-right-color: var(--wc); background: color-mix(in srgb, var(--wc) 11%, color-mix(in srgb, var(--paper) 94%, transparent)); box-shadow: 0 10px 28px color-mix(in srgb, var(--wc) 16%, transparent); transform: translate(calc(-100% - 36px), -96%); }
-  [data-theme="light"] .hero-pin[data-state="active"] .hero-pin-inner-right,
-  [data-theme="light"] .hero-pin[data-state="active"] .hero-pin-inner-left { background: color-mix(in srgb, var(--wc) 5%, color-mix(in srgb, var(--sheet) 96%, transparent)); }
+  .hero-pin[data-state="active"] .hero-pin-inner-right { box-shadow: 0 10px 26px rgb(0 0 0 / 0.24); transform: translate(14px, 8px); }
+  .hero-pin[data-state="active"] .hero-pin-inner-left { box-shadow: 0 10px 26px rgb(0 0 0 / 0.24); transform: translate(calc(-100% - 36px), -96%); }
   .hero-pin[data-state="active"] strong { color: var(--wc); }
-  .hero-pin-arrow { display: inline-block; opacity: 0.45; transition: transform .2s var(--ease-out), opacity .2s var(--ease-out); }
+  .hero-pin-arrow { display: inline-block; opacity: 0.55; transition: transform .2s var(--ease-out), opacity .2s var(--ease-out); }
   .hero-pin:hover, .hero-pin:focus-visible { opacity: 1 !important; z-index: 10; }
   .hero-pin:hover strong, .hero-pin:focus-visible strong { color: var(--wc); }
   .hero-pin:hover .hero-pin-arrow, .hero-pin:focus-visible .hero-pin-arrow { opacity: 1; transform: translate(2px, -2px); }
-  .hero-tool { display: inline-flex; align-items: center; gap: 4.5px; padding: 2px 7px; border-radius: 5px; border: 1px solid color-mix(in srgb, var(--wc) 42%, var(--rule)); background: color-mix(in srgb, var(--wc) 10%, var(--paper)); font-family: var(--font-mono); font-size: 11px; line-height: 1.45; color: var(--ink); text-shadow: none; }
+  .hero-tool { display: inline-flex; align-items: center; gap: 4.5px; padding: 2px 7px; border-radius: 5px; border: 1px solid color-mix(in srgb, var(--on-field) 22%, transparent); background: var(--field-sheet); font-family: var(--font-mono); font-size: 11px; line-height: 1.45; color: var(--ink); text-shadow: none; }
   .hero-tool-ico { width: 12.5px; height: 12.5px; flex-shrink: 0; color: var(--wc); }
   .dock-badges { animation: pageIn .28s var(--ease-out) both; }
   /* Milestone SVG scene highlight & pulsing beacon ring when the climber arrives. */
@@ -609,7 +694,8 @@ html[data-motion=off]::view-transition-group(*), html[data-motion=off]::view-tra
     padding: 0;
     border: 1px solid var(--rule-strong);
     border-radius: 12px;
-    background: var(--paper);
+    background-color: var(--paper);
+    background-image: var(--noise);
     color: var(--ink);
     box-shadow: 0 28px 80px rgb(0 0 0 / 0.45);
     overflow: hidden;

@@ -66,12 +66,12 @@ export function ShowMeChart({ rows, compact = false, className }) {
   ];
 
   return (
-    <figure data-showme-chart data-showme-mode="all" className={cn('overflow-hidden rounded-xl border border-rule bg-paper', className)}>
+    <figure data-showme-chart data-showme-mode="all" className={cn('overflow-hidden rounded-xl border border-rule bg-sheet', className)}>
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-rule px-5 py-3.5">
         <figcaption className="text-small font-semibold text-ink">
           Grounding accuracy (G@0.5)
         </figcaption>
-        <div className="inline-flex flex-wrap items-center gap-1 rounded-md border border-rule bg-sheet p-0.5" role="group" aria-label="Highlight benchmark evaluation mode">
+        <div className="inline-flex flex-wrap items-center gap-1 rounded-md border border-rule bg-well p-0.5" role="group" aria-label="Highlight benchmark evaluation mode">
           {modes.map((m, i) => (
             <button
               key={m.id}

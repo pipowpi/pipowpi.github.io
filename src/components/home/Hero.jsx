@@ -103,10 +103,10 @@ export function Hero() {
       >
         <defs>
           <linearGradient id="terrain-trail-grad" x1="0%" y1="100%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="var(--pink)" />
-            <stop offset="32%" stopColor="var(--teal)" />
-            <stop offset="68%" stopColor="var(--lime)" />
-            <stop offset="100%" stopColor="var(--accent)" />
+            <stop offset="0%" stopColor="var(--field-pink)" />
+            <stop offset="32%" stopColor="var(--field-teal)" />
+            <stop offset="68%" stopColor="var(--field-lime)" />
+            <stop offset="100%" stopColor="var(--field-em)" />
           </linearGradient>
         </defs>
         <path data-trail-glow className="terrain-trail-glow" />
@@ -115,50 +115,48 @@ export function Hero() {
         <path data-trail-flight className="terrain-trail-flight" />
         <path data-trail-future className="terrain-trail-future" />
         <g data-flight-tag opacity="0">
-          <rect x="-26" y="-9" width="52" height="16" rx="8" fill="var(--paper)" fillOpacity="0.86" stroke="var(--accent)" strokeWidth="1" strokeOpacity="0.45" />
+          <rect x="-26" y="-9" width="52" height="16" rx="8" fill="var(--field-sheet)" fillOpacity="0.96" stroke="var(--accent)" strokeWidth="1" strokeOpacity="0.55" />
           <text x="0" y="2" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="8" fontWeight="600" fill="var(--accent)">IN → US</text>
         </g>
         <g data-trail-pins />
         {/* Articulated headphone climber (walks India stops, boards flight at NVIDIA, lands at Stony Brook) */}
         <g data-trail-climber className="climber" data-walking="false" opacity="0">
-          <g className="climber-body" stroke="var(--ink)" strokeWidth="1.9" fill="none" strokeLinecap="round" strokeLinejoin="round">
+          <g className="climber-body" stroke="var(--on-field)" strokeWidth="1.9" fill="none" strokeLinecap="round" strokeLinejoin="round">
             <g className="climber-leg climber-leg-a"><path d="M0 -8 L-4.5 1" /></g>
             <g className="climber-leg climber-leg-b"><path d="M0 -8 L4.5 1" /></g>
             <path d="M0 -18 V-8" />
             <g className="climber-arm climber-arm-a"><path d="M0 -15 L-5 -9" /></g>
             <g className="climber-arm climber-arm-b"><path d="M0 -15 L5.5 -9.5" /></g>
-            <circle cx="0" cy="-23" r="4.8" fill="var(--paper)" />
-            <path d="M-5.4 -23.5 A5.8 5.8 0 0 1 5.4 -23.5" stroke="var(--accent)" strokeWidth="2.1" />
-            <circle cx="-5.2" cy="-23" r="1.5" fill="var(--accent)" stroke="none" />
-            <circle cx="5.2" cy="-23" r="1.5" fill="var(--accent)" stroke="none" />
+            <circle cx="0" cy="-23" r="4.8" fill="var(--field)" />
+            <path d="M-5.4 -23.5 A5.8 5.8 0 0 1 5.4 -23.5" stroke="var(--field-em)" strokeWidth="2.1" />
+            <circle cx="-5.2" cy="-23" r="1.5" fill="var(--field-em)" stroke="none" />
+            <circle cx="5.2" cy="-23" r="1.5" fill="var(--field-em)" stroke="none" />
           </g>
         </g>
         {/* Airplane for the NVIDIA (India) -> Stony Brook (US) leg */}
         <g data-trail-plane className="flight-plane" opacity="0">
-          <path d="M-12 0 L-5 -2 L1 -9 L4 -9 L2 -2 L9 -1.5 L13 0 L9 1.5 L2 2 L4 9 L1 9 L-5 2 Z" fill="var(--paper)" stroke="var(--accent)" strokeWidth="1.6" strokeLinejoin="round" />
-          <path d="M-11 -3.5 L-8 -3.5 L-6.5 0 L-8 3.5 L-11 3.5 L-9.5 0 Z" fill="var(--accent)" />
+          <path d="M-12 0 L-5 -2 L1 -9 L4 -9 L2 -2 L9 -1.5 L13 0 L9 1.5 L2 2 L4 9 L1 9 L-5 2 Z" fill="var(--field)" stroke="var(--field-em)" strokeWidth="1.6" strokeLinejoin="round" />
+          <path d="M-11 -3.5 L-8 -3.5 L-6.5 0 L-8 3.5 L-11 3.5 L-9.5 0 Z" fill="var(--field-em)" />
         </g>
       </svg>
-
-      <div className="hero-fade pointer-events-none absolute inset-x-0 bottom-0 h-36" aria-hidden="true" />
 
       {/* Full-width stage anchors text cleanly to the left, giving the 3D topography ~65% of the viewport */}
       <div className="pointer-events-none relative z-20 mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-between px-6 pt-12 pb-6 md:px-10 md:pt-16 lg:px-14">
         <div className="pointer-events-auto max-w-[440px]">
           <div className="flex flex-wrap items-center gap-3">
-            <p className="text-title font-medium text-lead">{HERO.hello}</p>
-            <p className="inline-flex items-center gap-2 rounded-full border border-rule-strong bg-sheet/92 px-3 py-1 text-caption font-medium text-run">
-              <span className="ping relative inline-block size-2 rounded-full bg-run" aria-hidden="true" />
+            <p className="hero-muted text-title font-medium">{HERO.hello}</p>
+            <p className="inline-flex items-center gap-2 rounded-full border border-[color-mix(in_srgb,var(--on-field)_34%,transparent)] bg-[color-mix(in_srgb,var(--on-field)_8%,transparent)] px-3 py-1 text-caption font-medium text-field-em">
+              <span className="ping relative inline-block size-2 rounded-full bg-field-em" aria-hidden="true" />
               {SITE.availability}
             </p>
           </div>
-          <h1 className="mt-4 font-display text-h1 font-semibold leading-[1.06] tracking-[-0.032em] md:text-display">
-            {HERO.titleLead} <em className="font-script italic font-normal tracking-[-0.01em] text-accent">{HERO.titleAccent}</em>
+          <h1 className="mt-4 font-display text-h1 font-semibold leading-[1.06] tracking-[-0.032em] text-on-field md:text-display">
+            {HERO.titleLead} <em className="font-script italic font-normal tracking-[-0.01em] text-field-em">{HERO.titleAccent}</em>
           </h1>
           <div className="mt-7 flex flex-wrap items-center gap-3">
-            <Button primary href={href('work/')} data-track="hero-work">See my work</Button>
-            {RESUME && <Button href={href(RESUME)} download data-track="hero-resume"><Icon name="download" className="size-[18px]" />Resume</Button>}
-            <Button href={`mailto:${SITE.email}`} data-track="hero-email"><Icon name="mail" className="size-[18px]" />Email me</Button>
+            <Button primary href={href('work/')} data-track="hero-work" className="border-field-btn bg-field-btn text-field-btn-on hover:bg-field-btn hover:brightness-105">See my work</Button>
+            {RESUME && <Button href={href(RESUME)} download data-track="hero-resume" className="border-[color-mix(in_srgb,var(--on-field)_42%,transparent)] bg-transparent text-on-field hover:border-field-em hover:text-field-em"><Icon name="download" className="size-[18px]" />Resume</Button>}
+            <Button href={`mailto:${SITE.email}`} data-track="hero-email" className="border-[color-mix(in_srgb,var(--on-field)_42%,transparent)] bg-transparent text-on-field hover:border-field-em hover:text-field-em"><Icon name="mail" className="size-[18px]" />Email me</Button>
           </div>
         </div>
 
@@ -173,22 +171,22 @@ export function Hero() {
           >
             <defs>
               <linearGradient id="mob-ridge-grad" x1="0%" y1="100%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="var(--teal)" />
-                <stop offset="52%" stopColor="var(--lime)" />
-                <stop offset="100%" stopColor="var(--accent)" />
+                <stop offset="0%" stopColor="var(--field-teal)" />
+                <stop offset="52%" stopColor="var(--field-lime)" />
+                <stop offset="100%" stopColor="var(--field-em)" />
               </linearGradient>
             </defs>
-            <path d="M6 68 Q90 56 172 44 T354 22" stroke="var(--rule)" strokeWidth="1" strokeDasharray="3 4" />
-            <path d="M6 74 Q112 64 198 54 T354 34" stroke="var(--rule)" strokeWidth="1" opacity="0.6" />
+            <path d="M6 68 Q90 56 172 44 T354 22" stroke="var(--on-field)" strokeOpacity="0.24" strokeWidth="1" strokeDasharray="3 4" />
+            <path d="M6 74 Q112 64 198 54 T354 34" stroke="var(--on-field)" strokeOpacity="0.14" strokeWidth="1" />
             <path d="M24 58 C95 54, 130 42, 184 36 C238 30, 278 24, 332 14" stroke="url(#mob-ridge-grad)" strokeWidth="2.2" strokeLinecap="round" />
-            <circle cx="24" cy="58" r="4" fill="var(--paper)" stroke="var(--teal)" strokeWidth="2" />
-            <circle cx="184" cy="36" r="4" fill="var(--paper)" stroke="var(--lime)" strokeWidth="2" />
-            <circle cx="332" cy="14" r="4.5" fill="var(--accent)" />
-            <text x="24" y="47" fontFamily="var(--font-mono)" fontSize="9" fill="var(--teal)">Abzooba</text>
-            <text x="184" y="25" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="9" fill="var(--lime)">NVIDIA</text>
-            <text x="332" y="31" textAnchor="end" fontFamily="var(--font-mono)" fontSize="9" fill="var(--accent)">Stony Brook</text>
+            <circle cx="24" cy="58" r="4" fill="var(--field)" stroke="var(--field-teal)" strokeWidth="2" />
+            <circle cx="184" cy="36" r="4" fill="var(--field)" stroke="var(--field-lime)" strokeWidth="2" />
+            <circle cx="332" cy="14" r="4.5" fill="var(--field-em)" />
+            <text x="24" y="47" fontFamily="var(--font-mono)" fontSize="9" fill="var(--field-teal)">Abzooba</text>
+            <text x="184" y="25" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="9" fill="var(--field-lime)">NVIDIA</text>
+            <text x="332" y="31" textAnchor="end" fontFamily="var(--font-mono)" fontSize="9" fill="var(--field-em)">Stony Brook</text>
           </svg>
-          <ol className="grid grid-cols-1 gap-4 sm:grid-cols-3" aria-label="Career terrain waypoints">
+          <ol className="grid grid-cols-1 gap-3.5 sm:grid-cols-3" aria-label="Career terrain waypoints">
           {WAYPOINTS.map((wp) => (
             <li key={wp.id}>
               <a
@@ -197,7 +195,7 @@ export function Hero() {
                 data-u={wp.u}
                 data-v={wp.v}
                 style={{ '--wc': `var(--${wp.tone})` }}
-                className="block border-l-2 border-[var(--wc)] pl-3.5 transition-opacity hover:opacity-100"
+                className="hero-card block rounded-md border-l-3 border-l-[var(--wc)] px-3.5 py-3 transition-opacity hover:opacity-100"
               >
                 <span className="font-mono text-caption font-medium text-[var(--wc)]">{wp.years} · {wp.org}</span>
                 <strong className="mt-0.5 block font-sans text-body font-semibold tracking-[-0.015em] text-ink">{wp.title}</strong>
@@ -209,11 +207,11 @@ export function Hero() {
         </div>
 
         {/* Dedicated desktop bottom dock: displays active milestone's tool-stack icons cleanly with zero overlap */}
-        <div className="pointer-events-auto mt-8 hidden flex-wrap items-center justify-between gap-4 border-t border-rule/50 pt-3 font-mono text-caption text-lead lg:flex">
+        <div className="hero-dock pointer-events-auto mt-8 hidden flex-wrap items-center justify-between gap-4 pt-3 font-mono text-caption lg:flex">
           <div className="flex flex-wrap items-center gap-2.5" aria-label="Active milestone stack">
-            <Icon name="terminal" className="size-3.5 shrink-0 text-accent" />
-            <span data-terrain-era className="font-medium text-accent">{WAYPOINTS[2].years} · {WAYPOINTS[2].org}</span>
-            <span className="text-rule-strong" aria-hidden="true">/</span>
+            <Icon name="terminal" className="size-3.5 shrink-0 text-field-em" />
+            <span data-terrain-era className="font-medium text-field-em">{WAYPOINTS[2].years} · {WAYPOINTS[2].org}</span>
+            <span className="text-[color-mix(in_srgb,var(--on-field)_38%,transparent)]" aria-hidden="true">/</span>
             {WAYPOINTS.map((wp, idx) => (
               <div
                 key={wp.id}
@@ -230,7 +228,7 @@ export function Hero() {
           <button
             type="button"
             data-terrain-replay
-            className="terrain-replay-btn hidden shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-rule-strong bg-sheet/80 px-3 py-1 font-mono text-caption text-ink transition-colors hover:border-accent hover:text-accent"
+            className="terrain-replay-btn hidden shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-[color-mix(in_srgb,var(--on-field)_40%,transparent)] bg-transparent px-3 py-1 font-mono text-caption text-on-field transition-colors hover:border-field-em hover:text-field-em"
           >
             ▶ Replay climb
           </button>

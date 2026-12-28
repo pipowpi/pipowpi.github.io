@@ -11,17 +11,17 @@ const WORK_HUE = { 'rtx-ci': 'lime', xpresso: 'teal' };
 export function SelectedWork({ trackPrefix = 'selected', compact = false } = {}) {
   const href = useHref();
   return (
-    <div className="divide-y divide-rule border-y border-rule">
+    <div className={cn(compact ? 'divide-y divide-rule border-y border-rule' : 'flex flex-col gap-4')}>
       {WORK_SUMMARIES.map((c) => (
         <article
           key={c.slug}
           id={c.id}
           style={tone(WORK_HUE[c.slug] || 'accent')}
           className={cn(
-            'work-row group relative border-l-2 border-l-accent pl-5 pr-3 md:pl-6 md:pr-4',
+            'work-row group relative border-l-accent',
             compact
-              ? 'grid grid-cols-1 gap-4 py-7 md:py-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-10'
-              : 'grid grid-cols-1 gap-6 py-8 md:py-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)_auto] lg:items-center lg:gap-10',
+              ? 'grid grid-cols-1 gap-4 border-l-2 py-7 pl-5 pr-3 md:py-8 md:pl-6 md:pr-4 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-10'
+              : 'grid grid-cols-1 gap-6 rounded-xl border border-rule border-l-3 bg-sheet p-6 md:p-8 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)_auto] lg:items-center lg:gap-10',
           )}
         >
           <div className="min-w-0">
