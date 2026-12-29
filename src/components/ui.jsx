@@ -126,12 +126,15 @@ export function Section({ id, label, note, aside, wide = false, tight = false, c
 
 // Shared editorial masthead across top-level pages: mono index eyebrow above H1, Baumans H1 with Script accent,
 // and consistent top/bottom spacing so every page shares the same frame while varying its content centerpiece.
-export function PageHead({ eyebrow, title, children, aside, art }) {
+// titleAs lets a page with two layouts (phone and desktop) keep exactly one <h1> in the document.
+export function PageHead({ eyebrow, title, children, aside, art, titleAs = 'h1' }) {
+  const T = titleAs;
+  const headingProps = titleAs === 'h1' ? {} : { role: 'heading', 'aria-level': 1 };
   return (
     <header className={cn('grid grid-cols-1 gap-6 pt-8 pb-7 md:pt-10 md:pb-8', art ? 'lg:grid-cols-[minmax(0,1fr)_minmax(0,320px)] lg:items-center lg:gap-12' : 'lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end')}>
       <div>
         {eyebrow && <p className="t-kicker text-lead">{eyebrow}</p>}
-        <h1 className={cn('font-display text-h2 font-semibold leading-[1.1] tracking-[-0.028em] text-ink md:text-h1', eyebrow && 'mt-2')}>{title}</h1>
+        <T {...headingProps} className={cn('font-display text-h2 font-semibold leading-[1.1] tracking-[-0.028em] text-ink md:text-h1', eyebrow && 'mt-2')}>{title}</T>
         {children && <div className="mt-2.5 max-w-[64ch] text-body leading-relaxed text-lead">{children}</div>}
         {art && aside && <div className="mt-4">{aside}</div>}
       </div>

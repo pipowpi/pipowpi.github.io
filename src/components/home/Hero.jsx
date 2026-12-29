@@ -83,7 +83,7 @@ const WAYPOINTS = [
 export function Hero() {
   const href = useHref();
   return (
-    <section className="hero-stage relative isolate flex min-h-[calc(100svh-68px)] flex-col justify-between overflow-hidden" data-terrain-hero>
+    <section className="hero-stage relative isolate flex flex-col justify-between overflow-hidden lg:min-h-[calc(100svh-68px)]" data-terrain-hero>
       <svg className="pointer-events-none absolute size-0 overflow-hidden" aria-hidden="true">
         <defs>
           {Object.entries(TOOL_GLYPHS).map(([id, paths]) => (
@@ -198,33 +198,31 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Default visible career list: shown on mobile/tablet and as the desktop fallback until WebGL2 is ready */}
-        <div data-terrain-list className="pointer-events-auto mt-10 flex flex-col gap-5">
-          {/* Lightweight static SVG elevation contour + career ridge for mobile/tablet (zero WebGL battery cost) */}
-          <svg
-            viewBox="0 0 360 76"
-            className="block h-auto w-full lg:hidden"
-            fill="none"
-            aria-hidden="true"
-          >
-            <defs>
-              <linearGradient id="mob-ridge-grad" x1="0%" y1="100%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="var(--field-teal)" />
-                <stop offset="52%" stopColor="var(--field-lime)" />
-                <stop offset="100%" stopColor="var(--field-em)" />
-              </linearGradient>
-            </defs>
-            <path d="M6 68 Q90 56 172 44 T354 22" stroke="var(--on-field)" strokeOpacity="0.24" strokeWidth="1" strokeDasharray="3 4" />
-            <path d="M6 74 Q112 64 198 54 T354 34" stroke="var(--on-field)" strokeOpacity="0.14" strokeWidth="1" />
-            <path d="M24 58 C95 54, 130 42, 184 36 C238 30, 278 24, 332 14" stroke="url(#mob-ridge-grad)" strokeWidth="2.2" strokeLinecap="round" />
-            <circle cx="24" cy="58" r="4" fill="var(--field)" stroke="var(--field-teal)" strokeWidth="2" />
-            <circle cx="184" cy="36" r="4" fill="var(--field)" stroke="var(--field-lime)" strokeWidth="2" />
-            <circle cx="332" cy="14" r="4.5" fill="var(--field-em)" />
-            <text x="24" y="47" fontFamily="var(--font-mono)" fontSize="9" fill="var(--field-teal)">Abzooba</text>
-            <text x="184" y="25" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="9" fill="var(--field-lime)">NVIDIA</text>
-            <text x="332" y="31" textAnchor="end" fontFamily="var(--font-mono)" fontSize="9" fill="var(--field-em)">Stony Brook</text>
-          </svg>
-          <ol className="grid grid-cols-1 gap-3.5 sm:grid-cols-3" aria-label="Career terrain waypoints">
+        {/* Mobile and tablet: no terrain, just the path in one line. Each stop links to its work. */}
+        <nav className="pointer-events-auto mt-10 lg:hidden" aria-label="Career path">
+          <ol className="mobile-path">
+            {WAYPOINTS.map((wp) => (
+              <li key={wp.id} style={{ '--wc': wp.tone === 'accent' ? 'var(--field-em)' : `var(--field-${wp.tone})` }} data-now={wp.now ? 'true' : undefined}>
+                <a href={href(wp.href)}>
+                  <span className="mp-dot" aria-hidden="true" />
+                  <span className="mp-org">{wp.org}</span>
+                  <span className="mp-yrs">{wp.now ? 'Now' : wp.years.replace(/(\d{4}) - \d{2}(\d{2})/, '$1-$2')}</span>
+                </a>
+              </li>
+            ))}
+            <li className="mp-next">
+              <span>
+                <span className="mp-dot" aria-hidden="true" />
+                <span className="mp-org">Next</span>
+                <span className="mp-yrs">June 2027</span>
+              </span>
+            </li>
+          </ol>
+        </nav>
+
+        {/* Desktop fallback list, shown only until WebGL2 is ready (or if it never is) */}
+        <div data-terrain-list className="pointer-events-auto mt-10 hidden flex-col gap-5 lg:flex">
+          <ol className="grid grid-cols-3 gap-3.5" aria-label="Career terrain waypoints">
           {WAYPOINTS.map((wp) => (
             <li key={wp.id}>
               <a

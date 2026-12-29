@@ -262,6 +262,51 @@ export function initCareerTerrain(still, html) {
     return { x: (p.x * 0.5 + 0.5) * w, y: (0.5 - p.y * 0.5) * h };
   }
 
+  // Place each waypoint card where it covers the least: stop graphics, the headline column,
+  // the bottom dock, the climber and the other cards. The active card is placed first.
+  let pinPts = null;
+  function layoutPins() {
+    if (!pinPts || !pinEls.length) return;
+    const hr = hero.getBoundingClientRect();
+    const rel = (r, pad = 0) => ({ l: r.left - hr.left - pad, t: r.top - hr.top - pad, r: r.right - hr.left + pad, b: r.bottom - hr.top + pad });
+    const obstacles = [];
+    const textCol = hero.querySelector('h1')?.parentElement;
+    if (textCol) obstacles.push({ ...rel(textCol.getBoundingClientRect(), 16), wgt: 3 });
+    sceneEls.forEach((el) => obstacles.push({ ...rel(el.getBoundingClientRect(), 6), wgt: 2 }));
+    if (climber && climber.getAttribute('opacity') === '1') obstacles.push({ ...rel(climber.getBoundingClientRect(), 4), wgt: 1 });
+    if (nextTag) obstacles.push({ ...rel(nextTag.getBoundingClientRect(), 6), wgt: 1 });
+    const dock = hero.querySelector('.hero-dock');
+    const floor = dock && dock.offsetParent ? dock.getBoundingClientRect().top - hr.top - 8 : hr.height - 12;
+    const overlap = (a, o) => Math.max(0, Math.min(a.r, o.r) - Math.max(a.l, o.l)) * Math.max(0, Math.min(a.b, o.b) - Math.max(a.t, o.t));
+    const order = [activeWpIdx, ...pinEls.map((_, i) => i).filter((i) => i !== activeWpIdx)];
+    order.forEach((idx) => {
+      const el = pinEls[idx];
+      const inner = el?.firstElementChild;
+      const pt = pinPts[idx];
+      if (!inner || !pt) return;
+      const bw = inner.offsetWidth, bh = inner.offsetHeight;
+      const g = 16, far = 56;
+      const cands = [
+        [g, 8], [g, -bh - 8], [-bw - g, 8], [-bw - g, -bh - 8], [g, -bh / 2], [-bw - g, -bh / 2],
+        [-bw / 2, g + 6], [far, 8 + far / 2], [far, -bh - far / 2], [-bw - far, 8 + far / 2], [-bw - far, -bh - far / 2],
+        [-bw / 2, g + far],
+      ];
+      let best = null;
+      cands.forEach(([dx, dy], ci) => {
+        const box = { l: pt.x + dx, t: pt.y + dy, r: pt.x + dx + bw, b: pt.y + dy + bh };
+        let cost = ci * 40;
+        obstacles.forEach((o) => { cost += overlap(box, o) * o.wgt; });
+        cost += Math.max(0, 12 - box.l) * bh * 4 + Math.max(0, box.r - (hr.width - 12)) * bh * 4;
+        cost += Math.max(0, 12 - box.t) * bw * 4 + Math.max(0, box.b - floor) * bw * 4;
+        if (!best || cost < best.cost) best = { cost, dx, dy, box };
+      });
+      // Move the link itself (not just its inner card) so clicks and focus land where the card is drawn.
+      el.style.transform = `translate3d(${Math.round(pt.x + best.dx)}px, ${Math.round(pt.y + best.dy)}px, 0)`;
+      inner.style.transform = 'none';
+      obstacles.push({ ...best.box, l: best.box.l - 8, t: best.box.t - 8, r: best.box.r + 8, b: best.box.b + 8, wgt: 3 });
+    });
+  }
+
   function applyMilestoneStates() {
     pinEls.forEach((el, idx) => {
       const state = activeSettled
@@ -283,7 +328,7 @@ export function initCareerTerrain(still, html) {
     }
     dockEls.forEach((el, idx) => {
       el.classList.toggle('hidden', idx !== activeWpIdx);
-    });
+    });    requestAnimationFrame(layoutPins);
   }
 
   function syncOverlay(force = false) {
@@ -496,6 +541,8 @@ export function initCareerTerrain(still, html) {
           el.style.transform = `translate3d(${Math.round(pts[idx].x)}px, ${Math.round(pts[idx].y)}px, 0)`;
         }
       });
+      pinPts = pts;
+      requestAnimationFrame(layoutPins);
     }
   }
 
@@ -650,6 +697,15 @@ export function initCareerTerrain(still, html) {
   // WebGL2 and overlay geometry are ready: mount desktop pins/SVG at opacity 0 before revealing.
   hero.dataset.terrainReady = '1';
   window.addEventListener('resize', resize, { passive: true });
+  // The hero changes height once the fallback list hides, without a window resize. Keep geometry in sync.
+  if ('ResizeObserver' in window) {
+    let lastSize = `${w}x${h}`;
+    new ResizeObserver(() => {
+      const r = hero.getBoundingClientRect();
+      const next = `${Math.max(320, Math.round(r.width))}x${Math.max(460, Math.round(r.height))}`;
+      if (next !== lastSize) { lastSize = next; resize(); }
+    }).observe(hero);
+  }
   document.addEventListener('visibilitychange', wakeTerrain);
 
   if ('IntersectionObserver' in window) {

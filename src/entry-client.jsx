@@ -486,8 +486,15 @@ if (document.querySelector('[data-terrain-hero]')) {
   const startTerrain = () => requestAnimationFrame(() => setTimeout(() => {
     import('./terrain.js').then((m) => m.initCareerTerrain(still, html));
   }, 0));
-  if (document.readyState === 'complete') startTerrain();
-  else window.addEventListener('load', startTerrain, { once: true });
+  // Desktop only: phones and tablets get the static path, so the WebGL terrain never starts there.
+  const desk = window.matchMedia('(min-width: 1024px)');
+  const startWhenDesktop = () => {
+    if (desk.matches) { startTerrain(); return; }
+    const onChange = () => { if (desk.matches) { desk.removeEventListener('change', onChange); startTerrain(); } };
+    desk.addEventListener('change', onChange);
+  };
+  if (document.readyState === 'complete') startWhenDesktop();
+  else window.addEventListener('load', startWhenDesktop, { once: true });
 }
 
 // ---- Work page Git Career Graph inspector (loaded only on Work).

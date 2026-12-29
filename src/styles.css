@@ -356,6 +356,11 @@
   [data-theme="light"] .hero-pin-inner-left { border-color: color-mix(in srgb, var(--ink) 12%, transparent); border-left-color: var(--wc); }
   [data-theme="light"] .hero-pin-inner-left { border-left-color: color-mix(in srgb, var(--ink) 12%, transparent); border-right-color: var(--wc); }
   .hero-pin-sub { display: none; }
+  /* Only the active stop shows its full card. Other stops shrink to a small label so the terrain stays readable. */
+  .hero-pin:not([data-state="active"]):not(:hover):not(:focus-visible) strong,
+  .hero-pin:not([data-state="active"]):not(:hover):not(:focus-visible) .hero-pin-sub { display: none !important; }
+  .hero-pin:not([data-state="active"]):not(:hover):not(:focus-visible) > span { padding: 3px 9px; }
+  .hero-pin > span { transition: transform .45s var(--ease-out), border-color .3s var(--ease-out), box-shadow .35s var(--ease-out); }
   .hero-pin[data-state="active"] .hero-pin-sub,
   .hero-pin:hover .hero-pin-sub,
   .hero-pin:focus-visible .hero-pin-sub { display: block; }
@@ -877,6 +882,47 @@ a.tint:hover, a.tint:focus-visible, a.tint-soft:hover, a.tint-soft:focus-visible
 [data-terrain-hero] [data-terrain-pins] { opacity: 0; transition: opacity .7s var(--ease-out) .12s; }
 [data-terrain-hero][data-terrain-visible="1"] [data-terrain-svg],
 [data-terrain-hero][data-terrain-visible="1"] [data-terrain-pins] { opacity: 1; }
+/* Work page: path line in the masthead (same language as the mobile hero) and the promotion staircase. */
+.work-path { display: grid; grid-template-columns: 1fr 1fr 1.4fr 1fr; list-style: none; margin: 0; padding: 0; width: min(100%, 26rem); }
+.work-path li { position: relative; }
+.work-path li::after { content: ""; position: absolute; top: 5px; left: 14px; right: -2px; height: 2px; background: var(--wc); opacity: .7; }
+.work-path li[data-now]::after { background: none; border-top: 2px dashed var(--rule-strong); height: 0; opacity: 1; }
+.work-path li:last-child::after { display: none; }
+.work-path a, .work-path li > span { display: flex; flex-direction: column; gap: 2px; text-decoration: none; padding-right: 6px; }
+.work-path .mp-dot { width: 12px; height: 12px; border-radius: 999px; border: 2px solid var(--wc); background: var(--paper); margin-bottom: 6px; position: relative; z-index: 1; }
+.work-path li[data-now] .mp-dot { background: var(--wc); }
+.work-path .mp-org { font-family: var(--font-mono); font-size: var(--text-caption); font-weight: 600; color: var(--wc); white-space: nowrap; }
+.work-path .mp-yrs { font-family: var(--font-mono); font-size: var(--text-caption); color: var(--lead); }
+.work-path .mp-next { --wc: var(--rule-strong); }
+.work-path .mp-next .mp-org { color: var(--lead); }
+.stairs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.stairs li { position: relative; display: grid; grid-template-columns: 7.5rem 1fr; column-gap: 12px; padding-left: 14px; border-left: 3px solid var(--wc); }
+.stairs .stair-when { grid-row: span 2; font-family: var(--font-mono); font-size: var(--text-caption); color: var(--lead); padding-top: 2px; }
+.stairs .stair-title { font-weight: 600; color: var(--ink); }
+.stairs .stair-org { font-size: var(--text-caption); color: var(--lead); }
+.stairs .stair-note { grid-column: 1 / -1; font-family: var(--font-mono); font-size: var(--text-caption); color: color-mix(in srgb, var(--wc) 65%, var(--ink)); margin-bottom: 2px; }
+.stairs li[data-kind="next"] { border-left-style: dashed; }
+.stairs li[data-kind="next"] .stair-title { color: var(--lead); }
+
+/* Mobile and tablet career path: four stops on one line, the last one still ahead. */
+.mobile-path { display: grid; grid-template-columns: 1fr 1fr 1.4fr 1fr; max-width: 34rem; list-style: none; margin: 0; padding: 0; }
+.mobile-path li { position: relative; }
+.mobile-path li::after { content: ""; position: absolute; top: 5px; left: 14px; right: -2px; height: 2px; background: var(--wc); opacity: .7; }
+.mobile-path li[data-now]::after { background: none; border-top: 2px dashed color-mix(in srgb, var(--on-field) 45%, transparent); height: 0; opacity: 1; }
+.mobile-path li:last-child::after { display: none; }
+.mobile-path a, .mobile-path li > span { display: flex; flex-direction: column; gap: 2px; text-decoration: none; padding-right: 6px; }
+.mobile-path .mp-dot { width: 12px; height: 12px; border-radius: 999px; border: 2px solid var(--wc); background: var(--field); margin-bottom: 6px; position: relative; z-index: 1; }
+.mobile-path li[data-now] .mp-dot { background: var(--wc); box-shadow: 0 0 0 4px color-mix(in srgb, var(--wc) 25%, transparent); }
+.mobile-path .mp-org { font-family: var(--font-mono); font-size: var(--text-caption); font-weight: 600; color: var(--wc); white-space: nowrap; }
+.mobile-path .mp-yrs { font-family: var(--font-mono); font-size: var(--text-caption); color: color-mix(in srgb, var(--on-field) 70%, transparent); }
+.mobile-path .mp-next { --wc: color-mix(in srgb, var(--on-field) 55%, transparent); }
+.mobile-path .mp-next .mp-org { color: color-mix(in srgb, var(--on-field) 80%, transparent); }
+.mobile-path .mp-next .mp-dot { border-width: 1.5px; background: transparent; }
+.mobile-path a:focus-visible { outline: 2px solid var(--field-em); outline-offset: 4px; border-radius: 4px; }
+@media (max-width: 1023.98px) {
+  [data-terrain-hero] [data-terrain-canvas] { display: none; }
+}
+
 /* Desktop stays on the static career list until WebGL2 initializes (sets data-terrain-ready="1"). Unlayered to beat Tailwind utilities (grid, hidden). */
 @media (min-width: 1024px) {
   [data-terrain-hero][data-terrain-ready="1"] [data-terrain-list] { display: none; }
