@@ -15,15 +15,16 @@ export function initCareerTerrain(still, html) {
   const trailFlight = svg?.querySelector('[data-trail-flight]');
   const trailFuture = svg?.querySelector('[data-trail-future]');
   const flightTag = svg?.querySelector('[data-flight-tag]');
+  const nextTag = svg?.querySelector('[data-next-tag]');
   const pinsGroup = svg?.querySelector('[data-trail-pins]');
   const eraEl = hero.querySelector('[data-terrain-era]');
   const dockEls = [...hero.querySelectorAll('[data-dock-wp]')];
   const pinEls = [...hero.querySelectorAll('[data-wp-pin]')];
 
   const WPS = [
-    { id: 'w1', u: 0.34, v: 0.70, tone: 'teal', era: '2017 - 2024 · Abzooba' },
-    { id: 'w2', u: 0.58, v: 0.56, tone: 'lime', era: '2025 - 2026 · NVIDIA' },
-    { id: 'w3', u: 0.85, v: 0.44, tone: 'accent', era: '2026 - 2027 · Stony Brook' },
+    { id: 'w1', u: 0.30, v: 0.70, tone: 'teal', era: '2017 - 2024 · Abzooba' },
+    { id: 'w2', u: 0.50, v: 0.56, tone: 'lime', era: '2025 - 2026 · NVIDIA' },
+    { id: 'w3', u: 0.70, v: 0.46, tone: 'accent', era: '2026 - 2027 · Stony Brook' },
   ];
 
   // Shared mathematical heightfield (identical in GLSL vertex shader and JS 3D pin projection!)
@@ -32,28 +33,26 @@ export function initCareerTerrain(still, html) {
     const edgeU = Math.sin(Math.min(1, Math.max(0, u)) * Math.PI);
     const env = Math.pow(Math.max(0, edgeV), 0.55) * Math.pow(Math.max(0, edgeU), 0.28);
 
-    const p1 = Math.exp(-((u - 0.34) ** 2 / 0.020 + (v - 0.70) ** 2 / 0.10)) * 0.36;
-    const p2 = Math.exp(-((u - 0.58) ** 2 / 0.015 + (v - 0.56) ** 2 / 0.09)) * 0.72;
-    const p3 = Math.exp(-((u - 0.85) ** 2 / 0.022 + (v - 0.44) ** 2 / 0.11)) * 0.96;
+    const p1 = Math.exp(-((u - 0.30) ** 2 / 0.018 + (v - 0.70) ** 2 / 0.10)) * 0.36;
+    const p2 = Math.exp(-((u - 0.50) ** 2 / 0.012 + (v - 0.56) ** 2 / 0.09)) * 0.66;
+    const p3 = Math.exp(-((u - 0.70) ** 2 / 0.012 + (v - 0.46) ** 2 / 0.09)) * 0.86;
+    // The next, taller peak: where the path goes after models and agents (drawn misty in the shader)
+    const p4 = Math.exp(-((u - 0.88) ** 2 / 0.014 + (v - 0.34) ** 2 / 0.09)) * 1.12;
     const ridge = Math.exp(-((v - 0.58) ** 2 / 0.12)) * (0.06 + u * 0.14);
-    return Math.max(0, (p1 + p2 + p3 + ridge) * env);
+    return Math.max(0, (p1 + p2 + p3 + p4 + ridge) * env);
   }
 
-  // Smooth trail curve that passes dead-center through (0.34, 0.70), (0.58, 0.56), and (0.85, 0.44)
+  // Smooth trail curve through the stops (0.30, 0.70), (0.50, 0.56), (0.70, 0.46), then on to the next peak (0.88, 0.34)
   function trailV(u) {
-    if (u <= 0.34) {
-      const k = Math.max(0, (u - 0.20) / 0.14);
-      return 0.80 - 0.10 * k;
+    const P = [[0.16, 0.80], [0.30, 0.70], [0.50, 0.56], [0.70, 0.46], [0.88, 0.34]];
+    if (u <= P[0][0]) return P[0][1];
+    for (let i = 0; i < P.length - 1; i++) {
+      const [a, va] = P[i], [b, vb] = P[i + 1];
+      if (u <= b) { const k = (u - a) / (b - a), s = k * k * (3 - 2 * k); return va + (vb - va) * s; }
     }
-    if (u <= 0.58) {
-      const k = (u - 0.34) / 0.24;
-      const s = k * k * (3 - 2 * k);
-      return 0.70 - 0.14 * s;
-    }
-    const k = Math.min(1, (u - 0.58) / 0.27);
-    const s = k * k * (3 - 2 * k);
-    return 0.56 - 0.12 * s;
+    return P[P.length - 1][1];
   }
+
 
   function projectNDC(u, v, z, tiltX, tiltY) {
     const x = -0.82 + u * 1.92 + (v - 0.5) * 0.64 + tiltX * (0.015 + z * 0.045);
@@ -73,14 +72,15 @@ export function initCareerTerrain(still, html) {
       float edgeU = sin(clamp(uv.x, 0.0, 1.0) * 3.14159265);
       float env = pow(max(0.0, edgeV), 0.55) * pow(max(0.0, edgeU), 0.28);
 
-      float p1 = exp(-(((uv.x - 0.34)*(uv.x - 0.34))/0.020 + ((uv.y - 0.70)*(uv.y - 0.70))/0.10)) * 0.36;
-      float p2 = exp(-(((uv.x - 0.58)*(uv.x - 0.58))/0.015 + ((uv.y - 0.56)*(uv.y - 0.56))/0.09)) * 0.72;
-      float p3 = exp(-(((uv.x - 0.85)*(uv.x - 0.85))/0.022 + ((uv.y - 0.44)*(uv.y - 0.44))/0.11)) * 0.96;
+      float p1 = exp(-(((uv.x - 0.30)*(uv.x - 0.30))/0.018 + ((uv.y - 0.70)*(uv.y - 0.70))/0.10)) * 0.36;
+      float p2 = exp(-(((uv.x - 0.50)*(uv.x - 0.50))/0.012 + ((uv.y - 0.56)*(uv.y - 0.56))/0.09)) * 0.66;
+      float p3 = exp(-(((uv.x - 0.70)*(uv.x - 0.70))/0.012 + ((uv.y - 0.46)*(uv.y - 0.46))/0.09)) * 0.86;
+      float p4 = exp(-(((uv.x - 0.88)*(uv.x - 0.88))/0.014 + ((uv.y - 0.34)*(uv.y - 0.34))/0.09)) * 1.12;
       float ridge = exp(-(((uv.y - 0.58)*(uv.y - 0.58))/0.12)) * (0.06 + uv.x * 0.14);
 
       float organic = smoothstep(0.32, 0.90, uv.x);
       float breathe = (sin(uv.x * 14.0 + t * 0.9) * cos(uv.y * 10.0 - t * 0.65)) * 0.042 * (0.4 + organic);
-      return max(0.0, (p1 + p2 + p3 + ridge + breathe) * env);
+      return max(0.0, (p1 + p2 + p3 + p4 + ridge + breathe) * env);
     }
 
     void main() {
@@ -102,6 +102,9 @@ export function initCareerTerrain(still, html) {
     uniform float u_focusU;
     uniform float u_light;
     out vec4 outColor;
+
+    float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+    float lineAA(float d, float w) { return 1.0 - smoothstep(0.0, w, d); }
 
     void main() {
       float bands = v_h * 17.0;
@@ -128,10 +131,49 @@ export function initCareerTerrain(still, html) {
 
       vec3 lineCol = mix(onField, fieldEm, clamp(focusGlow * 0.42 + ripple * 0.35, 0.0, 0.55));
       float lineWeight = max(
-        max(grid * gridMask * 0.14, contour * (0.14 + v_h * 0.16 + focusGlow * 0.10 + ripple * 0.12)),
+        max(grid * gridMask * 0.05, contour * (0.14 + v_h * 0.16 + focusGlow * 0.10 + ripple * 0.12)),
         majorContour * (0.24 + focusGlow * 0.18 + ripple * 0.14)
       );
-      float fillAlpha = clamp(v_h * 0.28, 0.0, 0.34) * edgeFade;
+      // The ground changes material along the path.
+      // Systems years: circuit traces and vias etched into the slope.
+      float sysMask = (1.0 - smoothstep(0.50, 0.62, v_uv.x)) * smoothstep(0.06, 0.16, v_uv.x);
+      vec2 tc = v_uv * vec2(26.0, 17.0);
+      vec2 cell = floor(tc), f = fract(tc);
+      float r = hash(cell);
+      vec2 fw = max(vec2(0.001), fwidth(tc));
+      float hSeg = lineAA(abs(f.y - 0.5) / fw.y, 1.1) * step(r, 0.42);
+      float vSeg = lineAA(abs(f.x - 0.5) / fw.x, 1.1) * step(0.42, r) * step(r, 0.70);
+      float via = lineAA(length((f - 0.5) / fw) - 2.2, 1.2) * step(0.88, r);
+      float traces = max(max(hSeg, vSeg), via);
+
+      // Models and agents: the surface turns into a reconstructed triangle mesh.
+      vec2 mq = (v_uv - vec2(0.70, 0.46)) / vec2(0.10, 0.20);
+      float meshMask = 1.0 - smoothstep(0.55, 1.0, length(mq));
+      vec2 mp = v_uv * vec2(34.0, 22.0);
+      float m1 = mp.x;
+      float m2 = mp.x * 0.5 + mp.y;
+      float m3 = mp.x * 0.5 - mp.y;
+      float d1 = abs(fract(m1) - 0.5) / max(0.001, fwidth(m1));
+      float d2 = abs(fract(m2) - 0.5) / max(0.001, fwidth(m2));
+      float d3 = abs(fract(m3) - 0.5) / max(0.001, fwidth(m3));
+      float tri = max(max(lineAA(d1, 1.0), lineAA(d2, 1.0)), lineAA(d3, 1.0));
+      float meshLift = smoothstep(0.10, 0.55, v_h);
+
+      // Next: not mapped yet, only a sparse scatter of points in mist.
+      float mist = smoothstep(0.80, 0.93, v_uv.x);
+      vec2 sc = v_uv * vec2(70.0, 44.0);
+      vec2 sCell = floor(sc), sf = fract(sc) - 0.5;
+      vec2 jit = vec2(hash(sCell + 3.1), hash(sCell + 7.7)) - 0.5;
+      float dotD = length((sf - jit * 0.6) / max(vec2(0.001), fwidth(sc)));
+      float stipple = lineAA(dotD - 1.0, 1.2) * step(0.55, hash(sCell + 1.3))
+        * (0.6 + 0.4 * sin(u_time * 1.3 + hash(sCell) * 6.28));
+
+      lineWeight *= 1.0 - mist * 0.70;
+      lineWeight *= 1.0 - meshMask * meshLift * 0.35;
+      lineWeight = max(lineWeight, traces * sysMask * (0.30 + v_h * 0.30));
+      lineWeight = max(lineWeight, tri * meshMask * meshLift * (0.12 + focusGlow * 0.10 + ripple * 0.10));
+      lineWeight = max(lineWeight, stipple * mist * (0.20 + v_h * 0.30));
+      float fillAlpha = clamp(v_h * 0.28, 0.0, 0.34) * edgeFade * (1.0 - mist * 0.35);
       float alpha = clamp(max(fillAlpha, lineWeight * edgeFade), 0.0, 0.92);
       vec3 col = mix(slope, lineCol, clamp(lineWeight / max(0.001, alpha), 0.0, 1.0));
       col += fieldEm * (focusGlow * v_h * 0.06 + ripple * 0.05);
@@ -208,7 +250,7 @@ export function initCareerTerrain(still, html) {
 
   let w = 1, h = 1, t = 0, onScreen = true;
   let tiltX = 0, tiltY = 0, tTiltX = 0, tTiltY = 0;
-  let focusU = 0.85, tFocusU = 0.85;
+  let focusU = 0.70, tFocusU = 0.70;
   let lastOverlayKey = '';
   let sceneEls = [];
   let animRefs = null;
@@ -253,7 +295,7 @@ export function initCareerTerrain(still, html) {
 
     let d = '';
     for (let s = 0; s <= 36; s++) {
-      const u = 0.20 + (s / 36) * 0.38;
+      const u = 0.16 + (s / 36) * 0.34;
       const v = trailV(u);
       const pt = toScreen(u, v, heightJS(u, v) + 0.02);
       d += `${s === 0 ? 'M' : 'L'}${pt.x.toFixed(1)} ${pt.y.toFixed(1)}`;
@@ -265,7 +307,7 @@ export function initCareerTerrain(still, html) {
     let dfl = '';
     for (let s = 0; s <= 24; s++) {
       const k = s / 24;
-      const u = 0.58 + k * 0.27;
+      const u = 0.50 + k * 0.20;
       const v = trailV(u);
       const arcZ = heightJS(u, v) + 0.02 + Math.sin(k * Math.PI) * 0.44;
       const pt = toScreen(u, v, arcZ);
@@ -273,7 +315,7 @@ export function initCareerTerrain(still, html) {
     }
     if (trailFlight) trailFlight.setAttribute('d', dfl);
     if (flightTag) {
-      const midU = 0.715;
+      const midU = 0.60;
       const midV = trailV(midU);
       const midPt = toScreen(midU, midV, heightJS(midU, midV) + 0.46);
       flightTag.setAttribute('transform', `translate(${midPt.x.toFixed(1)} ${(midPt.y - 16).toFixed(1)})`);
@@ -282,27 +324,32 @@ export function initCareerTerrain(still, html) {
 
     let df = '';
     for (let s = 0; s <= 10; s++) {
-      const u = 0.85 + (s / 10) * 0.14;
-      const v = trailV(0.85) - (s / 10) * 0.06;
+      const u = 0.70 + (s / 10) * 0.18;
+      const v = trailV(u);
       const pt = toScreen(u, v, heightJS(u, v) + 0.02);
       df += `${s === 0 ? 'M' : 'L'}${pt.x.toFixed(1)} ${pt.y.toFixed(1)}`;
     }
     if (trailFuture) trailFuture.setAttribute('d', df);
+    if (nextTag) {
+      const np = toScreen(0.88, trailV(0.88), heightJS(0.88, trailV(0.88)) + 0.10);
+      nextTag.setAttribute('transform', `translate(${np.x.toFixed(1)} ${(np.y - 14).toFixed(1)})`);
+      nextTag.setAttribute('opacity', '1');
+    }
 
     if (pinsGroup) {
       const sceneScale = Math.min(1.08, Math.max(0.8, w / 1340));
       const sc = sceneScale.toFixed(3);
       const sbuDx = w < 1240 ? 22 : 42;
       const pts = [
-        toScreen(0.34, trailV(0.34), heightJS(0.34, trailV(0.34)) + 0.02),
-        toScreen(0.58, trailV(0.58), heightJS(0.58, trailV(0.58)) + 0.02),
-        toScreen(0.85, trailV(0.85), heightJS(0.85, trailV(0.85)) + 0.02),
+        toScreen(0.30, trailV(0.30), heightJS(0.30, trailV(0.30)) + 0.02),
+        toScreen(0.50, trailV(0.50), heightJS(0.50, trailV(0.50)) + 0.02),
+        toScreen(0.70, trailV(0.70), heightJS(0.70, trailV(0.70)) + 0.02),
       ];
 
       if (!sceneEls.length) {
         let markup = '';
 
-        // 1) ABZOOBA (u=0.34, v=0.70): DB/DVC Cylinder -> K8s MLOps Pod -> ONNX/FastAPI Endpoint
+        // 1) ABZOOBA (u=0.30, v=0.70): DB/DVC Cylinder -> K8s MLOps Pod -> ONNX/FastAPI Endpoint
         markup += `<g class="wp-scene" data-wp-scene="0" style="--wc:var(--field-teal)" transform="translate(${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)})">`;
         markup += `<circle class="wp-beacon" cx="0" cy="0" r="10"/>`;
         markup += `<circle cx="0" cy="0" r="10" fill="var(--field-teal)" opacity="0.24"/>`;
@@ -336,7 +383,7 @@ export function initCareerTerrain(still, html) {
         markup += `<text x="2" y="32.5" text-anchor="middle" font-family="var(--font-mono)" font-size="7.5" font-weight="600" fill="var(--teal)">DVC · K8s · ONNX API</text>`;
         markup += `</g></g></g>`;
 
-        // 2) NVIDIA (u=0.58, v=0.56): GPU -> Windows VM CI
+        // 2) NVIDIA (u=0.50, v=0.56): GPU -> Windows VM CI
         markup += `<g class="wp-scene" data-wp-scene="1" style="--wc:var(--field-lime)" transform="translate(${pts[1].x.toFixed(1)} ${pts[1].y.toFixed(1)})">`;
         markup += `<circle class="wp-beacon" cx="0" cy="0" r="10"/>`;
         markup += `<circle cx="0" cy="0" r="10" fill="var(--field-lime)" opacity="0.24"/>`;
@@ -371,7 +418,7 @@ export function initCareerTerrain(still, html) {
         markup += `<text x="0" y="43.5" text-anchor="middle" font-family="var(--font-mono)" font-size="7.5" font-weight="600" fill="var(--lime)" stroke="none">GPU · K8s · Win VM</text>`;
         markup += `</g></g></g>`;
 
-        // 3) STONY BROOK (u=0.85, v=0.44): 3D Head Mesh + Neural/VLM Attention + RV64IMA Clock Wave
+        // 3) STONY BROOK (u=0.70, v=0.46): 3D Head Mesh + Neural/VLM Attention + RV64IMA Clock Wave
         markup += `<g class="wp-scene" data-wp-scene="2" style="--wc:var(--field-em)" transform="translate(${pts[2].x.toFixed(1)} ${pts[2].y.toFixed(1)})">`;
         markup += `<circle class="wp-beacon" cx="0" cy="0" r="10"/>`;
         markup += `<circle cx="0" cy="0" r="10" fill="var(--field-em)" opacity="0.26"/>`;
@@ -453,11 +500,13 @@ export function initCareerTerrain(still, html) {
   }
 
   const CLIMB_SEGMENTS = [
-    { type: 'walk', from: 0.20, to: 0.34, dur: 1.25, wp: 0 },
-    { type: 'pause', at: 0.34, dur: 1.5, wp: 0 },
-    { type: 'walk', from: 0.34, to: 0.58, dur: 1.65, wp: 1 },
-    { type: 'pause', at: 0.58, dur: 1.5, wp: 1 },
-    { type: 'flight', from: 0.58, to: 0.85, dur: 1.9, wp: 2 },
+    { type: 'walk', from: 0.16, to: 0.30, dur: 1.25, wp: 0 },
+    { type: 'pause', at: 0.30, dur: 1.5, wp: 0 },
+    { type: 'walk', from: 0.30, to: 0.50, dur: 1.65, wp: 1 },
+    { type: 'pause', at: 0.50, dur: 1.5, wp: 1 },
+    { type: 'flight', from: 0.50, to: 0.70, dur: 1.9, wp: 2 },
+    { type: 'pause', at: 0.70, dur: 0.9, wp: 2 },
+    { type: 'walk', from: 0.70, to: 0.81, dur: 1.4, wp: 2 },
   ];
   const CLIMB_TOTAL = CLIMB_SEGMENTS.reduce((sum, seg) => sum + seg.dur, 0);
   const easeInOut = (k) => (k < 0.5 ? 4 * k * k * k : 1 - ((-2 * k + 2) ** 3) / 2);
@@ -468,7 +517,7 @@ export function initCareerTerrain(still, html) {
   let climbElapsed = still() ? CLIMB_TOTAL : 0;
   let climbing = !still();
   let forceClimb = false;
-  let lastClimbU = still() ? 0.85 : 0.20;
+  let lastClimbU = still() ? 0.81 : 0.16;
   let lastFlying = false;
   let lastFlightK = 0;
 
@@ -500,32 +549,53 @@ export function initCareerTerrain(still, html) {
       }
       rem -= seg.dur;
     }
-    return { u: 0.85, walking: false, flying: false, flightK: 0, wp: 2, settled: true };
+    return { u: 0.81, walking: false, flying: false, flightK: 0, wp: 2, settled: true };
   }
 
+  const trailCat = svg?.querySelector('[data-trail-cat]');
   function updateClimber(u, walking, flying = false, flightK = 0) {
     lastClimbU = u;
     lastFlying = flying;
     lastFlightK = flightK;
-    const v = trailV(u);
-    if (flying && plane) {
-      const arcZ = heightJS(u, v) + 0.02 + Math.sin(flightK * Math.PI) * 0.44;
-      const pt = toScreen(u, v, arcZ);
-      const k2 = Math.min(1, flightK + 0.02);
-      const u2 = 0.58 + k2 * 0.27;
-      const v2 = trailV(u2);
-      const pt2 = toScreen(u2, v2, heightJS(u2, v2) + 0.02 + Math.sin(k2 * Math.PI) * 0.44);
-      const deg = (Math.atan2(pt2.y - pt.y, pt2.x - pt.x) * 180) / Math.PI;
-      plane.setAttribute('transform', `translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)}) rotate(${deg.toFixed(1)})`);
-      plane.setAttribute('opacity', '1');
-      if (climber) climber.setAttribute('opacity', '0');
-      return;
-    }
     if (plane) plane.setAttribute('opacity', '0');
     if (!climber) return;
-    const pt = toScreen(u, v, heightJS(u, v) + 0.02);
-    climber.setAttribute('transform', `translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)})`);
+    const v = trailV(u);
+    const ground = heightJS(u, v) + 0.02;
+    const selfFly = climber.dataset.flies === 'true';
+    if (flying && !selfFly && plane) {
+      const arcZ = ground + Math.sin(flightK * Math.PI) * 0.44;
+      const fp = toScreen(u, v, arcZ);
+      const k2 = Math.min(1, flightK + 0.02);
+      const u2 = 0.50 + k2 * 0.20;
+      const fp2 = toScreen(u2, trailV(u2), heightJS(u2, trailV(u2)) + 0.02 + Math.sin(k2 * Math.PI) * 0.44);
+      const fdeg = (Math.atan2(fp2.y - fp.y, fp2.x - fp.x) * 180) / Math.PI;
+      plane.setAttribute('transform', `translate(${fp.x.toFixed(1)} ${fp.y.toFixed(1)}) rotate(${fdeg.toFixed(1)})`);
+      plane.setAttribute('opacity', '1');
+      climber.setAttribute('opacity', '0');
+      return;
+    }
+    const lift = flying ? Math.sin(flightK * Math.PI) * 0.44 : 0;
+    const hover = Number(climber.dataset.lift || 0);
+    const pt = toScreen(u, v, ground + hover + lift);
+    const peak = toScreen(0.88, 0.34, heightJS(0.88, 0.34));
+    const aim = (Math.atan2(peak.y - pt.y, peak.x - pt.x) * 180) / Math.PI;
+    climber.querySelectorAll('[data-aim]').forEach((el) => {
+      const [ax, ay] = (el.dataset.aim || '0 0').split(' ');
+      el.setAttribute('transform', `translate(${ax} ${ay}) rotate(${aim.toFixed(1)})`);
+    });
+    const flies = climber.dataset.flies === 'true';
+    const tilt = flies ? (walking || flying ? (flying ? 12 : 8) : 0) : (walking ? 7 : 0);
+    const final = !walking && !flying && u > 0.79;
+    climber.setAttribute('data-final', String(final));
+    if (trailCat) {
+      const cu = 0.83, cv = trailV(cu) + 0.05;
+      const cp = toScreen(cu, cv, heightJS(cu, cv) + 0.02);
+      trailCat.setAttribute('transform', `translate(${cp.x.toFixed(1)} ${cp.y.toFixed(1)}) scale(1.35)`);
+      trailCat.setAttribute('opacity', final ? '1' : '0');
+    }
+    climber.setAttribute('transform', `translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)}) rotate(${tilt}) scale(1.4)`);
     climber.setAttribute('data-walking', String(Boolean(walking)));
+    climber.setAttribute('data-flying', String(Boolean(flying)));
     climber.setAttribute('opacity', '1');
   }
 
@@ -533,9 +603,9 @@ export function initCareerTerrain(still, html) {
     climbElapsed = CLIMB_TOTAL;
     climbing = false;
     forceClimb = false;
-    updateClimber(0.85, false, false, 0);
+    updateClimber(0.81, false, false, 0);
     syncPinStates(2, true);
-    tFocusU = 0.85;
+    tFocusU = 0.70;
     syncReplayButton();
   }
 

@@ -387,6 +387,31 @@
   .climber[data-walking="true"] .climber-leg-b,
   .climber[data-walking="true"] .climber-arm-a { animation: swing .19s ease-in-out infinite alternate-reverse; }
   .climber[data-walking="true"] .climber-body { animation: bob .19s ease-in-out infinite alternate; }
+  .hiker .hoodie { fill: color-mix(in srgb, var(--field) 30%, black); }
+  .hiker .sleeve { stroke: color-mix(in srgb, var(--field) 30%, black); }
+  .hiker .hair { fill: color-mix(in srgb, var(--field) 18%, black); }
+  .hiker .stubble { fill: color-mix(in srgb, var(--field) 30%, black); opacity: .35; }
+  .hiker .hiker-shadow { fill: black; opacity: .22; }
+  .hiker .hiker-head { transform-box: fill-box; transform-origin: 30% 90%; transition: transform .5s var(--ease-out); }
+  .hiker[data-walking="false"][data-final="false"] .hiker-head { transform: rotate(-16deg); }
+  .hiker .hiker-dust circle { fill: var(--on-field); opacity: 0; transform-box: fill-box; transform-origin: center; }
+  .hiker[data-walking="true"] .hiker-dust circle { animation: dustPuff .38s ease-out infinite; }
+  .hiker[data-walking="true"] .hiker-dust circle:nth-child(2) { animation-delay: .12s; }
+  .hiker[data-walking="true"] .hiker-dust circle:nth-child(3) { animation-delay: .2s; }
+  .hiker .headlamp-beam, .hiker .lantern-glow { opacity: 0; transition: opacity .9s var(--ease-out); }
+  .hiker .lantern-glow { opacity: .5; }
+  .hiker[data-final="true"] .lantern-glow { opacity: 1; }
+  .hiker[data-final="true"] .headlamp-beam { opacity: .8; animation: lanternFlicker 2.6s ease-in-out infinite alternate; }
+  .hiker[data-final="true"] .climber-body { animation: breathe 2.4s ease-in-out infinite alternate; }
+  .trail-cat { transition: opacity .8s var(--ease-out); }
+  .trail-cat .cat-tail { transform-origin: -4.5px 0px; animation: tailSway 1.9s ease-in-out infinite alternate; }
+  .trail-cat .cat-head { transform-box: fill-box; transform-origin: center bottom; animation: catLook 5s ease-in-out infinite; }
+  @keyframes dustPuff { 0% { opacity: .5; transform: scale(.4) translateY(0); } 100% { opacity: 0; transform: scale(1.6) translateY(-1.5px); } }
+  @keyframes lanternFlicker { from { opacity: .6; } to { opacity: .85; } }
+  @keyframes tailSway { from { transform: rotate(-10deg); } to { transform: rotate(12deg); } }
+  @keyframes breathe { from { transform: translateY(0); } to { transform: translateY(-0.8px); } }
+  @keyframes catLook { 0%, 55% { transform: rotate(0deg); } 65%, 85% { transform: rotate(-14deg); } 100% { transform: rotate(0deg); } }
+  @media (prefers-reduced-motion: reduce) { .hiker *, .trail-cat * { animation: none !important; } }
   /* Hero SVG stop visuals are driven by rAF in entry-client.jsx; only the active stop bobs. */
   .tr-bob { animation: float 2s ease-in-out infinite alternate; }
   .wp-scene:not([data-state="active"]) .tr-bob { animation: none; }

@@ -67,8 +67,8 @@ const WAYPOINTS = [
   },
   {
     id: 'w3', tone: 'accent', u: 0.85, v: 0.44, side: 'left-above',
-    years: '2026 - 2027', org: 'Stony Brook', title: 'MS in CS · Studying the Models',
-    sub: '3D face reconstruction, vision-language models and a RISC-V CPU.',
+    years: '2026 - 2027', org: 'Stony Brook', title: 'Models, LLMs & Agents',
+    sub: 'MS in CS: vision-language models, 3D reconstruction and agents. Where the path is now, not where it ends.',
     tools: [
       { name: 'PyTorch', icon: 'torch' },
       { name: 'VLMs', icon: 'vlm' },
@@ -102,6 +102,14 @@ export function Hero() {
         aria-hidden="true"
       >
         <defs>
+          <linearGradient id="beam-grad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="var(--field-em)" stopOpacity="0.55" />
+            <stop offset="100%" stopColor="var(--field-em)" stopOpacity="0" />
+          </linearGradient>
+          <radialGradient id="lantern-glow">
+            <stop offset="0%" stopColor="var(--field-em)" stopOpacity="0.55" />
+            <stop offset="100%" stopColor="var(--field-em)" stopOpacity="0" />
+          </radialGradient>
           <linearGradient id="terrain-trail-grad" x1="0%" y1="100%" x2="100%" y2="0%">
             <stop offset="0%" stopColor="var(--field-pink)" />
             <stop offset="32%" stopColor="var(--field-teal)" />
@@ -118,19 +126,49 @@ export function Hero() {
           <rect x="-26" y="-9" width="52" height="16" rx="8" fill="var(--field-sheet)" fillOpacity="0.96" stroke="var(--accent)" strokeWidth="1" strokeOpacity="0.55" />
           <text x="0" y="2" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="8" fontWeight="600" fill="var(--accent)">IN → US</text>
         </g>
+        <g data-next-tag opacity="0">
+          <text x="0" y="0" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="10" fontWeight="600" fill="var(--on-field)" fillOpacity="0.8">NEXT · JUNE 2027 →</text>
+        </g>
         <g data-trail-pins />
         {/* Articulated headphone climber (walks India stops, boards flight at NVIDIA, lands at Stony Brook) */}
-        <g data-trail-climber className="climber" data-walking="false" opacity="0">
-          <g className="climber-body" stroke="var(--on-field)" strokeWidth="1.9" fill="none" strokeLinecap="round" strokeLinejoin="round">
-            <g className="climber-leg climber-leg-a"><path d="M0 -8 L-4.5 1" /></g>
-            <g className="climber-leg climber-leg-b"><path d="M0 -8 L4.5 1" /></g>
-            <path d="M0 -18 V-8" />
-            <g className="climber-arm climber-arm-a"><path d="M0 -15 L-5 -9" /></g>
-            <g className="climber-arm climber-arm-b"><path d="M0 -15 L5.5 -9.5" /></g>
-            <circle cx="0" cy="-23" r="4.8" fill="var(--field)" />
-            <path d="M-5.4 -23.5 A5.8 5.8 0 0 1 5.4 -23.5" stroke="var(--field-em)" strokeWidth="2.1" />
-            <circle cx="-5.2" cy="-23" r="1.5" fill="var(--field-em)" stroke="none" />
-            <circle cx="5.2" cy="-23" r="1.5" fill="var(--field-em)" stroke="none" />
+        {/* Me: hoodie, round glasses, messy hair. At the last stop the cat joins and the lantern lights the next peak. */}
+        <g data-trail-cat className="trail-cat" opacity="0">
+          <g stroke="var(--on-field)" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+            <path className="cat-tail" d="M-4.5 0 C -9 0.5 -10.5 -3 -8.5 -6" fill="none" />
+            <path d="M-5 0 C -6 -6 -3 -10.5 1 -10.5 C 3.4 -10.5 4.4 -8.6 4.4 -6 L 4.4 0 Z" fill="var(--field)" />
+            <g className="cat-head" transform="translate(-0.6 1.4)">
+              <path d="M0.4 -12.6 L0.9 -17.4 L3.2 -15 L5.6 -17.4 L6.2 -12.4 C 6.4 -9.6 0.6 -9.4 0.4 -12.6 Z" fill="var(--field)" />
+              <circle cx="4.6" cy="-12.9" r="0.75" fill="var(--field-em)" stroke="none" />
+            </g>
+          </g>
+        </g>
+        <g data-trail-climber className="climber hiker" data-lift="0" data-flies="false" data-walking="false" data-final="false" opacity="0">
+          <ellipse className="hiker-shadow" cx="0.5" cy="0.6" rx="7" ry="1.6" />
+          <g className="hiker-dust">
+            <circle cx="-4" cy="-0.5" r="1.1" /><circle cx="-6.5" cy="-1.2" r="0.8" /><circle cx="3.5" cy="-0.6" r="0.9" />
+          </g>
+          <g data-aim="9 -11"><path className="headlamp-beam" d="M0 -1.5 L160 -20 L160 20 L0 1.5 Z" fill="url(#beam-grad)" /></g>
+          <circle className="lantern-glow" cx="9" cy="-11" r="7" fill="url(#lantern-glow)" />
+          <g className="climber-body" strokeLinecap="round" strokeLinejoin="round">
+            <g stroke="var(--on-field)" strokeWidth="1.9" fill="none">
+              <g className="climber-leg climber-leg-a"><path d="M0 -8 L-2.8 -4 L-3.6 0.6" /></g>
+              <g className="climber-leg climber-leg-b"><path d="M0.4 -8 L2.8 -4 L4.2 0.6" /></g>
+            </g>
+            <rect x="-6.6" y="-17.2" width="4.4" height="7.6" rx="1.6" fill="var(--field-em)" stroke="var(--on-field)" strokeWidth="1.1" />
+            <path className="hoodie" d="M-3 -18.8 C 1 -19.8 4 -18.2 3.6 -13 L 3 -7.4 H -3 C -3.6 -11 -3.8 -15.6 -3 -18.8 Z" stroke="var(--on-field)" strokeWidth="1.1" />
+            <g className="climber-arm climber-arm-a" fill="none"><path d="M-0.6 -16.4 L-2.6 -12 L-1.6 -9" stroke="var(--on-field)" strokeWidth="3.2" /><path className="sleeve" d="M-0.6 -16.4 L-2.6 -12 L-1.6 -9" strokeWidth="1.5" /></g>
+            <g className="climber-arm climber-arm-b" fill="none"><path d="M0.8 -16.4 L4.6 -13.4 L8.4 -13.6" stroke="var(--on-field)" strokeWidth="3.2" /><path className="sleeve" d="M0.8 -16.4 L4.6 -13.4 L7.6 -13.6" strokeWidth="1.5" /></g>
+            <path d="M8.6 -13.6 V-12.6" stroke="var(--on-field)" strokeWidth="0.9" />
+            <rect x="7.3" y="-12.6" width="3.4" height="4.2" rx="1" fill="var(--field-em)" stroke="var(--on-field)" strokeWidth="0.9" />
+            <path className="hood" d="M-2.6 -19.8 C -4 -18.2 -2 -17.2 0.2 -18 " stroke="var(--on-field)" strokeWidth="1.1" fill="none" />
+            <g className="hiker-head">
+              <circle cx="0.8" cy="-23.4" r="4.1" fill="var(--on-field)" />
+              <path d="M-2.6 -21.6 C -1.6 -19.4 2.8 -19 4.6 -21.4 C 4.4 -20 2.6 -18.9 0.8 -19.2 C -1 -19.3 -2.2 -20.2 -2.6 -21.6 Z" className="stubble" />
+              <path className="hair" d="M-3.4 -22.4 C -4.8 -26 -2.4 -29.2 1.2 -28.6 C 3.2 -29.6 6 -28.2 5.6 -25.6 C 4.6 -26.6 3 -26.4 2.2 -25.4 C 1.4 -26.4 -0.6 -26 -1.2 -24.8 C -2 -24.4 -2.4 -23.4 -3.4 -22.4 Z" />
+              <circle cx="2.2" cy="-23.4" r="1.35" fill="none" stroke="var(--field)" strokeWidth="0.85" />
+              <circle cx="5" cy="-23.4" r="1.1" fill="none" stroke="var(--field)" strokeWidth="0.85" />
+              <path d="M3.55 -23.5 H3.9 M0.9 -23.5 L-1.4 -23.9" stroke="var(--field)" strokeWidth="0.7" />
+            </g>
           </g>
         </g>
         {/* Airplane for the NVIDIA (India) -> Stony Brook (US) leg */}
